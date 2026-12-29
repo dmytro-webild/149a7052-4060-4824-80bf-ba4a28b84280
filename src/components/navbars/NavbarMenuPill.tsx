@@ -106,23 +106,32 @@ const NavbarMenuPill = ({
             className="fixed inset-0 z-[55] flex flex-col bg-background px-[var(--gutter)] pb-[clamp(1.5rem,4svh,2.5rem)] pt-[clamp(6.5rem,16svh,9rem)] text-foreground"
           >
             <ul className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(0.25rem,1svh,0.75rem)] overflow-y-auto">
-              {navItems.map((item, i) => (
-                <li key={`${i}-${item.href}`} className="border-b border-border pb-[clamp(0.25rem,1svh,0.75rem)]">
-                  <a href={item.href} onClick={() => setOpen(false)} className="group flex items-start gap-[clamp(0.75rem,2vw,1.5rem)]">
-                    <p className="pt-[0.6em] font-mono text-[length:var(--text-label)] text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
-                    <div className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
-                      <motion.p
-                        initial={reduce ? false : { y: "110%" }}
-                        animate={{ y: "0%" }}
-                        transition={{ duration: 1, ease: EXPO_OUT, delay: 0.2 + i * 0.06 }}
-                        className="text-[length:var(--text-h2)] font-extralight leading-[1.08] tracking-[0.04em] [overflow-wrap:anywhere] transition-colors duration-300 group-hover:text-accent"
-                      >
-                        {item.name}
-                      </motion.p>
-                    </div>
-                  </a>
-                </li>
-              ))}
+              {navItems.map((item, i) => {
+                const isExternal = /^https?:\/\//i.test(item.href);
+                return (
+                  <li key={`${i}-${item.href}`} className="border-b border-border pb-[clamp(0.25rem,1svh,0.75rem)]">
+                    <a
+                      href={item.href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      onClick={() => setOpen(false)}
+                      className="group flex items-start gap-[clamp(0.75rem,2vw,1.5rem)]"
+                    >
+                      <p className="pt-[0.6em] font-mono text-[length:var(--text-label)] text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
+                      <div className="overflow-hidden pb-[0.15em] -mb-[0.15em]">
+                        <motion.p
+                          initial={reduce ? false : { y: "110%" }}
+                          animate={{ y: "0%" }}
+                          transition={{ duration: 1, ease: EXPO_OUT, delay: 0.2 + i * 0.06 }}
+                          className="text-[length:var(--text-h2)] font-extralight leading-[1.08] tracking-[0.04em] [overflow-wrap:anywhere] transition-colors duration-300 group-hover:text-accent"
+                        >
+                          {item.name}
+                        </motion.p>
+                      </div>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
             {contact && (
               <motion.div
@@ -131,7 +140,12 @@ const NavbarMenuPill = ({
                 transition={{ duration: 0.8, ease: EXPO_OUT, delay: 0.4 }}
                 className="mx-auto mt-auto flex w-[var(--container)] justify-between gap-[1rem] pt-[2rem] font-mono text-[length:var(--text-label)] uppercase"
               >
-                <a href={contact.href} className="btn-link normal-case">
+                <a
+                  href={contact.href}
+                  target={/^https?:\/\//i.test(contact.href) ? "_blank" : undefined}
+                  rel={/^https?:\/\//i.test(contact.href) ? "noopener noreferrer" : undefined}
+                  className="btn-link normal-case"
+                >
                   {contact.text}
                 </a>
                 <p className="text-muted-foreground">{brand}</p>

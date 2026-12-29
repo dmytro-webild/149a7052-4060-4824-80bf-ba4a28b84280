@@ -2,6 +2,8 @@ import { Outlet } from "react-router-dom";
 import NavbarMenuPill from "@/components/navbars/NavbarMenuPill";
 import FooterWordmarkLanding from "@/components/sections/footer/FooterWordmarkLanding";
 
+const INSTAGRAM_URL = "https://www.instagram.com/rebelion.work/";
+
 export default function Layout() {
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
@@ -18,21 +20,21 @@ export default function Layout() {
               href: "#gallery"
             },
             {
-              name: "L'Artista",
+              name: "L'Autore",
               href: "#team"
             },
             {
-              name: "Percorso",
+              name: "Principi",
               href: "#process"
             },
             {
-              name: "Contatti",
-              href: "#contact"
+              name: "Instagram",
+              href: INSTAGRAM_URL
             }
           ]}
           contact={{
-            text: "bortolinchristian@gmail.com",
-            href: "mailto:bortolinchristian@gmail.com"
+            text: "@rebelion.work",
+            href: INSTAGRAM_URL
           }}
         />
       </header>
@@ -52,12 +54,12 @@ export default function Layout() {
               href: "#about"
             },
             {
-              text: "Christian Bortolin",
+              text: "L'Autore",
               href: "#team"
             },
             {
-              text: "Contatti",
-              href: "#contact"
+              text: "Instagram",
+              href: INSTAGRAM_URL
             }
           ]}
           tagline="Ogni opera nasce da una storia. Il significato che ci trovi dentro è anche tuo."

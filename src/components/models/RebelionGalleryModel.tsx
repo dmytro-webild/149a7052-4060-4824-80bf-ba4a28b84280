@@ -1,20 +1,37 @@
 import { useEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { REBELION_ORIGINAL_ARTWORKS, type RebelionArtwork } from "@/data/rebelionArtworks";
+import {
+  REBELION_ORIGINAL_ARTWORKS,
+  getCroppedAspectRatio,
+  type RebelionArtwork,
+} from "@/data/rebelionArtworks";
 
 const MIN_RING_RADIUS = 1.28;
-const CANVAS_HEIGHT = 1.18;
+const CANVAS_HEIGHT = 1.22;
 const LANDSCAPE_HEIGHT_FACTOR = 0.82;
-const CANVAS_DEPTH = 0.042;
-const BACKING_PAD = 0.012;
-const FRAME_GAP = 0.14;
-const Y_OFFSETS = [0.02, 0.14, -0.09, 0.1, -0.11, 0.06, -0.06, 0.12, -0.08, 0.04, -0.1, 0.09, -0.07];
+const CANVAS_DEPTH = 0.022;
+const FRAME_GAP = 0.16;
+const Y_OFFSETS = [0.02, 0.12, -0.08, 0.09, -0.1, 0.06, -0.06, 0.11, -0.07, 0.04, -0.09, 0.08, -0.06];
 
 function getArtworkSize(artwork: RebelionArtwork) {
-  const ratio = artwork.aspectRatio ?? 0.75;
+  const ratio = getCroppedAspectRatio(artwork);
   const height = ratio > 1 ? CANVAS_HEIGHT * LANDSCAPE_HEIGHT_FACTOR : CANVAS_HEIGHT;
   return { width: height * ratio, height, ratio };
+}
+
+function buildPolygonShape(polygon: [number, number][], width: number, height: number): THREE.Shape {
+  const pts = polygon.map(([nx, ny]) => new THREE.Vector2((nx - 0.5) * width, (0.5 - ny) * height));
+  if (THREE.ShapeUtils.isClockWise(pts)) {
+    pts.reverse();
+  }
+  const shape = new THREE.Shape();
+  pts.forEach((pt, idx) => {
+    if (idx === 0) shape.moveTo(pt.x, pt.y);
+    else shape.lineTo(pt.x, pt.y);
+  });
+  shape.closePath();
+  return shape;
 }
 
 function getRingRadius(artworks: RebelionArtwork[]) {
@@ -22,8 +39,8 @@ function getRingRadius(artworks: RebelionArtwork[]) {
   if (count <= 2) return MIN_RING_RADIUS;
   let maxChord = 0;
   for (let i = 0; i < count; i += 1) {
-    const curr = getArtworkSize(artworks[i]).width + BACKING_PAD * 2;
-    const next = getArtworkSize(artworks[(i + 1) % count]).width + BACKING_PAD * 2;
+    const curr = getArtworkSize(artworks[i]).width;
+    const next = getArtworkSize(artworks[(i + 1) % count]).width;
     const chord = (curr + next) / 2 + FRAME_GAP;
     if (chord > maxChord) maxChord = chord;
   }
@@ -36,39 +53,49 @@ function ArtworkCanvas({
   angle,
   radius,
   yOffset,
-  backingMaterial,
   edgeMaterial,
 }: {
   artwork: RebelionArtwork;
   angle: number;
   radius: number;
   yOffset: number;
-  backingMaterial: THREE.MeshStandardMaterial;
   edgeMaterial: THREE.MeshStandardMaterial;
 }) {
   const invalidate = useThree((state) => state.invalidate);
   const { width, height, ratio } = getArtworkSize(artwork);
 
   const resources = useMemo(() => {
-    const face = new THREE.PlaneGeometry(width, height);
-    const backing = new THREE.BoxGeometry(
-      width + BACKING_PAD * 2,
-      height + BACKING_PAD * 2,
-      CANVAS_DEPTH,
-    );
-    const trim = new THREE.BoxGeometry(
-      width + BACKING_PAD * 2 + 0.01,
-      0.008,
-      CANVAS_DEPTH + 0.006,
-    );
+    let face: THREE.BufferGeometry;
+    let canvasBody: THREE.BufferGeometry;
+
+    if (artwork.clipPolygon && artwork.clipPolygon.length >= 3) {
+      const shape = buildPolygonShape(artwork.clipPolygon, width, height);
+      face = new THREE.ShapeGeometry(shape);
+      const pos = face.getAttribute("position");
+      const uv = face.getAttribute("uv");
+      for (let i = 0; i < pos.count; i += 1) {
+        uv.setXY(i, pos.getX(i) / width + 0.5, pos.getY(i) / height + 0.5);
+      }
+      uv.needsUpdate = true;
+
+      canvasBody = new THREE.ExtrudeGeometry(shape, {
+        depth: CANVAS_DEPTH,
+        bevelEnabled: false,
+      });
+      canvasBody.translate(0, 0, -CANVAS_DEPTH / 2);
+    } else {
+      face = new THREE.PlaneGeometry(width, height);
+      canvasBody = new THREE.BoxGeometry(width, height, CANVAS_DEPTH);
+    }
+
     const faceMaterial = new THREE.MeshBasicMaterial({
       color: "#ffffff",
       toneMapped: false,
       side: THREE.FrontSide,
     });
     faceMaterial.name = `artwork-face-${artwork.id}`;
-    return { face, backing, trim, faceMaterial };
-  }, [width, height, artwork.id]);
+    return { face, canvasBody, faceMaterial };
+  }, [width, height, artwork.id, artwork.clipPolygon]);
 
   useEffect(() => {
     let active = true;
@@ -88,6 +115,12 @@ function ArtworkCanvas({
         tex.anisotropy = 4;
         tex.minFilter = THREE.LinearMipmapLinearFilter;
         tex.magFilter = THREE.LinearFilter;
+        if (artwork.crop) {
+          const visibleW = Math.max(0.05, 1 - artwork.crop.left - artwork.crop.right);
+          const visibleH = Math.max(0.05, 1 - artwork.crop.top - artwork.crop.bottom);
+          tex.repeat.set(visibleW, visibleH);
+          tex.offset.set(artwork.crop.left, artwork.crop.bottom);
+        }
         tex.needsUpdate = true;
         loadedTexture = tex;
         mat.map = tex;
@@ -96,7 +129,7 @@ function ArtworkCanvas({
       },
       undefined,
       () => {
-        // Retain clean matte canvas backing when texture cannot load
+        // Retain clean dark edge when texture cannot load
       },
     );
 
@@ -107,13 +140,12 @@ function ArtworkCanvas({
       }
       mat.map = null;
     };
-  }, [artwork.imageSrc, resources.faceMaterial, invalidate]);
+  }, [artwork.imageSrc, artwork.crop, resources.faceMaterial, invalidate]);
 
   useEffect(
     () => () => {
       resources.face.dispose();
-      resources.backing.dispose();
-      resources.trim.dispose();
+      resources.canvasBody.dispose();
       resources.faceMaterial.dispose();
     },
     [resources],
@@ -137,21 +169,11 @@ function ArtworkCanvas({
         cameraOffset: artwork.world?.cameraOffset,
       }}
     >
-      <mesh geometry={resources.backing} material={backingMaterial} />
+      <mesh geometry={resources.canvasBody} material={edgeMaterial} />
       <mesh
         geometry={resources.face}
         material={resources.faceMaterial}
-        position={[0, 0, CANVAS_DEPTH / 2 + 0.003]}
-      />
-      <mesh
-        geometry={resources.trim}
-        material={edgeMaterial}
-        position={[0, height / 2 + BACKING_PAD, 0]}
-      />
-      <mesh
-        geometry={resources.trim}
-        material={edgeMaterial}
-        position={[0, -(height / 2 + BACKING_PAD), 0]}
+        position={[0, 0, CANVAS_DEPTH / 2 + 0.002]}
       />
     </group>
   );
@@ -161,38 +183,18 @@ export default function RebelionGalleryModel() {
   const artworks = REBELION_ORIGINAL_ARTWORKS;
   const ringRadius = useMemo(() => getRingRadius(artworks), [artworks]);
   const shared = useMemo(() => {
-    const backingMaterial = new THREE.MeshStandardMaterial({
-      name: "gallery-backing",
-      color: "#161618",
-      roughness: 0.82,
-      metalness: 0.12,
-    });
     const edgeMaterial = new THREE.MeshStandardMaterial({
-      name: "gallery-trim",
-      color: "#6e6e73",
-      roughness: 0.42,
-      metalness: 0.65,
+      name: "gallery-edge",
+      color: "#09090b",
+      roughness: 0.9,
+      metalness: 0.05,
     });
-    const ringMaterial = new THREE.MeshStandardMaterial({
-      name: "gallery-ring",
-      color: "#a8a8ad",
-      roughness: 0.35,
-      metalness: 0.78,
-    });
-    const railUpper = new THREE.TorusGeometry(ringRadius - 0.14, 0.006, 12, 128);
-    const railLower = new THREE.TorusGeometry(ringRadius - 0.14, 0.006, 12, 128);
-    const coreHalo = new THREE.TorusGeometry(ringRadius * 0.32, 0.005, 12, 64);
-    return { backingMaterial, edgeMaterial, ringMaterial, railUpper, railLower, coreHalo };
-  }, [ringRadius]);
+    return { edgeMaterial };
+  }, []);
 
   useEffect(
     () => () => {
-      shared.backingMaterial.dispose();
       shared.edgeMaterial.dispose();
-      shared.ringMaterial.dispose();
-      shared.railUpper.dispose();
-      shared.railLower.dispose();
-      shared.coreHalo.dispose();
     },
     [shared],
   );
@@ -201,23 +203,6 @@ export default function RebelionGalleryModel() {
 
   return (
     <group name="rebelion-rotunda" rotation={[-0.08, 0, 0]}>
-      <mesh
-        geometry={shared.railUpper}
-        material={shared.ringMaterial}
-        position={[0, 0.56, 0]}
-        rotation={[Math.PI / 2, 0, 0]}
-      />
-      <mesh
-        geometry={shared.railLower}
-        material={shared.ringMaterial}
-        position={[0, -0.56, 0]}
-        rotation={[Math.PI / 2, 0, 0]}
-      />
-      <mesh
-        geometry={shared.coreHalo}
-        material={shared.edgeMaterial}
-        rotation={[Math.PI / 2, 0, 0]}
-      />
       {artworks.map((artwork, index) => (
         <ArtworkCanvas
           key={artwork.id}
@@ -225,7 +210,6 @@ export default function RebelionGalleryModel() {
           angle={(index * Math.PI * 2) / Math.max(1, count)}
           radius={ringRadius}
           yOffset={Y_OFFSETS[index % Y_OFFSETS.length] ?? 0}
-          backingMaterial={shared.backingMaterial}
           edgeMaterial={shared.edgeMaterial}
         />
       ))}
