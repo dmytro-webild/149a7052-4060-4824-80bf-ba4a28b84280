@@ -499,12 +499,12 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     category: "REBELION 13",
     year: "2026",
     dimensions: "80 × 40 × 2 cm",
-    technique: "Pittura acrilica astratta con superfici stratificate.",
-    howMade: "Realizzata su un’opera creata con il nipote.",
+    technique: "Pittura a strati sovrapposti, velature, elementi geometrici, segni gestuali e rilievi materici.",
+    howMade: "",
     description:
-      "Dipinto astratto in blu, verde, nero, rosso e bianco realizzato su un’opera creata con il nipote, tra linee bianche fluide e forme geometriche rigide.",
+      "L’opera nasce dalla trasformazione di un precedente dipinto realizzato insieme a mio nipote.Attraverso successive sovrapposizioni di colore e materia, la composizione ha assunto spontaneamente una nuova identità, senza un risultato prestabilito.Le forme geometriche e gli elementi scuri richiamano le strutture e le regole che caratterizzano la nostra quotidianità, mentre le linee bianche attraversano liberamente la superficie, senza rispettarne i confini.L’opera invita ad andare oltre ciò che appare, riconoscendo che dietro ogni superficie possono nascondersi esperienze, ricordi e significati differenti.",
     meaning:
-      "Ricordi nascosti, geometria e linee bianche fluide che rappresentano la libertà.",
+      "Sotto gli strati di pittura è ancora presente il dipinto originario realizzato con mio nipote.Nonostante non sia più visibile, continua a far parte dell’opera e della sua storia. La trasformazione non cancella necessariamente ciò che esisteva prima, ma può integrarlo in qualcosa di nuovo.",
     shortSummary:
       "Ricordi nascosti, geometria e linee bianche fluide che rappresentano la libertà.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537540264-szgweh7c.jpg",
