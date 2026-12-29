@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
+import { useLenis } from "lenis/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { ArrowLeft, ArrowRight, Maximize2, Minimize2, X } from "lucide-react";
@@ -108,17 +110,23 @@ export default function ArtworkWorldPortal({
   reducedMotion,
 }: ArtworkWorldPortalProps) {
   const [zoomedIn, setZoomedIn] = useState(false);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const lenis = useLenis();
   const count = items.length;
   const selectedWork = selectedIndex !== null ? items[selectedIndex] : null;
 
   useEffect(() => {
     setZoomedIn(false);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
   }, [selectedIndex]);
 
   useEffect(() => {
     if (selectedIndex === null) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    lenis?.stop();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -132,9 +140,10 @@ export default function ArtworkWorldPortal({
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      lenis?.start();
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [selectedIndex, count, onClose, onSelectIndex]);
+  }, [selectedIndex, count, onClose, onSelectIndex, lenis]);
 
   const world = selectedWork?.world;
   const isDark = world?.textMode === "light";
@@ -164,11 +173,12 @@ export default function ArtworkWorldPortal({
     selectedWork?.shortSummary !== storyText &&
     Boolean(selectedWork?.meaning);
 
-  return (
+  const portalContent = (
     <AnimatePresence>
       {selectedWork && selectedIndex !== null && (
         <motion.div
           key="rebelion-artwork-world"
+          ref={scrollContainerRef}
           role="dialog"
           aria-modal="true"
           aria-label={`${selectedWork.category} — ${selectedWork.title}`}
@@ -184,8 +194,8 @@ export default function ArtworkWorldPortal({
               ? { opacity: 0 }
               : { opacity: 0, scale: 1.07, filter: "blur(10px)" }
           }
-          transition={{ duration: reducedMotion ? 0 : 0.62, ease: [0.19, 1, 0.22, 1] }}
-          className="fixed inset-0 z-[95] overflow-y-auto overscroll-contain transition-colors duration-700"
+          transition={{ duration: reducedMotion ? 0 : 0.52, ease: [0.19, 1, 0.22, 1] }}
+          className="pointer-events-auto fixed inset-0 z-[95] overflow-y-auto overscroll-contain transition-colors duration-700"
           style={{
             backgroundColor: bgHex,
             color: textPrimary,
@@ -305,35 +315,44 @@ export default function ArtworkWorldPortal({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => onSelectIndex((selectedIndex - 1 + count) % count)}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onSelectIndex((selectedIndex - 1 + count) % count);
+                }}
                 aria-label="Opera precedente"
-                className="flex size-10 items-center justify-center rounded-full border transition-colors duration-300"
+                className="flex size-10 cursor-pointer items-center justify-center rounded-full border transition-all duration-300 hover:scale-105"
                 style={{
                   borderColor: ruleColor,
                   color: textPrimary,
-                  backgroundColor: isDark ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.42)",
+                  backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.48)",
                 }}
               >
                 <ArrowLeft className="size-4" strokeWidth={1.3} />
               </button>
               <button
                 type="button"
-                onClick={() => onSelectIndex((selectedIndex + 1) % count)}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onSelectIndex((selectedIndex + 1) % count);
+                }}
                 aria-label="Opera successiva"
-                className="flex size-10 items-center justify-center rounded-full border transition-colors duration-300"
+                className="flex size-10 cursor-pointer items-center justify-center rounded-full border transition-all duration-300 hover:scale-105"
                 style={{
                   borderColor: ruleColor,
                   color: textPrimary,
-                  backgroundColor: isDark ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.42)",
+                  backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.48)",
                 }}
               >
                 <ArrowRight className="size-4" strokeWidth={1.3} />
               </button>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onClose();
+                }}
                 aria-label="Torna all’archivio 3D"
-                className="ml-1 flex h-10 items-center gap-2 rounded-full border px-4 font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-80"
+                className="ml-1 flex h-10 cursor-pointer items-center gap-2 rounded-full border px-3.5 font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-80 sm:px-4"
                 style={{
                   borderColor: textPrimary,
                   backgroundColor: textPrimary,
@@ -341,7 +360,7 @@ export default function ArtworkWorldPortal({
                 }}
               >
                 <X className="size-3.5" strokeWidth={1.5} />
-                <span className="hidden sm:inline">Archivio</span>
+                <span>Archivio</span>
               </button>
             </div>
           </div>
@@ -353,15 +372,15 @@ export default function ArtworkWorldPortal({
               initial={
                 reducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.94, y: 18 }
+                  : { opacity: 0, scale: 0.96, y: 14 }
               }
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={
                 reducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, scale: 1.03, y: -12 }
+                  : { opacity: 0, scale: 1.02, y: -10 }
               }
-              transition={{ duration: reducedMotion ? 0 : 0.48, ease: [0.19, 1, 0.22, 1] }}
+              transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.19, 1, 0.22, 1] }}
               className="relative z-10 mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(1.75rem,4vw,4rem)] pb-[clamp(1.5rem,3svh,2.5rem)] pt-[clamp(1.5rem,4svh,3rem)] lg:min-h-[calc(100svh-9.25rem)] lg:grid-cols-12 lg:items-center"
             >
               {/* Artwork column */}
@@ -575,9 +594,12 @@ export default function ArtworkWorldPortal({
                     <button
                       key={`world-switch-${item.id ?? idx}`}
                       type="button"
-                      onClick={() => onSelectIndex(idx)}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onSelectIndex(idx);
+                      }}
                       aria-label={`Entra in ${item.category} — ${item.title}`}
-                      className="flex shrink-0 items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] transition-all duration-300"
+                      className="flex shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] transition-all duration-300"
                       style={{
                         borderColor: isCurrent ? textPrimary : ruleColor,
                         backgroundColor: isCurrent ? textPrimary : "transparent",
@@ -603,8 +625,11 @@ export default function ArtworkWorldPortal({
 
               <button
                 type="button"
-                onClick={onClose}
-                className="hidden shrink-0 font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] underline underline-offset-4 transition-opacity hover:opacity-75 md:inline"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onClose();
+                }}
+                className="hidden shrink-0 cursor-pointer font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] underline underline-offset-4 transition-opacity hover:opacity-75 md:inline"
                 style={{ color: textMuted }}
               >
                 Esci dal mondo
@@ -615,4 +640,7 @@ export default function ArtworkWorldPortal({
       )}
     </AnimatePresence>
   );
+
+  if (typeof document === "undefined") return null;
+  return createPortal(portalContent, document.body);
 }

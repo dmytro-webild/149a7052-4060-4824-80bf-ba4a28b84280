@@ -155,6 +155,12 @@ function ArchiveSceneController({
       enterProgressRef.current = Math.max(0, enterProgressRef.current - dt * 3.8);
     }
 
+    if (portalOpen && targetRotRef.current !== null) {
+      rotRef.current = targetRotRef.current;
+      targetRotRef.current = null;
+      velRef.current = 0;
+    }
+
     const enterP = smoothstep(enterProgressRef.current);
 
     // Rotation update when idling / spinning / dragging
