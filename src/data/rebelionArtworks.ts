@@ -260,10 +260,11 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "73 × 53 × 3,5 cm",
     technique:
-      "Pittura acrilica e collage di disegni del nipote dell’autore. Nessuna pasta modellante.",
+      "Tecnica mista, pittura acrilica e collage di disegni originali realizzati con pennarelli su carta dal nipote dell'artista. Composizione incorniciata.",
     description:
-      "Pittura acrilica e collage realizzati con i disegni del nipote dell’autore.",
-    meaning: "Infanzia, ricordi e crescita.",
+      "Prima di diventare grandi nasce dal desiderio di conservare un momento dell'infanzia, prima che il tempo, le responsabilità e le aspettative degli altri inizino a cambiare il nostro modo di vedere il mondo. I disegni realizzati dal nipote dell'artista vengono inseriti nella composizione attraverso il collage, incontrando colori e segni pittorici. Due modi differenti di esprimersi convivono sulla stessa superficie, senza che uno debba correggere o modificare l'altro. Pensata come un dono da ritrovare crescendo, l'opera vuole custodire qualcosa che spesso perdiamo diventando adulti: la libertà di immaginare senza preoccuparci del giudizio, di sbagliare e di creare senza seguire necessariamente delle regole. Un piccolo ricordo di ciò che siamo stati, e forse di ciò che dovremmo cercare di non dimenticare.",
+    meaning:
+      "I disegni presenti nel quadro sono quelli originali realizzati dal bambino, non riproduzioni. Ogni tratto conserva la spontaneità del momento in cui è stato creato, trasformando l'opera in una memoria concreta da custodire nel tempo.",
     shortSummary: "Infanzia, ricordi e crescita.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537125392-wua1ef7k.jpg",
     imageAlt: "REBELION 06 — Prima di diventare grandi, opera incorniciata in nero con passe-partout bianco, fondo viola materico, disegni infantili e scritta manoscritta",
