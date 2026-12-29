@@ -145,24 +145,24 @@ export default function HomePage() {
       <div id="process" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="process" className="relative z-[45]">
         <ProcessBentoPanels
           tag="04 / PROCESSO"
-          title="Tecniche e catalogazione"
-          description="Come nascono e vengono archiviate le opere REBELION."
+          title="Il processo creativo"
+          description="Ogni opera nasce in modo diverso. A volte da un ricordo, altre da un'idea o semplicemente dalla voglia di sperimentare, lasciando che colori, materiali e gesti trovino la propria strada."
           items={[
             {
-              title: "Supporti e pittura",
-              description: "Tela di cotone preimprimitura e pittura acrilica stesa a pennello, con spatolate e stratificazioni."
+              title: "Senza regole",
+              description: "Non seguo uno stile prestabilito. Ogni opera può cambiare direzione mentre la realizzo. Anche un errore può diventare parte del risultato."
             },
             {
-              title: "Materiali di recupero",
-              description: "Cornici di famiglia, telai serigrafici, racle e applicazioni fissate diventano memoria materiale."
+              title: "Materia e memoria",
+              description: "Colori, sabbia, vecchie cornici e oggetti recuperati si incontrano. Materiali che hanno già una storia trovano una nuova forma."
             },
             {
-              title: "Firma e numerazione",
-              description: "Ogni opera documentata porta firma frontale e timbro numerato REBELION sul retro."
+              title: "Strati e imperfezioni",
+              description: "Copro, aggiungo, tolgo e ricomincio. Le superfici conservano i segni del processo creativo, anche quando qualcosa scompare alla vista."
             },
             {
-              title: "Particolarità",
-              description: "REBELION 02 e 05 includono elementi luminosi al buio; assente pasta modellante in 03, 04, 06 e 09."
+              title: "Pezzi unici",
+              description: "Ogni REBELION è un'opera originale, firmata e numerata. Non cerco di riprodurre lo stesso risultato: mi interessa scoprire qualcosa di nuovo."
             }
           ]}
         />
