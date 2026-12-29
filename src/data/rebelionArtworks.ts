@@ -229,6 +229,13 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     title: "Ancora umani",
     category: "REBELION 05",
     year: "2026",
+    dimensions: "70 × 50 × 1,8 cm",
+    technique:
+      "Tecnica mista; pittura acrilica, elementi metallici e vernice luminosa al buio.",
+    description:
+      "Opera a tecnica mista realizzata con pittura acrilica, elementi metallici e vernice luminosa al buio.",
+    meaning: "Natura, umanità e tecnologia.",
+    shortSummary: "Natura, umanità e tecnologia.",
     note: "Elementi luminosi al buio",
     materialsNote:
       "Il tipo preciso di materiale luminoso è da verificare prima di utilizzare una denominazione tecnica come “fosforescente”.",
@@ -256,7 +263,13 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     title: "Prima di diventare grandi",
     category: "REBELION 06",
     year: "2026",
-    technique: "Nessuna pasta modellante.",
+    dimensions: "73 × 53 × 3,5 cm",
+    technique:
+      "Pittura acrilica e collage di disegni del nipote dell’autore. Nessuna pasta modellante.",
+    description:
+      "Pittura acrilica e collage realizzati con i disegni del nipote dell’autore.",
+    meaning: "Infanzia, ricordi e crescita.",
+    shortSummary: "Infanzia, ricordi e crescita.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537125392-wua1ef7k.jpg",
     imageAlt: "REBELION 06 — Prima di diventare grandi, opera incorniciata in nero con passe-partout bianco, fondo viola materico, disegni infantili e scritta manoscritta",
     isOriginalPhoto: true,
@@ -281,6 +294,11 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     title: "Senza confini",
     category: "REBELION 07",
     year: "2026",
+    dimensions: "100 × 150 × 1,8 cm",
+    technique: "Pittura acrilica materica.",
+    description: "Pittura acrilica materica.",
+    meaning: "Mare, cielo, viaggio, libertà e scoperta.",
+    shortSummary: "Mare, cielo, viaggio, libertà e scoperta.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537125393-kckpl890.jpg",
     imageAlt: "REBELION 07 — Senza confini, tela orizzontale materica con pennellate azzurre, turchesi, ocra e filamenti bianchi che evocano mare e cielo",
     isOriginalPhoto: true,
@@ -305,7 +323,13 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     title: "Intrappolato nei ricordi",
     category: "REBELION 08",
     year: "2026",
-    description: "Intrappolato nei ricordi: cornici familiari.",
+    dimensions: "60 × 35 × 4 cm",
+    technique:
+      "Tecnica mista acrilica, materiali d’archivio nascosti e cornice recuperata.",
+    description:
+      "Intrappolato nei ricordi: cornici familiari. Tecnica mista acrilica con materiali d’archivio nascosti e cornice recuperata.",
+    meaning: "Memoria, storia familiare e identità.",
+    shortSummary: "Memoria, storia familiare e identità.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537125394-jkemftu8.jpg",
     imageAlt: "REBELION 08 — Intrappolato nei ricordi, opera con cornice dipinta in verde, rosa e crema su tela viola scuro con volto rosso stilizzato e gocce bianche",
     isOriginalPhoto: true,
@@ -344,7 +368,12 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     title: "Ciò che rimane",
     category: "REBELION 09",
     year: "2026",
-    technique: "Nessuna pasta modellante.",
+    dimensions: "29 × 23 × 1,5 cm",
+    technique:
+      "Testo dipinto a mano su superficie incorniciata. Nessuna pasta modellante.",
+    description: "Testo dipinto a mano su superficie incorniciata.",
+    meaning: "Il tempo e l’importanza di creare ricordi significativi.",
+    shortSummary: "Il tempo e l’importanza di creare ricordi significativi.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537125395-vs8j5poo.jpg",
     imageAlt: "REBELION 09 — Ciò che rimane, opera con cornice viola, filetto dorato e scritta bianca dipinta a mano sui ricordi",
     isOriginalPhoto: true,
@@ -369,7 +398,14 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     title: "La speranza",
     category: "REBELION 10",
     year: "2026",
-    description: "La speranza: la luce verde nel caos.",
+    dimensions: "180 × 120 × 4 cm",
+    technique: "Pittura acrilica e sabbia su tela riutilizzata.",
+    description:
+      "La speranza: la luce verde nel caos. Una figura verde silenziosa che corre nell’oscurità.",
+    meaning:
+      "Una figura verde silenziosa che corre nell’oscurità, simbolo di speranza.",
+    shortSummary:
+      "Una figura verde silenziosa che corre nell’oscurità, simbolo di speranza.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537125395-6zzg036n.jpg",
     imageAlt: "REBELION 10 — La speranza, opera scura materica con figura verde neon stilizzata, tocchi arancioni e rosa e schizzi bianchi",
     isOriginalPhoto: true,
@@ -395,8 +431,11 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     category: "REBELION 11",
     year: "2026",
     dimensions: "90 × 66 × 2 cm",
+    technique: "Dipinto a tecnica mista.",
     description:
       "Autoritratto simbolico raffigurante un toro verde con occhiali su sfondo viola. Il toro rappresenta il soprannome dell’autore, Torello.",
+    meaning: "Un autoritratto simbolico e ironico.",
+    shortSummary: "Un autoritratto simbolico e ironico.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537540261-j7rtqwwa.jpg",
     imageAlt: "REBELION 11 — Torello, opera incorniciata in nero con toro verde che indossa occhiali su sfondo viola e firma REBELION 11",
     isOriginalPhoto: true,
@@ -422,8 +461,13 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     category: "REBELION 12",
     year: "2026",
     dimensions: "35 × 40 × 5 cm",
+    technique:
+      "Tecnica mista; acrilici, matite, pastelli, sabbia e cornice recuperata.",
+    howMade: "Realizzata insieme al nipote dell’autore.",
     description:
       "Opera realizzata insieme al nipote. Il dipinto è montato sopra una cornice recuperata appartenuta al nonno, contenente sabbia e forme di pesci che richiamano le vacanze trascorse insieme: guardare il mondo attraverso l’immaginazione di un bambino.",
+    meaning: "Immaginazione infantile e ricordi condivisi.",
+    shortSummary: "Immaginazione infantile e ricordi condivisi.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537540264-x7thmsl2.jpg",
     imageAlt: "REBELION 12 — Realtà aumentata, opera montata su cornice bianca con bordo a pois neri, elementi astratti rossi, viola, arancioni e firma REBELION 12",
     isOriginalPhoto: true,
@@ -449,8 +493,14 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     category: "REBELION 13",
     year: "2026",
     dimensions: "80 × 40 × 2 cm",
+    technique: "Pittura acrilica astratta con superfici stratificate.",
+    howMade: "Realizzata su un’opera creata con il nipote.",
     description:
       "Dipinto astratto in blu, verde, nero, rosso e bianco realizzato su un’opera creata con il nipote, tra linee bianche fluide e forme geometriche rigide.",
+    meaning:
+      "Ricordi nascosti, geometria e linee bianche fluide che rappresentano la libertà.",
+    shortSummary:
+      "Ricordi nascosti, geometria e linee bianche fluide che rappresentano la libertà.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537540264-szgweh7c.jpg",
     imageAlt: "REBELION 13 — Oltre la superficie, dipinto astratto su sfondo blu scuro con rettangolo verde, bande nere materiche, linee rosse, linee bianche fluide e firma REBELION 13",
     isOriginalPhoto: true,
