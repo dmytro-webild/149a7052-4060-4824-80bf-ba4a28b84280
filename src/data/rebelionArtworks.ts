@@ -226,10 +226,10 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "70 × 50 × 1,8 cm",
     technique:
-      "Tecnica mista; pittura acrilica, elementi metallici e vernice luminosa al buio.",
+      "Tecnica mista su tela, pittura acrilica materica, elementi metallici e pigmenti luminosi al buio. Opera realizzata insieme al fratello dell'artista.",
     description:
-      "Opera a tecnica mista realizzata con pittura acrilica, elementi metallici e vernice luminosa al buio.",
-    meaning: "Natura, umanità e tecnologia.",
+      "Ancora umani nasce durante un periodo di forte pressione personale e professionale, in cui il confine tra ciò che siamo e ciò che la società ci chiede di diventare sembrava sempre più sottile.Al centro della composizione emerge una grande X bianca e nera, che può essere letta anche come una figura umana con le braccia sollevate. Intorno, colori legati alla terra e alla natura si scontrano con elementi metallici e artificiali.Realizzata insieme al fratello, l'opera riflette sul rapporto tra essere umano, natura e tecnologia. Il progresso offre nuove possibilità, ma può anche allontanarci dai nostri ritmi, dalle emozioni e dalla libertà di essere noi stessi.Ancora umani non vuole condannare la tecnologia, ma lasciare aperta una domanda: quanto della nostra umanità siamo disposti a sacrificare per ciò che chiamiamo progresso?",
+    meaning: "Alcuni elementi dell'opera si illuminano al buio, facendo emergere una seconda dimensione visiva. Anche la grande X nasconde una doppia lettura: un segno geometrico che può trasformarsi nella figura di un essere umano.",
     shortSummary: "Natura, umanità e tecnologia.",
     note: "Elementi luminosi al buio",
     materialsNote:
