@@ -195,8 +195,14 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
       "Pittura acrilica su supporto pittorico, superfici stratificate e interventi gestuali. Nessuna pasta modellante.",
     howMade:
       "Opera realizzata insieme al fratello. La composizione, divisa da una fascia chiara, richiama lo schermo condiviso della PlayStation. Sui lati si trovano scritte che identificano il colore del rispettivo player.",
+    meaning:
+      "Il rosso è il colore preferito di Christian, il blu quello del fratello. Giorno e notte, connessioni e cultura gamer/MLG si legano al ricordo delle partite condivise da bambini: due giocatori, due identità e una storia comune.",
+    shortSummary:
+      "Lo schermo diviso della PlayStation, i colori preferiti e le scritte dei player: il ricordo di due fratelli cresciuti giocando insieme.",
     description:
-      "Opera realizzata insieme al fratello. La composizione, divisa da una fascia chiara, richiama lo schermo condiviso della PlayStation. Sui lati si trovano scritte che identificano il colore del rispettivo player.",
+      "Lo schermo diviso della PlayStation, i colori preferiti e le scritte dei player: il ricordo di due fratelli cresciuti giocando insieme.",
+    materialsNote:
+      "Attribuzione formale dei crediti e nome del fratello da concordare prima dell’uso pubblico.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798536821669-p2cwgvr2.jpg",
     imageAlt: "REBELION 04 — Player 1 / Player 2, opera divisa da una fascia bianca tra campo blu-viola superiore e rosso-nero inferiore",
     isOriginalPhoto: true,
