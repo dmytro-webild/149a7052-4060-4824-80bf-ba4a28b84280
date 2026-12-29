@@ -152,15 +152,14 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "70 × 50 × 1,8 cm",
     technique:
-      "Pittura acrilica su tela, segni gestuali e impronte digitali di colore; nessuna pasta modellante.",
-    howMade:
-      "Gli elementi e i colori originali del logo REBELION sono riproposti e distribuiti sulla tela. Sopra il cerchio, i puntini arancioni e bianchi sono impronte realizzate con il dito e rappresentano le piume.",
+      "Pittura acrilica su tela, segni gestuali e impronte realizzate direttamente con le dita. Senza utilizzo di paste modellanti.",
+    howMade: "",
     meaning:
-      "Un ritorno alla prima idea del simbolo, nata in garage: riprendere cerchio, linee, piume e colori originali attraverso il gesto del dito e della pittura, trasformando il linguaggio grafico in un’opera libera.",
+      "I piccoli punti arancioni e bianchi sopra il cerchio blu rappresentano le tre piume del simbolo REBELION. Sono stati realizzati con le dita, lasciando un'impronta diretta dell'autore sulla tela.",
     shortSummary:
       "I simboli originari di REBELION ritornano attraverso il colore e le impronte delle dita, come alle origini dell’idea.",
     description:
-      "I simboli originari di REBELION ritornano attraverso il colore e le impronte delle dita, come alle origini dell’idea.",
+      "L’essenza nasce dal desiderio di tornare al simbolo originale di REBELION, creato quando il progetto era ancora soltanto un'idea.Il cerchio, le linee e i piccoli segni che compongono il logo vengono separati e distribuiti liberamente sulla tela. Non è una riproduzione fedele del disegno grafico, ma una sua reinterpretazione attraverso colori, gesti e sovrapposizioni.L'opera racconta il legame con le proprie origini e la possibilità di cambiare forma senza perdere ciò che ci rappresenta. L'identità rimane, anche quando il modo di esprimerla si trasforma.",
     materialsNote:
       "Supporto confermato in generale come tela di cotone pronta, ma da verificare individualmente.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798536821666-8zgvzluh.jpg",
