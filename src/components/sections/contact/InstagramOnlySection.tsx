@@ -13,6 +13,7 @@ type InstagramOnlySectionProps = {
   handle?: string;
   href?: string;
   buttonText?: string;
+  logoSrc?: string;
   ariaLabel?: string;
   className?: string;
 };
@@ -24,6 +25,7 @@ export default function InstagramOnlySection({
   handle = "@rebelion.work",
   href = "https://www.instagram.com/rebelion.work/",
   buttonText = "Vai a @rebelion.work",
+  logoSrc,
   ariaLabel,
   className,
 }: InstagramOnlySectionProps) {
@@ -78,6 +80,16 @@ export default function InstagramOnlySection({
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.16 }}
             className="flex flex-col items-start gap-[0.875rem] border-t border-border pt-[1.25rem] lg:items-end lg:border-t-0 lg:pt-0"
           >
+            {logoSrc && (
+              <img
+                src={logoSrc}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="h-[2.75rem] w-auto shrink-0 object-contain opacity-85"
+              />
+            )}
             <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
               Pagina ufficiale · {handle}
             </p>

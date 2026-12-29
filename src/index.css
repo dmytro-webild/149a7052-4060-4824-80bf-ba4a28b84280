@@ -9,15 +9,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #fefefe;
-  --primary-cta-text: #000000;
-  --secondary-cta: #141414;
-  --secondary-cta-text: #fefefe;
-  --background-accent: #fefefe;
+  --primary-cta: #f4f1ec;
+  --primary-cta-text: #0d0c0b;
+  --secondary-cta: #1a1816;
+  --secondary-cta-text: #f4f1ec;
+  --background-accent: #f4f1ec;
 
-  --background: #000000;
-  --foreground: #fefefe;
-  --card: #141414;
+  --background: #0d0c0b;
+  --foreground: #f4f1ec;
+  --card: #161412;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -25,22 +25,22 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #141414;
-  --muted-foreground: #9a9a9a;
+  --muted: #161412;
+  --muted-foreground: #a5a09a;
   --accent: var(--background-accent);
-  --accent-foreground: #747474;
-  --deep: #0a0a0a;
-  --deep-foreground: #fefefe;
+  --accent-foreground: #1b1917;
+  --deep: #090807;
+  --deep-foreground: #f4f1ec;
   --destructive: #e5484d;
   --destructive-foreground: #161616;
-  --border: #1e1e1e;
-  --input: #333333;
+  --border: #2a2623;
+  --input: #3a3530;
   --ring: var(--primary-cta);
-  --tint-1: #434343;
-  --tint-2: #2d2d2d;
-  --tint-3: #181818;
-  --glow: var(--accent);
-  --glass: var(--background);
+  --tint-1: #3b352f;
+  --tint-2: #24201c;
+  --tint-3: #141210;
+  --glow: var(--tint-1);
+  --glass: #11100e;
   --accent-glass: color-mix(in srgb, var(--accent) 70%, transparent);
   --model-tone: dark;
 
@@ -350,6 +350,41 @@
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
+  }
+
+  .rebelion-canvas-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: var(--background);
+    background-image:
+      radial-gradient(ellipse 85% 65% at 50% 18%, rgba(56, 49, 43, 0.34) 0%, rgba(28, 25, 22, 0.16) 46%, rgba(8, 7, 6, 0.55) 100%),
+      radial-gradient(ellipse 60% 50% at 14% 78%, rgba(44, 39, 34, 0.24) 0%, transparent 65%),
+      radial-gradient(ellipse 55% 48% at 88% 72%, rgba(30, 34, 39, 0.20) 0%, transparent 65%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(0deg, rgba(244, 241, 236, 0.024) 0px, rgba(244, 241, 236, 0.024) 1px, transparent 1px, transparent 4px),
+      repeating-linear-gradient(90deg, rgba(244, 241, 236, 0.022) 0px, rgba(244, 241, 236, 0.022) 1px, transparent 1px, transparent 4px),
+      repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.12) 0px, rgba(0, 0, 0, 0.12) 1px, transparent 1px, transparent 6px);
+    background-size: auto, auto, auto, 220px 220px, 4px 4px, 4px 4px, 6px 6px;
+  }
+
+  .rebelion-canvas-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, rgba(5, 4, 4, 0.68) 100%);
+  }
+
+  .rebelion-canvas-surface {
+    background-color: var(--background);
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 24%, rgba(52, 46, 40, 0.28) 0%, transparent 72%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(0deg, rgba(244, 241, 236, 0.022) 0px, rgba(244, 241, 236, 0.022) 1px, transparent 1px, transparent 4px),
+      repeating-linear-gradient(90deg, rgba(244, 241, 236, 0.02) 0px, rgba(244, 241, 236, 0.02) 1px, transparent 1px, transparent 4px);
+    background-size: auto, 220px 220px, 4px 4px, 4px 4px;
   }
 
   .kit-ground::before {

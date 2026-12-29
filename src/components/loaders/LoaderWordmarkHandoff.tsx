@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 type LoaderWordmarkHandoffProps = {
   brand?: string;
+  logoSrc?: string;
   mark?: string;
   introDelay?: number;
   onComplete?: () => void;
@@ -12,7 +13,7 @@ type LoaderWordmarkHandoffProps = {
 
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
-const LoaderWordmarkHandoff = ({ brand = "Ostra", mark, introDelay = 1.7, onComplete }: LoaderWordmarkHandoffProps) => {
+const LoaderWordmarkHandoff = ({ brand = "Ostra", logoSrc, mark, introDelay = 1.7, onComplete }: LoaderWordmarkHandoffProps) => {
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState<"in" | "out" | "done">("in");
   const finish = useRef(onComplete);
@@ -53,36 +54,48 @@ const LoaderWordmarkHandoff = ({ brand = "Ostra", mark, introDelay = 1.7, onComp
       initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
       animate={{ clipPath: out ? "inset(0% 0% 100% 0%)" : "inset(0% 0% 0% 0%)" }}
       transition={{ duration: 0.3, ease: [0.52, 0, 0, 1] }}
-      className={`fixed inset-0 z-[60] flex items-center justify-center bg-background text-foreground ${out ? "pointer-events-none" : ""}`}
+      className={`rebelion-canvas-surface fixed inset-0 z-[60] flex items-center justify-center text-foreground ${out ? "pointer-events-none" : ""}`}
     >
       <motion.div
         animate={out ? { y: -24, opacity: 0 } : { y: 0, opacity: 1 }}
         transition={{ duration: 0.3, ease: EXPO_OUT }}
-        className="flex items-start"
+        className="flex flex-col items-center gap-[1.125rem]"
       >
-        <div className="flex overflow-hidden pb-[0.15em] -mb-[0.15em] text-[length:var(--text-h3)] font-extralight leading-none tracking-[0.22em]">
-          {letters.map((char, i) => (
-            <motion.div
-              key={i}
-              initial={{ y: "110%" }}
-              animate={{ y: "0%" }}
-              transition={{ duration: 0.9, ease: EXPO_OUT, delay: 0.15 + i * 0.05 }}
-              className="whitespace-pre"
-            >
-              {char}
-            </motion.div>
-          ))}
-        </div>
-        {mark && (
-          <motion.p
-            initial={{ opacity: 0, scale: 0.6 }}
+        {logoSrc && (
+          <motion.img
+            src={logoSrc}
+            alt=""
+            initial={{ opacity: 0, scale: 0.88 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, ease: EXPO_OUT, delay: 0.25 + letters.length * 0.05 }}
-            className="ml-[0.15em] text-[length:calc(var(--text-h3)*0.55)] leading-none text-accent"
-          >
-            {mark}
-          </motion.p>
+            transition={{ duration: 0.85, ease: EXPO_OUT, delay: 0.05 }}
+            className="h-[3.75rem] w-auto object-contain"
+          />
         )}
+        <div className="flex items-start">
+          <div className="flex overflow-hidden pb-[0.15em] -mb-[0.15em] text-[length:var(--text-h3)] font-extralight leading-none tracking-[0.22em]">
+            {letters.map((char, i) => (
+              <motion.div
+                key={i}
+                initial={{ y: "110%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.9, ease: EXPO_OUT, delay: 0.15 + i * 0.05 }}
+                className="whitespace-pre"
+              >
+                {char}
+              </motion.div>
+            ))}
+          </div>
+          {mark && (
+            <motion.p
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, ease: EXPO_OUT, delay: 0.25 + letters.length * 0.05 }}
+              className="ml-[0.15em] text-[length:calc(var(--text-h3)*0.55)] leading-none text-accent"
+            >
+              {mark}
+            </motion.p>
+          )}
+        </div>
       </motion.div>
     </motion.div>
   );

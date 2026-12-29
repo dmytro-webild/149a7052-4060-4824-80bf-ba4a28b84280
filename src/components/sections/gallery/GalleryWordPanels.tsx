@@ -4,9 +4,9 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { Maximize2, X } from "lucide-react";
 import HorizontalScrollSection from "@/components/animation/HorizontalScrollSection";
-import { MotionMedia } from "@/components/kit/Media";
+import ImpastoArtworkView from "@/components/gallery/ImpastoArtworkView";
 import { useKitMotion, type KitMotion } from "@/components/kit/kitMotion";
-import type { ArtworkCrop } from "@/data/rebelionArtworks";
+import type { ArtworkCrop, RebelionArtwork } from "@/data/rebelionArtworks";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -28,67 +28,53 @@ type Work = {
   clipPolygon?: [number, number][];
 };
 
-function polygonToCss(polygon?: [number, number][]): string | undefined {
-  if (!polygon || polygon.length < 3) return undefined;
-  return `polygon(${polygon.map(([x, y]) => `${(x * 100).toFixed(2)}% ${(y * 100).toFixed(2)}%`).join(", ")})`;
+function toArtworkModel(item: Work): RebelionArtwork {
+  return {
+    id: item.id ?? item.title,
+    title: item.title,
+    category: item.category,
+    year: item.year,
+    dimensions: item.dimensions,
+    technique: item.technique,
+    description: item.description,
+    quote: item.quote,
+    note: item.note,
+    imageSrc: item.imageSrc,
+    imageAlt: item.imageAlt ?? item.title,
+    isOriginalPhoto: item.contain ?? true,
+    aspectRatio: item.aspectRatio,
+    crop: item.crop,
+    clipPolygon: item.clipPolygon,
+  };
 }
 
 function CroppedArtwork({
   item,
   lazy = true,
+  lightbox = false,
   className,
 }: {
   item: Work;
   lazy?: boolean;
+  lightbox?: boolean;
   className?: string;
 }) {
   const ratio = item.aspectRatio ?? 0.75;
-  const crop = item.crop;
-  const clipPath = polygonToCss(item.clipPolygon);
-
-  if (!crop) {
-    return (
-      <img
-        src={item.imageSrc}
-        alt={item.imageAlt ?? item.title}
-        loading={lazy ? "lazy" : undefined}
-        decoding="async"
-        style={{ clipPath }}
-        className={cn("block h-auto max-h-full w-auto max-w-full object-contain", className)}
-      />
-    );
-  }
-
-  const visibleW = Math.max(0.05, 1 - crop.left - crop.right);
-  const visibleH = Math.max(0.05, 1 - crop.top - crop.bottom);
+  const artwork = toArtworkModel(item);
 
   return (
-    <div
+    <ImpastoArtworkView
+      artwork={artwork}
+      eager={!lazy}
+      maxTilt={lightbox ? 3.2 : 4.6}
+      sheenIntensity={lightbox ? 0.92 : 0.78}
+      className={cn("shrink-0", className)}
+      imageClassName="block"
       style={{
         width: `min(100cqw, ${(ratio * 100).toFixed(4)}cqh)`,
         height: `min(100cqh, ${(100 / ratio).toFixed(4)}cqw)`,
-        clipPath,
       }}
-      className={cn("relative shrink-0 overflow-hidden", className)}
-    >
-      <MotionMedia
-        src={item.imageSrc}
-        alt={item.imageAlt ?? item.title}
-        loading={lazy ? "lazy" : undefined}
-        decoding="async"
-        draggable={false}
-        style={{
-          position: "absolute",
-          width: `${(100 / visibleW).toFixed(4)}%`,
-          height: `${(100 / visibleH).toFixed(4)}%`,
-          left: `${((-crop.left / visibleW) * 100).toFixed(4)}%`,
-          top: `${((-crop.top / visibleH) * 100).toFixed(4)}%`,
-          maxWidth: "none",
-          maxHeight: "none",
-        }}
-        className="block select-none"
-      />
-    </div>
+    />
   );
 }
 
@@ -293,7 +279,7 @@ export default function GalleryWordPanels({
   return (
     <section
       aria-label={ariaLabel ?? "Archivio Artistico"}
-      className={cn("relative overflow-x-clip bg-background text-foreground", className)}
+      className={cn("rebelion-canvas-surface relative overflow-x-clip text-foreground", className)}
     >
       <HorizontalScrollSection
         compact
@@ -330,13 +316,13 @@ export default function GalleryWordPanels({
             exit={{ opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.3 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[90] flex flex-col items-center justify-start overflow-y-auto bg-background p-[clamp(1rem,3vw,2.5rem)] lg:justify-center"
+            className="rebelion-canvas-surface fixed inset-0 z-[90] flex flex-col items-center justify-start overflow-y-auto p-[clamp(1rem,3vw,2.5rem)] lg:justify-center"
           >
             <button
               type="button"
               onClick={() => setSelected(null)}
               aria-label="Chiudi visualizzazione opera"
-              className="fixed right-[clamp(1rem,3vw,2rem)] top-[clamp(1rem,3vw,2rem)] z-10 flex size-11 items-center justify-center rounded-full border border-foreground/25 bg-background text-foreground transition-colors duration-300 hover:bg-foreground hover:text-background"
+              className="fixed right-[clamp(1rem,3vw,2rem)] top-[clamp(1rem,3vw,2rem)] z-10 flex size-11 items-center justify-center rounded-full border border-foreground/25 bg-background/85 text-foreground backdrop-blur-sm transition-colors duration-300 hover:bg-foreground hover:text-background"
             >
               <X className="size-4" strokeWidth={1.3} />
             </button>
@@ -346,7 +332,7 @@ export default function GalleryWordPanels({
               className="my-auto flex w-full max-w-[1400px] flex-col items-center justify-center gap-5 py-10 lg:py-0"
             >
               <div className="flex h-[56svh] w-full items-center justify-center [container-type:size] lg:h-[70svh]">
-                <CroppedArtwork item={selected} lazy={false} />
+                <CroppedArtwork item={selected} lazy={false} lightbox />
               </div>
 
               <div className="flex max-w-[44rem] flex-col items-center gap-2.5 text-center">
