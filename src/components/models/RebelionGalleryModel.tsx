@@ -7,7 +7,6 @@ import {
   getCroppedAspectRatio,
   type RebelionArtwork,
 } from "@/data/rebelionArtworks";
-import { getImpastoNormalData } from "@/utils/impastoMap";
 
 const MIN_RING_RADIUS = 1.28;
 const CANVAS_HEIGHT = 1.22;
@@ -15,80 +14,32 @@ const LANDSCAPE_HEIGHT_FACTOR = 0.82;
 const FRAME_GAP = 0.16;
 const Y_OFFSETS = [0.02, 0.12, -0.08, 0.09, -0.1, 0.06, -0.06, 0.11, -0.07, 0.04, -0.09, 0.08, -0.06];
 
-const IMPASTO_VERTEX_SHADER = /* glsl */ `
+const FLAT_VERTEX_SHADER = /* glsl */ `
   varying vec2 vUv;
-  varying vec3 vWorldPos;
-  varying vec3 vNormalW;
-  varying vec3 vTangentW;
-  varying vec3 vBitangentW;
 
   void main() {
     vUv = uv;
-    vec4 worldPos = modelMatrix * vec4(position, 1.0);
-    vWorldPos = worldPos.xyz;
-    mat3 normalMat = mat3(modelMatrix);
-    vNormalW = normalize(normalMat * vec3(0.0, 0.0, 1.0));
-    vTangentW = normalize(normalMat * vec3(1.0, 0.0, 0.0));
-    vBitangentW = normalize(normalMat * vec3(0.0, 1.0, 0.0));
-    gl_Position = projectionMatrix * viewMatrix * worldPos;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
 
-const IMPASTO_FRAGMENT_SHADER = /* glsl */ `
+const FLAT_FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uMap;
-  uniform sampler2D uNormalMap;
   uniform float uHasMap;
-  uniform float uHasNormal;
   uniform float uOpacity;
   uniform vec2 uCropOffset;
   uniform vec2 uCropRepeat;
 
   varying vec2 vUv;
-  varying vec3 vWorldPos;
-  varying vec3 vNormalW;
-  varying vec3 vTangentW;
-  varying vec3 vBitangentW;
 
   void main() {
     if (uHasMap < 0.5) {
-      gl_FragColor = vec4(0.09, 0.08, 0.07, uOpacity);
+      gl_FragColor = vec4(0.84, 0.82, 0.78, uOpacity);
       return;
     }
 
     vec2 imgUv = vUv * uCropRepeat + uCropOffset;
     vec3 baseColor = texture2D(uMap, imgUv).rgb;
-
-    if (uHasNormal > 0.5) {
-      vec3 nSample = texture2D(uNormalMap, vUv).rgb * 2.0 - 1.0;
-      float slope = length(nSample.xy);
-      vec3 nLocal = normalize(vec3(nSample.xy * 1.18, max(0.25, nSample.z)));
-      vec3 N = normalize(vTangentW * nLocal.x + vBitangentW * nLocal.y + vNormalW * nLocal.z);
-
-      vec3 V = normalize(cameraPosition - vWorldPos);
-      vec3 L1 = normalize(vec3(0.55, 0.62, 0.56));
-      vec3 L2 = normalize(vec3(-0.60, -0.22, 0.77));
-
-      float baseD1 = dot(vNormalW, L1);
-      float baseD2 = dot(vNormalW, L2);
-      float relief = (dot(N, L1) - baseD1) * 0.75 + (dot(N, L2) - baseD2) * 0.35;
-
-      vec3 H1 = normalize(L1 + V);
-      vec3 H2 = normalize(L2 + V);
-      float ridgeMask = smoothstep(0.04, 0.38, slope);
-      float spec1 = pow(max(dot(N, H1), 0.0), 28.0) * ridgeMask * 0.11;
-      float spec2 = pow(max(dot(N, H2), 0.0), 22.0) * ridgeMask * 0.05;
-
-      vec3 lit = clamp(
-        baseColor * (1.0 + clamp(relief * 0.32, -0.10, 0.10)) +
-          vec3(1.0, 0.985, 0.95) * spec1 +
-          vec3(0.92, 0.95, 1.0) * spec2,
-        0.0,
-        1.0
-      );
-      gl_FragColor = vec4(lit, uOpacity);
-      return;
-    }
-
     gl_FragColor = vec4(baseColor, uOpacity);
   }
 `;
@@ -184,17 +135,15 @@ function ArtworkCanvas({
     }
 
     const faceMaterial = new THREE.ShaderMaterial({
-      name: `artwork-impasto-${artwork.id}`,
-      vertexShader: IMPASTO_VERTEX_SHADER,
-      fragmentShader: IMPASTO_FRAGMENT_SHADER,
+      name: `artwork-flat-${artwork.id}`,
+      vertexShader: FLAT_VERTEX_SHADER,
+      fragmentShader: FLAT_FRAGMENT_SHADER,
       side: THREE.FrontSide,
       transparent: false,
       toneMapped: false,
       uniforms: {
         uMap: { value: fallbackTex },
-        uNormalMap: { value: fallbackTex },
         uHasMap: { value: 0 },
-        uHasNormal: { value: 0 },
         uOpacity: { value: 1 },
         uCropOffset: { value: new THREE.Vector2(cropOffset[0], cropOffset[1]) },
         uCropRepeat: { value: new THREE.Vector2(cropRepeat[0], cropRepeat[1]) },
@@ -213,7 +162,6 @@ function ArtworkCanvas({
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin("anonymous");
     let loadedTexture: THREE.Texture | null = null;
-    let normalTexture: THREE.CanvasTexture | null = null;
 
     loader.load(
       artwork.imageSrc,
@@ -222,7 +170,6 @@ function ArtworkCanvas({
           tex.dispose();
           return;
         }
-        // Keep raw sRGB bytes untouched so the ShaderMaterial reproduces exact original photo colors
         tex.colorSpace = THREE.NoColorSpace;
         tex.anisotropy = 4;
         tex.wrapS = THREE.ClampToEdgeWrapping;
@@ -236,37 +183,16 @@ function ArtworkCanvas({
         invalidate();
       },
       undefined,
-      () => {
-        // Keep clean dark canvas edge when texture cannot load
-      },
+      () => {},
     );
-
-    void getImpastoNormalData(artwork.imageSrc, artwork.crop).then((data) => {
-      if (!active || !data) return;
-      const nTex = new THREE.CanvasTexture(data.canvas);
-      nTex.colorSpace = THREE.NoColorSpace;
-      nTex.wrapS = THREE.ClampToEdgeWrapping;
-      nTex.wrapT = THREE.ClampToEdgeWrapping;
-      nTex.minFilter = THREE.LinearMipmapLinearFilter;
-      nTex.magFilter = THREE.LinearFilter;
-      nTex.anisotropy = 4;
-      nTex.needsUpdate = true;
-      normalTexture = nTex;
-      mat.uniforms.uNormalMap.value = nTex;
-      mat.uniforms.uHasNormal.value = 1;
-      invalidate();
-    });
 
     return () => {
       active = false;
       if (loadedTexture) loadedTexture.dispose();
-      if (normalTexture) normalTexture.dispose();
       mat.uniforms.uMap.value = fallbackTex;
-      mat.uniforms.uNormalMap.value = fallbackTex;
       mat.uniforms.uHasMap.value = 0;
-      mat.uniforms.uHasNormal.value = 0;
     };
-  }, [artwork.imageSrc, artwork.crop, resources.faceMaterial, fallbackTex, invalidate]);
+  }, [artwork.imageSrc, resources.faceMaterial, fallbackTex, invalidate]);
 
   useEffect(() => {
     const mesh = faceMeshRef.current;
@@ -327,11 +253,11 @@ export default function RebelionGalleryModel() {
   const shared = useMemo(() => {
     const edgeMaterial = new THREE.MeshStandardMaterial({
       name: "gallery-edge",
-      color: "#1a1714",
-      roughness: 0.92,
-      metalness: 0.04,
+      color: "#cfc8bc",
+      roughness: 0.94,
+      metalness: 0.02,
     });
-    const fallbackTex = new THREE.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1);
+    const fallbackTex = new THREE.DataTexture(new Uint8Array([215, 209, 199, 255]), 1, 1);
     fallbackTex.needsUpdate = true;
     return { edgeMaterial, fallbackTex };
   }, []);

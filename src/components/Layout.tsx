@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import NavbarMenuPill from "@/components/navbars/NavbarMenuPill";
 import FooterWordmarkLanding from "@/components/sections/footer/FooterWordmarkLanding";
-import { REBELION_LOGO_WHITE } from "@/data/rebelionArtworks";
+import { REBELION_LOGO_BLACK } from "@/data/rebelionArtworks";
 
 const INSTAGRAM_URL = "https://www.instagram.com/rebelion.work/";
 
@@ -12,7 +12,7 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarMenuPill
           brand="REBELION"
-          logoSrc={REBELION_LOGO_WHITE}
+          logoSrc={REBELION_LOGO_BLACK}
           navItems={[
             {
               name: "Manifesto",
@@ -47,7 +47,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" id="footer" data-section="footer" className="relative z-[45]">
         <FooterWordmarkLanding
           brand="REBELION"
-          logoSrc={REBELION_LOGO_WHITE}
+          logoSrc={REBELION_LOGO_BLACK}
           links={[
             {
               text: "Archivio Artistico",

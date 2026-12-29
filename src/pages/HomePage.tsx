@@ -9,7 +9,7 @@ import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 import RebelionGalleryModel from "@/components/models/RebelionGalleryModel";
 import {
   REBELION_ARTWORKS,
-  REBELION_LOGO_WHITE,
+  REBELION_LOGO_BLACK,
   getCroppedAspectRatio,
 } from "@/data/rebelionArtworks";
 
@@ -44,7 +44,7 @@ export default function HomePage() {
 
       <LoaderWordmarkHandoff
         brand="REBELION"
-        logoSrc={REBELION_LOGO_WHITE}
+        logoSrc={REBELION_LOGO_BLACK}
       />
 
       <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
@@ -99,7 +99,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45]" data-scene>
+      <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" data-model-hide className="relative z-[45]" data-scene>
         <GalleryWordPanels
           label="Opere 01–13 / Archivio 2026"
           title="Archivio Artistico"
@@ -110,25 +110,30 @@ export default function HomePage() {
             year: artwork.year,
             dimensions: artwork.dimensions,
             technique: artwork.technique,
+            howMade: artwork.howMade,
+            meaning: artwork.meaning,
+            shortSummary: artwork.shortSummary,
             description: artwork.description,
             quote: artwork.quote,
             note: artwork.note,
+            materialsNote: artwork.materialsNote,
             imageSrc: artwork.imageSrc,
             imageAlt: artwork.imageAlt,
             contain: artwork.isOriginalPhoto,
             aspectRatio: getCroppedAspectRatio(artwork),
             crop: artwork.crop,
             clipPolygon: artwork.clipPolygon,
+            accentHex: artwork.world?.accentHex,
           }))}
         />
       </div>
 
-      <div id="team" data-webild-section="AuthorAnonymousSection" data-webild-section-id="AuthorAnonymousSection-1" data-section="team" className="relative z-[45]">
+      <div id="team" data-webild-section="AuthorAnonymousSection" data-webild-section-id="AuthorAnonymousSection-1" data-section="team" data-model-hide className="relative z-[45]">
         <AuthorAnonymousSection
           tag="03 / L'AUTORE"
           title="Un’identità dietro le opere."
           subtitle="Anonimo — REBELION"
-          logoSrc={REBELION_LOGO_WHITE}
+          logoSrc={REBELION_LOGO_BLACK}
           originParagraphs={[
             "REBELION nasce nel 2012 in un garage, da un’idea condivisa con un amico. Il progetto era inizialmente legato all’abbigliamento: dopo tentativi, disegni e prove prende forma un segno che diventa il simbolo del progetto. La prima ricerca non era pittorica, ma aveva già al centro il desiderio di creare qualcosa di autentico, proprio e imperfetto.",
             "Il logo riunisce riferimenti alla terra, all’acqua e al vento; può ricordare, a seconda dell’orientamento, un copricapo o un acchiappasogni. Le lettere «IO» dentro REBELION rimandano all’individuo e, nel tempo, assumono anche un valore spirituale personale.",
@@ -143,7 +148,7 @@ export default function HomePage() {
           facts={[
             {
               label: "Formazione",
-              value: "Percorso artistico autodidatta."
+              value: "Percorso artistico autodidatta; non è dichiarata una formazione accademica nelle belle arti."
             },
             {
               label: "Origine progetto",
@@ -167,25 +172,25 @@ export default function HomePage() {
 
       <div id="process" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="process" className="relative z-[45]">
         <ProcessBentoPanels
-          tag="04 / PRINCIPI"
-          title="La visione artistica"
-          description="I concetti fondamentali della ricerca di REBELION."
+          tag="04 / PROCESSO"
+          title="Tecniche e catalogazione"
+          description="Come nascono e vengono archiviate le opere REBELION."
           items={[
             {
-              title: "Identità e memoria",
-              description: "Ogni opera esplora ricordi intimi e radici personali trasformati in materia."
+              title: "Supporti e pittura",
+              description: "Tela di cotone preimprimitura e pittura acrilica stesa a pennello, con spatolate e stratificazioni."
             },
             {
-              title: "Natura e materia",
-              description: "Elementi naturali e cornici recuperate convivono con equilibrio imperfetto."
+              title: "Materiali di recupero",
+              description: "Cornici di famiglia, telai serigrafici, racle e applicazioni fissate diventano memoria materiale."
             },
             {
-              title: "Simbolismo visivo",
-              description: "Oggetti del passato e geometrie rigide rivelano significati profondi."
+              title: "Firma e numerazione",
+              description: "Ogni opera documentata porta firma frontale e timbro numerato REBELION sul retro."
             },
             {
-              title: "Imperfezione pura",
-              description: "L'imperfezione naturale è il cuore espressivo di ogni tela dell'archivio."
+              title: "Particolarità",
+              description: "REBELION 02 e 05 includono elementi luminosi al buio; assente pasta modellante in 03, 04, 06 e 09."
             }
           ]}
         />
@@ -199,7 +204,7 @@ export default function HomePage() {
           handle="@rebelion.work"
           href={INSTAGRAM_URL}
           buttonText="Vai a @rebelion.work"
-          logoSrc={REBELION_LOGO_WHITE}
+          logoSrc={REBELION_LOGO_BLACK}
         />
       </div>
     </>
