@@ -63,11 +63,11 @@ export default function FooterWordmarkLanding({
         ) : (
           <div ref={rowRef} className="flex text-[length:var(--text-display)]">
             <div ref={wordRef} aria-label={brand} role="img" className="flex w-max shrink-0 items-start">
-              <p aria-hidden="true" className="whitespace-nowrap font-medium leading-[0.9] tracking-[-0.065em]">
+              <p aria-hidden="true" className="whitespace-nowrap font-extralight leading-[0.95] tracking-[0.06em]">
                 {brand}
               </p>
               {mark && (
-                <p aria-hidden="true" className="ml-[0.04em] mt-[0.02em] flex size-[0.15em] items-center justify-center rounded-full border-[0.018em] border-accent text-[length:0.1em] font-medium leading-none text-accent">
+                <p aria-hidden="true" className="ml-[0.04em] mt-[0.02em] flex size-[0.15em] items-center justify-center rounded-full border-[0.018em] border-accent text-[length:0.1em] font-light leading-none text-accent">
                   {mark}
                 </p>
               )}

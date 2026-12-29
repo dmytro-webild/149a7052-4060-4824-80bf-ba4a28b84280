@@ -8,7 +8,16 @@ import { useKitMotion, type KitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Work = { title: string; category: string; description?: string; imageSrc: string; imageAlt?: string };
+type Work = {
+  id?: string;
+  title: string;
+  category: string;
+  description?: string;
+  imageSrc: string;
+  imageAlt?: string;
+  contain?: boolean;
+  aspectRatio?: number;
+};
 
 type GalleryWordPanelsProps = {
   label?: string;
@@ -52,7 +61,7 @@ function Header({ label, title, kit, reduce }: { label: string; title: string; k
           </div>
         )}
         {words.length > 0 && (
-          <h2 aria-label={title} className="max-w-[14em] text-balance text-[length:var(--text-h2)] leading-none tracking-[-0.045em]">
+          <h2 aria-label={title} className="max-w-[14em] text-balance text-[length:var(--text-h2)] font-extralight leading-[1.08] tracking-[0.04em]">
             {words.map((word, i) => (
               <div key={i} aria-hidden="true" className="mr-[0.25em] -mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top last:mr-0">
                 <motion.div
@@ -102,14 +111,17 @@ function Panel({ item, index, total, x, kit, reduce }: { item: Work; index: numb
   const count = String(total).padStart(2, "0");
 
   return (
-    <article className="h-[max(20rem,calc(100svh-30rem))] w-[100vw] px-[var(--gutter)] lg:h-[max(24rem,calc(100svh-18rem))]">
+    <article
+      data-artwork-id={item.id}
+      className="h-[max(20rem,calc(100svh-30rem))] w-[100vw] px-[var(--gutter)] lg:h-[max(24rem,calc(100svh-18rem))]"
+    >
       <div
         className={cn(
           "grid size-full grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-[var(--gutter)]",
           red ? "border border-accent bg-[var(--accent-glass)] text-accent-foreground backdrop-blur-[10px] lg:backdrop-blur-[16px]" : "kit-glass",
         )}
       >
-        <div className="flex items-start justify-between gap-6 font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
+        <div className="flex items-start justify-between gap-6 font-mono text-[length:var(--text-label)] font-light uppercase leading-[1.5] tracking-[var(--label-tracking)]">
           <p className="min-w-0 truncate">
             {number} / {item.category}
           </p>
@@ -125,30 +137,62 @@ function Panel({ item, index, total, x, kit, reduce }: { item: Work; index: numb
         >
           <motion.div
             style={reduce ? undefined : { x: wordX, opacity: wordOpacity }}
-            className="absolute left-1/2 top-1/2 flex w-max -translate-x-1/2 -translate-y-1/2 items-center gap-[0.22em] whitespace-nowrap text-[length:min(clamp(4.5rem,16vw,16rem),24svh)] leading-none tracking-[-0.065em] will-change-transform"
+            className="absolute left-1/2 top-1/2 flex w-max -translate-x-1/2 -translate-y-1/2 items-center gap-[0.22em] whitespace-nowrap text-[length:min(clamp(4.5rem,16vw,16rem),24svh)] font-extralight leading-none tracking-[0.04em] will-change-transform"
           >
             {Array.from({ length: COPIES }, (_, i) => (
               <div key={i} className="flex items-center gap-[0.22em]">
                 <p>{item.title}</p>
-                <div className="size-[0.13em] rounded-full bg-current" />
+                <div className="size-[0.09em] rounded-full bg-current" />
               </div>
             ))}
           </motion.div>
         </div>
 
         <div className="relative z-10 flex items-end justify-between gap-[var(--gap)]">
-          <motion.div initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.2 }} className="w-[clamp(8.5rem,17vw,16rem)] shrink-0">
+          <motion.div
+            initial="hidden"
+            whileInView="shown"
+            viewport={{ once: true, amount: 0.2 }}
+            style={
+              item.contain && item.aspectRatio
+                ? {
+                    width: `min(clamp(7.5rem, 15vw, 14rem), calc(clamp(10rem, 34svh, 21rem) * ${item.aspectRatio}))`,
+                    aspectRatio: String(item.aspectRatio),
+                  }
+                : undefined
+            }
+            className={cn(
+              "shrink-0",
+              item.contain
+                ? item.aspectRatio
+                  ? "max-h-[clamp(10rem,34svh,21rem)]"
+                  : "h-[clamp(10rem,34svh,21rem)] w-[clamp(7.5rem,15vw,14rem)]"
+                : "w-[clamp(8.5rem,17vw,16rem)]",
+            )}
+          >
             <motion.div
+              className={item.contain ? "h-full w-full" : undefined}
               variants={reduce ? undefined : { hidden: { clipPath: "inset(100% 0 0 0)" }, shown: { clipPath: "inset(0% 0 0 0)" } }}
               transition={{ duration: kit.slow, ease: kit.ease }}
             >
-              <motion.div variants={reduce ? undefined : { hidden: { scale: 1.08 }, shown: { scale: 1 } }} transition={{ duration: kit.slow, ease: kit.ease }}>
-                <ImageScrollParallax imageSrc={item.imageSrc} imageAlt={item.imageAlt ?? item.title} strength={0.1} className="rounded-none" />
+              <motion.div
+                className={item.contain ? "h-full w-full" : undefined}
+                variants={reduce ? undefined : { hidden: { scale: item.contain ? 1 : 1.08 }, shown: { scale: 1 } }}
+                transition={{ duration: kit.slow, ease: kit.ease }}
+              >
+                <ImageScrollParallax
+                  imageSrc={item.imageSrc}
+                  imageAlt={item.imageAlt ?? item.title}
+                  strength={item.contain ? 0.03 : 0.1}
+                  fit={item.contain ? "contain" : "cover"}
+                  aspectRatio={item.aspectRatio}
+                  className={item.contain ? "h-full w-full rounded-none" : "rounded-none"}
+                />
               </motion.div>
             </motion.div>
           </motion.div>
           {item.description && (
-            <p className="max-w-[25rem] text-balance text-[length:var(--text-small)] leading-[1.5] opacity-80 lg:text-[length:var(--text-body)]">{item.description}</p>
+            <p className="max-w-[25rem] text-balance text-[length:var(--text-small)] font-light leading-[1.6] opacity-80 lg:text-[length:var(--text-body)]">{item.description}</p>
           )}
         </div>
       </div>
