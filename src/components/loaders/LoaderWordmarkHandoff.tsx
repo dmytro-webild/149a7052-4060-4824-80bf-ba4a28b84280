@@ -60,7 +60,7 @@ const LoaderWordmarkHandoff = ({ brand = "Ostra", mark, introDelay = 1.7, onComp
         transition={{ duration: 0.3, ease: EXPO_OUT }}
         className="flex items-start"
       >
-        <div className="flex overflow-hidden pb-[0.15em] -mb-[0.15em] text-[length:var(--text-h3)] leading-none tracking-[-0.04em]">
+        <div className="flex overflow-hidden pb-[0.15em] -mb-[0.15em] text-[length:var(--text-h3)] font-extralight leading-none tracking-[0.22em]">
           {letters.map((char, i) => (
             <motion.div
               key={i}

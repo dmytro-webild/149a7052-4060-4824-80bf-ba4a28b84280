@@ -80,7 +80,7 @@ const TeamCoverflowCards = ({
     imageAlt: item.imageAlt ?? item.name,
     caption: (
       <div className={cn("flex flex-col gap-[0.25rem] px-[0.25rem] pb-[0.25rem] pt-[0.875rem]", i !== shown && "invisible")}>
-        <h3 className="truncate text-[length:var(--text-body-lg)] leading-[1.2] tracking-[-0.03em]">{item.name}</h3>
+        <h3 className="truncate text-[length:var(--text-body-lg)] font-light leading-[1.25] tracking-[0.02em]">{item.name}</h3>
         {item.role && <p className="truncate font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground">{item.role}</p>}
       </div>
     ),

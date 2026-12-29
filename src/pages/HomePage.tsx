@@ -7,22 +7,28 @@ import ProcessBentoPanels from "@/components/sections/features/ProcessBentoPanel
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
+import RebelionGalleryModel from "@/components/models/RebelionGalleryModel";
+import { REBELION_ARTWORKS } from "@/data/rebelionArtworks";
 
 export default function HomePage() {
   return (
     <>
       <ModelStage
-        shape="arcs"
+        model={<RebelionGalleryModel />}
+        autoRotate={5}
         fixed={{
+          x: 0.72,
+          y: 0.5,
+          scale: 0.72,
           sm: {
             y: 0.8,
-            scale: 0.7
+            scale: 0.72
           },
           scroll: {
-            rotate: 540,
-            tilt: 14,
+            rotate: 360,
+            tilt: 10,
             scale: 0.08,
-            x: 0.05
+            x: 0.04
           }
         }}
         dpr={{
@@ -82,57 +88,16 @@ export default function HomePage() {
         <GalleryWordPanels
           label="Opere 01–13 / Archivio"
           title="Archivio Artistico"
-          items={[
-            {
-              title: "Origini",
-              category: "REBELION 01",
-              description: "Le origini del progetto nel garage del 2012.",
-              imageSrc: "https://img.b2bpic.net/free-photo/closeup-art-tools-studio-paints-brushes-canvas-pencil_633478-1198.jpg",
-              imageAlt: "Closeup of art tools in studio Paints brushes canvas pencil"
-            },
-            {
-              title: "Incompiuta",
-              category: "REBELION 02",
-              description: "L'incompiuta: i sogni custoditi nel tempo.",
-              imageSrc: "https://img.b2bpic.net/free-photo/textured-painted-background-wallpaper-abstract-art-black-white_53876-176800.jpg",
-              imageAlt: "Textured painted background wallpaper, abstract art in black and white"
-            },
-            {
-              title: "Essenza",
-              category: "REBELION 03",
-              description: "L'essenza: il ritorno alle forme originarie.",
-              imageSrc: "https://img.b2bpic.net/free-photo/black-white-old-wooden-texture_23-2148096018.jpg",
-              imageAlt: "Black and white old wooden texture"
-            },
-            {
-              title: "Ricordi",
-              category: "REBELION 08",
-              description: "Intrappolato nei ricordi: cornici familiari.",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-greenish-gold-frame-with-flowers-black-surface_141793-17696.jpg",
-              imageAlt: "Top view of greenish gold frame with flowers on a black surface"
-            },
-            {
-              title: "Speranza",
-              category: "REBELION 10",
-              description: "La speranza: la luce verde nel caos.",
-              imageSrc: "https://img.b2bpic.net/free-photo/empty-green-studio-well-use-as-backgroundwebsite-templateframe_1258-79944.jpg",
-              imageAlt: "Empty green studio well use as backgroundwebsite templateframe"
-            },
-            {
-              title: "Torello",
-              category: "REBELION 11",
-              description: "Torello: autoritratto giocoso in verde.",
-              imageSrc: "https://img.b2bpic.net/free-photo/elevated-view-smiling-woman-covered-with-holi-color-powder_23-2148129255.jpg",
-              imageAlt: "An elevated view of smiling woman covered with holi color powder"
-            },
-            {
-              title: "Aumentata",
-              category: "REBELION 12",
-              description: "Realtà aumentata: l'infanzia e il nonno.",
-              imageSrc: "https://img.b2bpic.net/free-photo/elevated-view-picture-frame-multi-colored-crumpled-paper_23-2147826758.jpg",
-              imageAlt: "Elevated view of picture frame over multi colored crumpled paper"
-            }
-          ]}
+          items={REBELION_ARTWORKS.map((artwork) => ({
+            id: artwork.id,
+            title: artwork.title,
+            category: artwork.category,
+            description: artwork.description,
+            imageSrc: artwork.imageSrc,
+            imageAlt: artwork.imageAlt,
+            contain: artwork.isOriginalPhoto,
+            aspectRatio: artwork.aspectRatio,
+          }))}
         />
       </div>
 

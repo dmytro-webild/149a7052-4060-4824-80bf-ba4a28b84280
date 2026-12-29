@@ -122,7 +122,7 @@ const AboutStatementBand = ({
               {[0, 1, 2].map((copy) =>
                 items.map((item, index) => (
                   <div key={`${copy}-${index}`} aria-hidden="true" className="flex shrink-0 items-center">
-                    <p className="whitespace-nowrap px-[clamp(1rem,2.5vw,2.25rem)] text-[length:var(--text-h1)] leading-[1.05] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)]">
+                    <p className="whitespace-nowrap px-[clamp(1rem,2.5vw,2.25rem)] text-[length:var(--text-h1)] font-extralight leading-[1.05] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)]">
                       {item.title}
                     </p>
                     <svg viewBox="0 0 16 16" className="size-[clamp(0.75rem,1.2vw,1.125rem)] shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="1.4">

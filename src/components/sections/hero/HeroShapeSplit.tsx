@@ -109,7 +109,7 @@ const HeroShapeSplit = ({
 
             <h1
               aria-label={title}
-              className="mt-[1.75rem] text-balance text-[length:calc(var(--text-h1)*0.85)] leading-[1] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.5rem]"
+              className="mt-[1.75rem] text-balance text-[length:calc(var(--text-h1)*0.85)] font-extralight leading-[1.05] tracking-[0.12em] [overflow-wrap:anywhere] lg:mt-[2.5rem]"
             >
               {words.map((word, i) => (
                 <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
@@ -129,7 +129,7 @@ const HeroShapeSplit = ({
                 initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={go ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: slow, ease, delay: 0.12 }}
-                className="mt-[1.25rem] max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] lg:mt-[1.5rem]"
+                className="mt-[1.25rem] max-w-[34rem] text-balance text-[length:var(--text-body)] font-light leading-[1.6] tracking-[0.015em] lg:mt-[1.5rem]"
               >
                 {description}
               </motion.p>

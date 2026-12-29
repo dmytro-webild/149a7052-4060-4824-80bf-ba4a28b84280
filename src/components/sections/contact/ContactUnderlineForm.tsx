@@ -88,7 +88,7 @@ const ContactUnderlineForm = ({
                     placeholder={field.placeholder}
                     required={field.required}
                     rows={3}
-                    className="w-full resize-none bg-transparent pb-[0.75rem] text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.03em] text-foreground outline-none placeholder:text-foreground/90"
+                    className="w-full resize-none bg-transparent pb-[0.75rem] text-[length:var(--text-body-lg)] font-light leading-[1.4] tracking-[0.015em] text-foreground outline-none placeholder:text-foreground/70"
                   />
                 ) : (
                   <input
@@ -96,7 +96,7 @@ const ContactUnderlineForm = ({
                     type={field.type ?? "text"}
                     placeholder={field.placeholder}
                     required={field.required}
-                    className="w-full bg-transparent pb-[0.75rem] text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.03em] text-foreground outline-none placeholder:text-foreground/90"
+                    className="w-full bg-transparent pb-[0.75rem] text-[length:var(--text-body-lg)] font-light leading-[1.4] tracking-[0.015em] text-foreground outline-none placeholder:text-foreground/70"
                   />
                 )}
                 <motion.div variants={wipe(i)} aria-hidden="true" className="-mt-[0.75rem] h-px w-full bg-input transition-colors duration-300 group-focus-within:bg-foreground" />
@@ -111,7 +111,7 @@ const ContactUnderlineForm = ({
                 transition={{ duration: slow * 0.5, ease }}
                 className="flex flex-col gap-[1rem]"
               >
-                <legend className="mb-[1rem] text-[length:var(--text-body-lg)] leading-[1.2] tracking-[-0.03em]">{servicesLabel}</legend>
+                <legend className="mb-[1rem] text-[length:var(--text-body-lg)] font-light leading-[1.3] tracking-[0.02em]">{servicesLabel}</legend>
                 <div className="flex flex-wrap gap-[0.5rem]">
                   {services.map((service, i) => (
                     <button

@@ -68,7 +68,7 @@ const NavbarMenuPill = ({
             </svg>
           )}
           <div className="flex items-start">
-            <p className="truncate text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em]">{brand}</p>
+            <p className="truncate text-[length:var(--text-body)] font-light leading-[1.5] tracking-[0.14em]">{brand}</p>
             {mark && <p className="text-[length:var(--text-label)] leading-none text-accent">{mark}</p>}
           </div>
         </a>
@@ -115,7 +115,7 @@ const NavbarMenuPill = ({
                         initial={reduce ? false : { y: "110%" }}
                         animate={{ y: "0%" }}
                         transition={{ duration: 1, ease: EXPO_OUT, delay: 0.2 + i * 0.06 }}
-                        className="text-[length:var(--text-h2)] leading-none tracking-[-0.045em] [overflow-wrap:anywhere] transition-colors duration-300 group-hover:text-accent"
+                        className="text-[length:var(--text-h2)] font-extralight leading-[1.08] tracking-[0.04em] [overflow-wrap:anywhere] transition-colors duration-300 group-hover:text-accent"
                       >
                         {item.name}
                       </motion.p>
