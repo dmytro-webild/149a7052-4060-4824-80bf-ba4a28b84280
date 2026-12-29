@@ -152,7 +152,7 @@ function PaintedQuestionMark({ logoSrc }: { logoSrc?: string }) {
           )}
           <span>REBELION</span>
         </span>
-        <span className="text-muted-foreground">Identità ignota</span>
+        <span className="text-muted-foreground"></span>
       </div>
     </div>
   );
