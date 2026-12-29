@@ -401,11 +401,12 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     category: "REBELION 10",
     year: "2026",
     dimensions: "180 × 120 × 4 cm",
-    technique: "Pittura acrilica e sabbia su tela riutilizzata.",
+    technique:
+      "Pittura acrilica e sabbia su tela di recupero, lavorazione con rullo, spatola e pennello.",
     description:
-      "La speranza: la luce verde nel caos. Una figura verde silenziosa che corre nell’oscurità.",
+      "L’opera nasce come rappresentazione di me stesso in un momento di difficoltà, diviso tra ciò che mi circonda e ciò che desidero raggiungere.Una figura verde, dalle sembianze robotiche, corre attraverso un ambiente oscuro e caotico. È una visione distorta della realtà, nella quale l’essere umano rischia di trasformarsi in una macchina, perdendo il contatto con la propria natura.Il verde rappresenta la speranza, la forza che mi spinge a continuare anche quando non riesco a vedere chiaramente una via d’uscita.La figura non ha una bocca, perché non sempre è facile trovare le parole per esprimere ciò che si prova.",
     meaning:
-      "Una figura verde silenziosa che corre nell’oscurità, simbolo di speranza.",
+      "Il numero 10 richiama visivamente l’«IO» racchiuso nel nome REBELION. Allo stesso tempo, l’1 e lo 0 sono le due cifre del linguaggio binario, simbolo del mondo digitale e della rappresentazione artificiale della realtà.L’identità individuale si confronta così con la propria trasformazione in macchina, senza perdere ciò che la rende umana: la capacità di sperare.Anche la tela, precedentemente stampata, è stata recuperata e ricoperta, diventando essa stessa simbolo della possibilità di ricominciare.",
     shortSummary:
       "Una figura verde silenziosa che corre nell’oscurità, simbolo di speranza.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537125395-6zzg036n.jpg",
