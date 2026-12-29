@@ -39,8 +39,8 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutStatementBand" data-webild-section-id="AboutStatementBand-1" data-section="about" className="relative z-[45]">
         <AboutStatementBand
-          tag="01 / MANIFESTO"
-          title="Manifesto: Imperfected by nature."
+          tag="01 / FILOSOFIA"
+          title="Filosofia: Imperfected by nature."
           description="REBELION è uno spazio di libertà creativa: non cerco la perfezione come condizione per creare, lascio che errori, segni e materia facciano parte del risultato. Non nasce con uno scopo commerciale; condivido affinché chi guarda possa trovare la propria interpretazione."
           button={{
             text: "Scopri l'archivio",
@@ -107,7 +107,7 @@ export default function HomePage() {
           title="Un’identità dietro le opere."
           subtitle="Anonimo — "
           originParagraphs={[
-            " nasce nel 2012 in un garage, da un’idea condivisa con un amico. Il progetto era inizialmente legato all’abbigliamento: dopo tentativi, disegni e prove prende forma un segno che diventa il simbolo del progetto. La prima ricerca non era pittorica, ma aveva già al centro il desiderio di creare qualcosa di autentico, proprio e imperfetto.",
+            "REBELION nasce nel 2012 in un garage, da un’idea condivisa di due amici. Il progetto era legato all’abbigliamento: dopo tentativi, disegni e prove prende forma un segno che diventa il simbolo del progetto. La prima ricerca non era pittorica, ma aveva già al centro il desiderio di creare qualcosa di autentico, proprio e imperfetto.",
             "Il logo riunisce riferimenti alla terra, all’acqua e al vento; può ricordare, a seconda dell’orientamento, un copricapo o un acchiappasogni. Le lettere «IO» dentro  rimandano all’individuo e, nel tempo, assumono anche un valore spirituale personale.",
             "La familiarità con il mondo della stampa e della serigrafia rimane parte dell’immaginario e dei materiali. Soltanto nel 2026  assume in modo significativo la forma di una serie di opere pittoriche e materiche: un nuovo inizio, non quindici anni di carriera nella pittura."
           ]}
