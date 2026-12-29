@@ -324,10 +324,11 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "60 × 35 × 4 cm",
     technique:
-      "Tecnica mista acrilica, materiali d’archivio nascosti e cornice recuperata.",
+      "Pittura acrilica materica su tela, collage di etichette e stampa serigrafica recuperate, assemblaggio con cornice di recupero fissata direttamente sulla tela.",
     description:
-      "Intrappolato nei ricordi: cornici familiari. Tecnica mista acrilica con materiali d’archivio nascosti e cornice recuperata.",
-    meaning: "Memoria, storia familiare e identità.",
+      "L’opera nasce da una riflessione sul rapporto tra il passato, i ricordi e la nostra identità.Durante la lavorazione è emerso spontaneamente un volto rosso, racchiuso all’interno di una cornice appartenuta a mio nonno.I ricordi fanno parte di ciò che siamo, custodiscono le nostre radici e contribuiscono a costruire la nostra identità. A volte, però, possono diventare una prigione dalla quale è difficile uscire.",
+    meaning:
+      "Sotto gli strati di colore si nascondono alcune etichette di prodotti utilizzati da mio nonno per dipingere e una stampa serigrafica recuperata da un vecchio quadro aziendale.Frammenti del mio passato che rimangono presenti nella materia, anche quando non sono più completamente visibili.La pittura continua oltre i margini della cornice, suggerendo la possibilità di andare oltre i propri ricordi.",
     shortSummary: "Memoria, storia familiare e identità.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537125394-jkemftu8.jpg",
     imageAlt: "REBELION 08 — Intrappolato nei ricordi, opera con cornice dipinta in verde, rosa e crema su tela viola scuro con volto rosso stilizzato e gocce bianche",
