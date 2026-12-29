@@ -183,20 +183,19 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
   },
   {
     id: "04",
-    title: "Player 1 / Player 2",
+    title: "Player",
     category: "REBELION 04",
     year: "2026",
     dimensions: "70 × 50 × 1,8 cm",
     technique:
-      "Pittura acrilica su supporto pittorico, superfici stratificate e interventi gestuali. Nessuna pasta modellante.",
-    howMade:
-      "Opera realizzata insieme al fratello. La composizione, divisa da una fascia chiara, richiama lo schermo condiviso della PlayStation. Sui lati si trovano scritte che identificano il colore del rispettivo player.",
+      "Pittura acrilica su tela, con sovrapposizioni di colore, segni gestuali e scritte laterali. Opera realizzata insieme al fratello dell'artista.",
+    howMade: "",
     meaning:
-      "Il rosso è il colore preferito di Christian, il blu quello del fratello. Giorno e notte, connessioni e cultura gamer/MLG si legano al ricordo delle partite condivise da bambini: due giocatori, due identità e una storia comune.",
+      "Sui bordi laterali del quadro sono presenti scritte che identificano i due giocatori e i rispettivi colori. I riferimenti al giorno, alla notte e alla cultura dei videogiochi completano una composizione che richiama lo schermo diviso delle partite di un tempo.",
     shortSummary:
       "Lo schermo diviso della PlayStation, i colori preferiti e le scritte dei player: il ricordo di due fratelli cresciuti giocando insieme.",
     description:
-      "Lo schermo diviso della PlayStation, i colori preferiti e le scritte dei player: il ricordo di due fratelli cresciuti giocando insieme.",
+      "Player nasce dal ricordo delle partite alla PlayStation condivise da bambini, quando due fratelli giocavano insieme davanti allo stesso schermo.La tela è divisa in due mondi cromatici: il rosso, colore preferito dell'artista, e il blu, quello di suo fratello. Una fascia bianca centrale richiama la separazione dello schermo durante le partite multiplayer.Realizzata insieme al fratello, l'opera trasforma un ricordo digitale in qualcosa di fisico. Due giocatori, due identità diverse, ma un'esperienza condivisa che rimane nel tempo.",
     materialsNote:
       "Attribuzione formale dei crediti e nome del fratello da concordare prima dell’uso pubblico.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798536821669-p2cwgvr2.jpg",
