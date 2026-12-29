@@ -1,82 +1,45 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion } from "motion/react";
+"use client";
+
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { Maximize2, X } from "lucide-react";
-import HorizontalScrollSection from "@/components/animation/HorizontalScrollSection";
-import ImpastoArtworkView from "@/components/gallery/ImpastoArtworkView";
+import { ArrowLeft, ArrowRight, Maximize2, Minimize2, X } from "lucide-react";
+import Media from "@/components/kit/Media";
 import { useKitMotion, type KitMotion } from "@/components/kit/kitMotion";
-import type { ArtworkCrop, RebelionArtwork } from "@/data/rebelionArtworks";
+import type { ArtworkCrop } from "@/data/rebelionArtworks";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Work = {
+export type Work = {
   id?: string;
   title: string;
   category: string;
   year?: string;
   dimensions?: string;
   technique?: string;
+  howMade?: string;
+  meaning?: string;
+  shortSummary?: string;
   description?: string;
   quote?: string;
   note?: string;
+  materialsNote?: string;
   imageSrc: string;
   imageAlt?: string;
   contain?: boolean;
   aspectRatio?: number;
   crop?: ArtworkCrop;
   clipPolygon?: [number, number][];
+  accentHex?: string;
 };
-
-function toArtworkModel(item: Work): RebelionArtwork {
-  return {
-    id: item.id ?? item.title,
-    title: item.title,
-    category: item.category,
-    year: item.year,
-    dimensions: item.dimensions,
-    technique: item.technique,
-    description: item.description,
-    quote: item.quote,
-    note: item.note,
-    imageSrc: item.imageSrc,
-    imageAlt: item.imageAlt ?? item.title,
-    isOriginalPhoto: item.contain ?? true,
-    aspectRatio: item.aspectRatio,
-    crop: item.crop,
-    clipPolygon: item.clipPolygon,
-  };
-}
-
-function CroppedArtwork({
-  item,
-  lazy = true,
-  lightbox = false,
-  className,
-}: {
-  item: Work;
-  lazy?: boolean;
-  lightbox?: boolean;
-  className?: string;
-}) {
-  const ratio = item.aspectRatio ?? 0.75;
-  const artwork = toArtworkModel(item);
-
-  return (
-    <ImpastoArtworkView
-      artwork={artwork}
-      eager={!lazy}
-      maxTilt={lightbox ? 3.2 : 4.6}
-      sheenIntensity={lightbox ? 0.92 : 0.78}
-      className={cn("shrink-0", className)}
-      imageClassName="block"
-      style={{
-        width: `min(100cqw, ${(ratio * 100).toFixed(4)}cqh)`,
-        height: `min(100cqh, ${(100 / ratio).toFixed(4)}cqw)`,
-      }}
-    />
-  );
-}
 
 type GalleryWordPanelsProps = {
   label?: string;
@@ -86,30 +49,103 @@ type GalleryWordPanelsProps = {
   className?: string;
 };
 
-function Header({ label, title, kit, reduce }: { label: string; title: string; kit: KitMotion; reduce: boolean | null }) {
+function FlatArtworkFrame({
+  item,
+  eager = false,
+  className,
+  shadow = true,
+}: {
+  item: Work;
+  eager?: boolean;
+  className?: string;
+  shadow?: boolean;
+}) {
+  const crop = item.crop;
+  const visibleW = crop ? Math.max(0.05, 1 - crop.left - crop.right) : 1;
+  const visibleH = crop ? Math.max(0.05, 1 - crop.top - crop.bottom) : 1;
+  const clipPath =
+    item.clipPolygon && item.clipPolygon.length >= 3
+      ? `polygon(${item.clipPolygon
+          .map(([x, y]) => `${(x * 100).toFixed(2)}% ${(y * 100).toFixed(2)}%`)
+          .join(", ")})`
+      : undefined;
+
+  return (
+    <div
+      className={cn("relative overflow-hidden", className)}
+      style={{
+        clipPath,
+        filter: shadow ? "drop-shadow(0 20px 32px rgba(23, 22, 20, 0.2))" : undefined,
+      }}
+    >
+      <Media
+        src={item.imageSrc}
+        alt={item.imageAlt ?? item.title}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        draggable={false}
+        className="pointer-events-none max-w-none select-none object-fill"
+        style={
+          crop
+            ? {
+                position: "absolute",
+                width: `${(100 / visibleW).toFixed(4)}%`,
+                height: `${(100 / visibleH).toFixed(4)}%`,
+                left: `-${((crop.left / visibleW) * 100).toFixed(4)}%`,
+                top: `-${((crop.top / visibleH) * 100).toFixed(4)}%`,
+              }
+            : {
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                objectFit: item.contain === false ? "cover" : "contain",
+              }
+        }
+      />
+    </div>
+  );
+}
+
+function Header({
+  label,
+  title,
+  kit,
+  reduce,
+}: {
+  label: string;
+  title: string;
+  kit: KitMotion;
+  reduce: boolean | null;
+}) {
   const words = title.trim().split(/\s+/).filter(Boolean);
   const steps = Math.max(1, label.length);
   const typed = steps * 0.02;
   return (
-    <div className="flex flex-col gap-[0.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[var(--gap)]">
+    <div className="flex flex-col gap-[0.625rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[var(--gap)]">
       <div className="flex min-w-0 flex-col gap-[0.625rem]">
         {label && (
-          <div className="flex items-center gap-[14px] font-mono text-[length:var(--text-label)] uppercase leading-[1.4] tracking-[var(--label-tracking)]">
-            <motion.p
-              initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
-              whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-              viewport={{ once: true }}
-              transition={{ duration: typed, ease: (t: number) => Math.floor(t * steps) / steps }}
-              className="whitespace-nowrap text-muted-foreground"
-            >
-              {label}
-            </motion.p>
-          </div>
+          <motion.p
+            initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
+            whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+            viewport={{ once: true }}
+            transition={{ duration: typed, ease: (t: number) => Math.floor(t * steps) / steps }}
+            className="whitespace-nowrap font-mono text-[length:var(--text-label)] uppercase leading-[1.4] tracking-[var(--label-tracking)] text-muted-foreground"
+          >
+            {label}
+          </motion.p>
         )}
         {words.length > 0 && (
-          <h2 aria-label={title} className="text-balance text-[length:clamp(1.75rem,3vw,3rem)] font-extralight leading-[1.08] tracking-[0.04em]">
+          <h2
+            aria-label={title}
+            className="text-balance text-[length:var(--text-h2)] font-extralight leading-[1.06] tracking-[0.04em]"
+          >
             {words.map((word, i) => (
-              <div key={`${word}-${i}`} aria-hidden="true" className="mr-[0.25em] -mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top last:mr-0">
+              <div
+                key={`${word}-${i}`}
+                aria-hidden="true"
+                className="mr-[0.25em] -mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-top last:mr-0"
+              >
                 <motion.div
                   initial={reduce ? false : { y: "110%" }}
                   whileInView={{ y: "0%" }}
@@ -123,247 +159,683 @@ function Header({ label, title, kit, reduce }: { label: string; title: string; k
           </h2>
         )}
       </div>
-      <p className="hidden font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground lg:block">
-        Scorri per sfogliare · Clicca sull’opera per ingrandire
+      <p className="max-w-[24rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] tracking-[var(--label-tracking)] text-muted-foreground lg:text-right">
+        Trascina per ruotare · Clicca su un’opera per entrare nel suo mondo
       </p>
     </div>
   );
 }
 
-function Panel({
-  item,
-  index,
-  total,
-  kit,
-  reduce,
-  onSelect,
-}: {
-  item: Work;
-  index: number;
-  total: number;
-  kit: KitMotion;
-  reduce: boolean | null;
-  onSelect: (work: Work) => void;
-}) {
-  const number = item.id ?? String(index + 1).padStart(2, "0");
-  const count = String(total).padStart(2, "0");
-  const ratio = item.aspectRatio ?? 0.78;
-  const isLandscape = ratio > 1.05;
-  const metaLine = [item.year, item.dimensions].filter(Boolean).join("  |  ");
-  const hasMoreOnMobile = Boolean(
-    (item.description && item.description.length > 90) || item.quote || item.technique,
-  );
+function normalizeDeg(deg: number): number {
+  const m = deg % 360;
+  return m < 0 ? m + 360 : m;
+}
 
-  return (
-    <article
-      data-artwork-id={item.id}
-      className="h-[calc(100svh-9.5rem)] w-[100vw] px-[var(--gutter)] lg:h-[calc(100svh-10.5rem)]"
-    >
-      <div className="mx-auto flex h-full w-[var(--container)] flex-col gap-[0.875rem] border-t border-border/80 py-[clamp(0.75rem,2svh,1.75rem)] lg:grid lg:grid-cols-12 lg:grid-rows-1 lg:items-center lg:gap-[clamp(2rem,4vw,4.5rem)] lg:py-[clamp(1rem,2.5svh,2rem)]">
-        <div
-          className={cn(
-            "relative flex min-h-[55%] w-full flex-1 items-center justify-center lg:h-full lg:min-h-0 lg:flex-none",
-            isLandscape ? "lg:col-span-8" : "lg:col-span-7",
-          )}
-        >
-          <button
-            type="button"
-            onClick={() => onSelect(item)}
-            aria-label={`Ingrandisci ${item.category} — ${item.title}`}
-            className="group relative flex h-full max-h-full w-full items-center justify-center overflow-hidden bg-transparent text-left outline-none focus-visible:ring-1 focus-visible:ring-foreground"
-          >
-            <motion.div
-              initial={reduce ? false : { opacity: 0, scale: 0.985 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: kit.slow * 0.85, ease: kit.ease }}
-              className="relative flex h-full w-full items-center justify-center [container-type:size]"
-            >
-              <CroppedArtwork item={item} />
-            </motion.div>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1.5 border border-foreground/20 bg-background/80 px-2.5 py-1.5 font-mono text-[0.65rem] uppercase tracking-[var(--label-tracking)] text-foreground opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-            >
-              <Maximize2 className="size-3" strokeWidth={1.3} />
-              <span>Ingrandisci</span>
-            </div>
-          </button>
-        </div>
-
-        <div
-          className={cn(
-            "flex max-h-[38%] min-h-0 min-w-0 shrink-0 flex-col gap-[0.625rem] overflow-y-auto overscroll-contain lg:h-full lg:max-h-none lg:justify-center lg:gap-[1.5rem] lg:overflow-visible lg:border-l lg:border-border/70 lg:pl-[clamp(1.5rem,3vw,3rem)]",
-            isLandscape ? "lg:col-span-4" : "lg:col-span-5",
-          )}
-        >
-          <div className="flex items-center justify-between gap-4 font-mono text-[length:var(--text-label)] font-light uppercase leading-[1.5] tracking-[var(--label-tracking)] text-muted-foreground">
-            <p className="truncate">{item.category}</p>
-            <p className="shrink-0 whitespace-nowrap">
-              {number} / {count}
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-[0.5rem] lg:gap-[1rem]">
-            <h3 className="text-balance text-[length:clamp(1.375rem,2.75vw,3rem)] font-extralight leading-[1.08] tracking-[0.04em] text-foreground [overflow-wrap:anywhere]">
-              {item.title}
-            </h3>
-
-            {metaLine && (
-              <p className="border-b border-border/80 pb-[0.5rem] font-mono text-[length:var(--text-label)] font-light uppercase tracking-[var(--label-tracking)] text-muted-foreground lg:pb-[0.625rem]">
-                {metaLine}
-              </p>
-            )}
-
-            {item.description && (
-              <p className="line-clamp-3 max-w-[34rem] text-[length:var(--text-small)] font-light leading-[1.55] text-foreground/90 lg:line-clamp-none lg:text-[length:var(--text-body)] lg:leading-[1.65]">
-                {item.description}
-              </p>
-            )}
-
-            {item.quote && (
-              <blockquote className="hidden max-w-[34rem] border-l border-foreground/30 pl-4 text-[length:var(--text-small)] font-light italic leading-[1.55] text-foreground/85 lg:block lg:text-[length:var(--text-body)]">
-                {item.quote}
-              </blockquote>
-            )}
-
-            {item.technique && (
-              <p className="hidden max-w-[34rem] text-[length:var(--text-small)] font-light leading-[1.55] text-muted-foreground lg:block">
-                {item.technique}
-              </p>
-            )}
-
-            {item.note && (
-              <p className="font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] text-foreground/75">
-                ✦ {item.note}
-              </p>
-            )}
-
-            {hasMoreOnMobile && (
-              <button
-                type="button"
-                onClick={() => onSelect(item)}
-                className="mt-0.5 inline-flex self-start font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] text-foreground underline underline-offset-4 lg:hidden"
-              >
-                Scheda completa
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-    </article>
-  );
+function signedAngleDiff(angleDeg: number, targetDeg: number): number {
+  let diff = ((angleDeg - targetDeg + 180) % 360) - 180;
+  if (diff < -180) diff += 360;
+  return diff;
 }
 
 export default function GalleryWordPanels({
-  label = "Opere 01–13 / Archivio",
+  label = "Opere 01–13 / Archivio 2026",
   title = "Archivio Artistico",
   items = [],
   ariaLabel,
   className,
 }: GalleryWordPanelsProps) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() ?? false;
   const kit = useKitMotion();
-  const x = useMotionValue(0);
-  const [selected, setSelected] = useState<Work | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
+  const count = items.length;
+  const stepDeg = count > 0 ? 360 / count : 360;
+
+  // Rotation state stored in refs for silky 60fps updates without re-rendering React tree
+  const rotRef = useRef(0);
+  const targetRotRef = useRef<number | null>(null);
+  const velRef = useRef(0);
+  const draggingRef = useRef(false);
+  const dragStartXRef = useRef(0);
+  const dragLastXRef = useRef(0);
+  const dragLastTRef = useRef(0);
+  const dragMovedRef = useRef(false);
+  const resetDragTimerRef = useRef<number | null>(null);
+  const hoveredRef = useRef(false);
+  const visibleRef = useRef(true);
+
+  const [stageWidth, setStageWidth] = useState(1200);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [zoomedIn, setZoomedIn] = useState(false);
+
+  const activeIndexRef = useRef(0);
+  const selectedIndexRef = useRef<number | null>(null);
   useEffect(() => {
-    if (!selected) return;
+    selectedIndexRef.current = selectedIndex;
+    if (selectedIndex === null) setZoomedIn(false);
+  }, [selectedIndex]);
+
+  // Measure stage so ring radius and card size stay crisp from phone to desktop
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const update = () => setStageWidth(Math.max(320, el.clientWidth));
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const isCompact = stageWidth < 680;
+  const baseCardHeight = isCompact
+    ? Math.min(255, Math.max(195, stageWidth * 0.56))
+    : Math.min(350, Math.max(265, stageWidth * 0.28));
+  const ringRadius = useMemo(() => {
+    if (count <= 2) return isCompact ? 180 : 320;
+    const avgChord = isCompact ? baseCardHeight * 0.92 : baseCardHeight * 0.98;
+    const minRadius = isCompact ? 310 : 540;
+    const computed = avgChord / (2 * Math.sin(Math.PI / count));
+    return Math.max(minRadius, computed);
+  }, [count, baseCardHeight, isCompact]);
+
+  // Pause auto-rotation when section is off-screen
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        visibleRef.current = entries.some((e) => e.isIntersecting);
+      },
+      { threshold: 0.05 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Main 60fps ring animation loop
+  useEffect(() => {
+    if (count === 0) return;
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const applyTransforms = (rotDeg: number) => {
+      const ring = ringRef.current;
+      if (ring) {
+        ring.style.transform = `translateZ(-${ringRadius.toFixed(1)}px) rotateY(${rotDeg.toFixed(3)}deg)`;
+      }
+
+      let bestIdx = 0;
+      let bestAbs = Infinity;
+
+      for (let i = 0; i < count; i += 1) {
+        const cardAngle = i * stepDeg;
+        const diff = signedAngleDiff(cardAngle + rotDeg, 0);
+        const absDiff = Math.abs(diff);
+        if (absDiff < bestAbs) {
+          bestAbs = absDiff;
+          bestIdx = i;
+        }
+        const card = cardRefs.current[i];
+        if (!card) continue;
+        // 1 at front, 0 at back
+        const frontness = Math.max(0, Math.cos((diff * Math.PI) / 180));
+        const opacity = 0.22 + frontness * 0.78;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = String(Math.round(frontness * 100));
+        card.style.filter = `brightness(${(0.86 + frontness * 0.14).toFixed(3)})`;
+      }
+
+      if (bestIdx !== activeIndexRef.current) {
+        activeIndexRef.current = bestIdx;
+        setActiveIndex(bestIdx);
+      }
+    };
+
+    applyTransforms(rotRef.current);
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      if (!draggingRef.current && selectedIndexRef.current === null) {
+        if (targetRotRef.current !== null) {
+          const diff = targetRotRef.current - rotRef.current;
+          if (Math.abs(diff) < 0.08) {
+            rotRef.current = targetRotRef.current;
+            targetRotRef.current = null;
+          } else {
+            rotRef.current += diff * Math.min(1, dt * 7.5);
+          }
+        } else if (Math.abs(velRef.current) > 0.25) {
+          rotRef.current += velRef.current * dt;
+          velRef.current *= Math.pow(0.06, dt);
+        } else if (!hoveredRef.current && !reduce && visibleRef.current) {
+          velRef.current = 0;
+          rotRef.current -= 5.2 * dt;
+        }
+      }
+
+      applyTransforms(rotRef.current);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [count, stepDeg, ringRadius, reduce]);
+
+  // Lock body scroll & keyboard navigation when inside an artwork's world
+  useEffect(() => {
+    if (selectedIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelected(null);
+      if (event.key === "Escape") {
+        setSelectedIndex(null);
+      } else if (event.key === "ArrowRight") {
+        setZoomedIn(false);
+        setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % count));
+      } else if (event.key === "ArrowLeft") {
+        setZoomedIn(false);
+        setSelectedIndex((prev) => (prev === null ? null : (prev - 1 + count) % count));
+      }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selected]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedIndex, count]);
+
+  const spinToIndex = useCallback(
+    (index: number) => {
+      if (count === 0) return;
+      const normalized = ((index % count) + count) % count;
+      const desired = -normalized * stepDeg;
+      const currentNorm = normalizeDeg(rotRef.current);
+      const desiredNorm = normalizeDeg(desired);
+      let delta = desiredNorm - currentNorm;
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
+      velRef.current = 0;
+      targetRotRef.current = rotRef.current + delta;
+    },
+    [count, stepDeg],
+  );
+
+  const clearResetDragTimer = useCallback(() => {
+    if (resetDragTimerRef.current !== null) {
+      window.clearTimeout(resetDragTimerRef.current);
+      resetDragTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearResetDragTimer, [clearResetDragTimer]);
+
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (selectedIndex !== null) return;
+    clearResetDragTimer();
+    draggingRef.current = true;
+    dragMovedRef.current = false;
+    targetRotRef.current = null;
+    velRef.current = 0;
+    dragStartXRef.current = event.clientX;
+    dragLastXRef.current = event.clientX;
+    dragLastTRef.current = performance.now();
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!draggingRef.current) return;
+    const dx = event.clientX - dragLastXRef.current;
+    const totalDx = event.clientX - dragStartXRef.current;
+    if (Math.abs(totalDx) > 8) {
+      dragMovedRef.current = true;
+    }
+    const now = performance.now();
+    const dt = Math.max(0.008, (now - dragLastTRef.current) / 1000);
+    const sensitivity = isCompact ? 0.24 : 0.16;
+    rotRef.current += dx * sensitivity;
+    velRef.current = (dx * sensitivity) / dt;
+    dragLastXRef.current = event.clientX;
+    dragLastTRef.current = now;
+  };
+
+  const handlePointerUp = () => {
+    draggingRef.current = false;
+    clearResetDragTimer();
+    if (dragMovedRef.current) {
+      resetDragTimerRef.current = window.setTimeout(() => {
+        dragMovedRef.current = false;
+        resetDragTimerRef.current = null;
+      }, 0);
+    }
+  };
+
+  const openArtworkWorld = (index: number) => {
+    clearResetDragTimer();
+    dragMovedRef.current = false;
+    spinToIndex(index);
+    setZoomedIn(false);
+    setSelectedIndex(index);
+  };
+
+  const handleCardClick = (index: number) => {
+    if (dragMovedRef.current) {
+      clearResetDragTimer();
+      dragMovedRef.current = false;
+      return;
+    }
+    openArtworkWorld(index);
+  };
+
+  const activeWork = items[activeIndex] ?? items[0];
+  const selectedWork = selectedIndex !== null ? items[selectedIndex] : null;
+  const accentColor = selectedWork?.accentHex ?? "#171614";
+  const selectedMeta = selectedWork
+    ? [selectedWork.category, selectedWork.year, selectedWork.dimensions].filter(Boolean).join("  ·  ")
+    : "";
+
+  const storyText = selectedWork?.meaning || selectedWork?.description;
+  const showShortSummary =
+    Boolean(selectedWork?.shortSummary) &&
+    selectedWork?.shortSummary !== storyText &&
+    Boolean(selectedWork?.meaning);
 
   return (
     <section
+      ref={sectionRef}
       aria-label={ariaLabel ?? "Archivio Artistico"}
-      className={cn("rebelion-canvas-surface relative overflow-x-clip text-foreground", className)}
+      className={cn(
+        "rebelion-canvas-surface relative overflow-x-clip py-[var(--section-space)] text-foreground",
+        className,
+      )}
     >
-      <HorizontalScrollSection
-        compact
-        progress
-        x={x}
-        header={<Header label={label} title={title} kit={kit} reduce={reduce} />}
-        headerClassName="w-[var(--container)] max-w-none px-0 pt-[clamp(3.75rem,7svh,5rem)]"
-        bodyClassName="mt-[clamp(0.5rem,1.5svh,1.25rem)]"
-        trackClassName="gap-0 px-0 md:gap-0"
-        className="py-0"
-      >
-        {items.map((item, index) => (
-          <Panel
-            key={item.id ?? item.title}
-            item={item}
-            index={index}
-            total={items.length}
-            kit={kit}
-            reduce={reduce}
-            onSelect={setSelected}
-          />
-        ))}
-      </HorizontalScrollSection>
+      <div className="mx-auto w-[var(--container)]">
+        <Header label={label} title={title} kit={kit} reduce={reduce} />
+      </div>
 
+      {/* Interactive 3D Rotating Gallery Ring */}
+      <div
+        ref={stageRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onPointerLeave={() => {
+          hoveredRef.current = false;
+          handlePointerUp();
+        }}
+        onPointerEnter={() => {
+          hoveredRef.current = true;
+        }}
+        className="relative mt-[clamp(1.25rem,3vw,2.5rem)] flex w-full cursor-grab select-none items-center justify-center overflow-hidden py-[clamp(2rem,5svh,3.75rem)] active:cursor-grabbing"
+        style={{
+          height: `${Math.round(baseCardHeight * 1.48)}px`,
+          perspective: isCompact ? "1150px" : "1550px",
+          perspectiveOrigin: "50% 48%",
+          touchAction: "pan-y",
+        }}
+      >
+        {/* Subtle studio wall floor shadow beneath the floating rotating archive */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-[12%] bottom-[8%] h-[2.5rem] rounded-full opacity-40 blur-2xl"
+          style={{
+            background: "radial-gradient(ellipse at 50% 50%, rgba(23,22,20,0.22) 0%, transparent 72%)",
+          }}
+        />
+
+        <div
+          ref={ringRef}
+          className="relative h-full w-full"
+          style={{
+            transformStyle: "preserve-3d",
+            transform: `translateZ(-${ringRadius.toFixed(1)}px) rotateY(0deg)`,
+          }}
+        >
+          {items.map((item, index) => {
+            const angle = index * stepDeg;
+            const ratio = item.aspectRatio ?? 0.76;
+            const isLandscape = ratio > 1.05;
+            const h = isLandscape ? baseCardHeight * 0.8 : baseCardHeight;
+            const w = h * ratio;
+            const yShift = ((index % 3) - 1) * (isCompact ? 10 : 18);
+
+            return (
+              <button
+                key={item.id ?? item.title}
+                ref={(el) => {
+                  cardRefs.current[index] = el;
+                }}
+                type="button"
+                onClick={() => handleCardClick(index)}
+                aria-label={`Entra nel mondo di ${item.category} — ${item.title}`}
+                className="group absolute left-1/2 top-1/2 cursor-pointer border-0 bg-transparent p-0 outline-none focus-visible:ring-1 focus-visible:ring-foreground"
+                style={{
+                  width: `${w.toFixed(1)}px`,
+                  height: `${h.toFixed(1)}px`,
+                  transform: `translate(-50%, -50%) rotateY(${angle.toFixed(3)}deg) translateZ(${ringRadius.toFixed(1)}px) translateY(${yShift}px)`,
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                }}
+              >
+                <div className="relative h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.045]">
+                  <FlatArtworkFrame item={item} eager={index < 5} className="h-full w-full" />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Active artwork readout & rotating archive controls */}
+      {activeWork && (
+        <div className="mx-auto mt-[clamp(0.75rem,2vw,1.5rem)] w-[var(--container)]">
+          <div className="flex flex-col gap-[1.25rem] border-t border-border pt-[1.25rem] lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                {[activeWork.category, activeWork.year, activeWork.dimensions]
+                  .filter(Boolean)
+                  .join("  ·  ")}
+              </p>
+              <h3 className="truncate text-[length:clamp(1.375rem,2.4vw,2.25rem)] font-extralight leading-[1.1] tracking-[0.04em] text-foreground">
+                {activeWork.title}
+              </h3>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => spinToIndex(activeIndex - 1)}
+                  aria-label="Opera precedente"
+                  className="flex size-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background"
+                >
+                  <ArrowLeft className="size-4" strokeWidth={1.3} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => spinToIndex(activeIndex + 1)}
+                  aria-label="Opera successiva"
+                  className="flex size-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-background"
+                >
+                  <ArrowRight className="size-4" strokeWidth={1.3} />
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => openArtworkWorld(activeIndex)}
+                className="btn-primary gap-2"
+              >
+                <Maximize2 className="size-3.5" strokeWidth={1.4} />
+                <span className="btn-label">Entra nell’opera</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Minimal numbered jump strip for all 13 artworks */}
+          <div className="mt-[1.125rem] flex items-center gap-1.5 overflow-x-auto pb-1">
+            {items.map((item, idx) => {
+              const isCurrent = idx === activeIndex;
+              return (
+                <button
+                  key={`jump-${item.id ?? idx}`}
+                  type="button"
+                  onClick={() => spinToIndex(idx)}
+                  aria-label={`Mostra ${item.category} — ${item.title}`}
+                  className={cn(
+                    "shrink-0 border px-2.5 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] transition-colors duration-300",
+                    isCurrent
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border bg-transparent text-muted-foreground hover:border-foreground/60 hover:text-foreground",
+                  )}
+                >
+                  {item.id ?? String(idx + 1).padStart(2, "0")}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Zoom-Into-Its-World Fullscreen Modal */}
       <AnimatePresence>
-        {selected && (
+        {selectedWork && selectedIndex !== null && (
           <motion.div
-            key="artwork-lightbox"
+            key="artwork-world-portal"
             role="dialog"
             aria-modal="true"
-            aria-label={`${selected.category} — ${selected.title}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.3 }}
-            onClick={() => setSelected(null)}
-            className="rebelion-canvas-surface fixed inset-0 z-[90] flex flex-col items-center justify-start overflow-y-auto p-[clamp(1rem,3vw,2.5rem)] lg:justify-center"
+            aria-label={`${selectedWork.category} — ${selectedWork.title}`}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.88 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.06 }}
+            transition={{ duration: reduce ? 0 : 0.65, ease: [0.19, 1, 0.22, 1] }}
+            className="rebelion-canvas-surface fixed inset-0 z-[95] overflow-y-auto overscroll-contain text-foreground"
           >
-            <button
-              type="button"
-              onClick={() => setSelected(null)}
-              aria-label="Chiudi visualizzazione opera"
-              className="fixed right-[clamp(1rem,3vw,2rem)] top-[clamp(1rem,3vw,2rem)] z-10 flex size-11 items-center justify-center rounded-full border border-foreground/25 bg-background/85 text-foreground backdrop-blur-sm transition-colors duration-300 hover:bg-foreground hover:text-background"
-            >
-              <X className="size-4" strokeWidth={1.3} />
-            </button>
-
+            {/* Symbolic world ambient wash derived from the artwork's dominant color */}
             <div
-              onClick={(event) => event.stopPropagation()}
-              className="my-auto flex w-full max-w-[1400px] flex-col items-center justify-center gap-5 py-10 lg:py-0"
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-0 transition-colors duration-700"
+              style={{
+                background: `radial-gradient(ellipse 72% 68% at 28% 48%, color-mix(in srgb, ${accentColor} 18%, transparent) 0%, transparent 72%), radial-gradient(ellipse 56% 52% at 88% 82%, color-mix(in srgb, ${accentColor} 12%, transparent) 0%, transparent 70%)`,
+              }}
+            />
+
+            {/* Giant subtle archival numeral in the world background */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed -bottom-10 right-[4vw] select-none font-[family-name:var(--font-heading)] text-[clamp(8rem,24vw,22rem)] font-extralight leading-none tracking-[-0.04em] opacity-[0.045]"
+              style={{ color: accentColor }}
             >
-              <div className="flex h-[56svh] w-full items-center justify-center [container-type:size] lg:h-[70svh]">
-                <CroppedArtwork item={selected} lazy={false} lightbox />
+              {selectedWork.id ?? String(selectedIndex + 1).padStart(2, "0")}
+            </div>
+
+            {/* Top bar inside the painting's world */}
+            <div className="sticky top-0 z-30 flex items-center justify-between border-b border-foreground/10 bg-background/72 px-[var(--gutter)] py-4 backdrop-blur-md">
+              <div className="flex min-w-0 items-center gap-3 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">
+                <span
+                  aria-hidden="true"
+                  className="size-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: accentColor }}
+                />
+                <span className="truncate text-foreground">{selectedWork.category}</span>
+                <span className="hidden text-muted-foreground sm:inline">
+                  {String(selectedIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+                </span>
               </div>
 
-              <div className="flex max-w-[44rem] flex-col items-center gap-2.5 text-center">
-                <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                  {[selected.category, selected.year, selected.dimensions].filter(Boolean).join("  |  ")}
-                </p>
-                <h3 className="text-[length:var(--text-h3)] font-extralight leading-[1.1] tracking-[0.04em] text-foreground">
-                  {selected.title}
-                </h3>
-                {selected.description && (
-                  <p className="text-[length:var(--text-small)] font-light leading-[1.6] text-foreground/90 lg:text-[length:var(--text-body)]">
-                    {selected.description}
-                  </p>
-                )}
-                {selected.quote && (
-                  <blockquote className="max-w-[38rem] border-l border-foreground/30 pl-4 text-left text-[length:var(--text-small)] font-light italic leading-[1.55] text-foreground/85 lg:text-center lg:border-l-0 lg:pl-0">
-                    {selected.quote}
-                  </blockquote>
-                )}
-                {selected.technique && (
-                  <p className="text-[length:var(--text-small)] font-light leading-[1.55] text-muted-foreground">
-                    {selected.technique}
-                  </p>
-                )}
-                {selected.note && (
-                  <p className="font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] text-foreground/75">
-                    ✦ {selected.note}
-                  </p>
-                )}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setZoomedIn(false);
+                    const nextIdx = (selectedIndex - 1 + count) % count;
+                    spinToIndex(nextIdx);
+                    setSelectedIndex(nextIdx);
+                  }}
+                  aria-label="Opera precedente"
+                  className="flex size-10 items-center justify-center rounded-full border border-foreground/20 bg-background/70 text-foreground transition-colors duration-300 hover:bg-foreground hover:text-background"
+                >
+                  <ArrowLeft className="size-4" strokeWidth={1.3} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setZoomedIn(false);
+                    const nextIdx = (selectedIndex + 1) % count;
+                    spinToIndex(nextIdx);
+                    setSelectedIndex(nextIdx);
+                  }}
+                  aria-label="Opera successiva"
+                  className="flex size-10 items-center justify-center rounded-full border border-foreground/20 bg-background/70 text-foreground transition-colors duration-300 hover:bg-foreground hover:text-background"
+                >
+                  <ArrowRight className="size-4" strokeWidth={1.3} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedIndex(null)}
+                  aria-label="Chiudi e torna alla galleria"
+                  className="ml-1 flex h-10 items-center gap-2 rounded-full border border-foreground bg-foreground px-4 font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] text-background transition-colors duration-300 hover:bg-transparent hover:text-foreground"
+                >
+                  <X className="size-3.5" strokeWidth={1.5} />
+                  <span className="hidden sm:inline">Chiudi</span>
+                </button>
               </div>
             </div>
+
+            {/* World interior: zooming artwork stage + full archival sheet */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`world-${selectedWork.id ?? selectedIndex}`}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.03 }}
+                transition={{ duration: reduce ? 0 : 0.45, ease: [0.19, 1, 0.22, 1] }}
+                className="relative z-10 mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(1.75rem,4vw,4rem)] py-[clamp(1.5rem,4svh,3.5rem)] lg:min-h-[calc(100svh-4.75rem)] lg:grid-cols-12 lg:items-center"
+              >
+                {/* Artwork column */}
+                <div className="flex flex-col items-center justify-center gap-4 lg:col-span-7">
+                  <button
+                    type="button"
+                    onClick={() => setZoomedIn((z) => !z)}
+                    aria-label={zoomedIn ? "Riduci zoom opera" : "Ingrandisci dettagli opera"}
+                    className={cn(
+                      "group relative flex w-full items-center justify-center border-0 bg-transparent p-0 outline-none focus-visible:ring-1 focus-visible:ring-foreground",
+                      zoomedIn ? "cursor-zoom-out" : "cursor-zoom-in",
+                    )}
+                    style={{
+                      height: zoomedIn ? "78svh" : "clamp(46svh, 66svh, 74svh)",
+                    }}
+                  >
+                    <motion.div
+                      animate={{ scale: zoomedIn ? 1.08 : 1 }}
+                      transition={{ duration: reduce ? 0 : 0.55, ease: [0.19, 1, 0.22, 1] }}
+                      className="flex h-full w-full items-center justify-center [container-type:size]"
+                    >
+                      <div
+                        style={{
+                          width: `min(100cqw, ${((selectedWork.aspectRatio ?? 0.76) * 100).toFixed(4)}cqh)`,
+                          height: `min(100cqh, ${(100 / (selectedWork.aspectRatio ?? 0.76)).toFixed(4)}cqw)`,
+                        }}
+                      >
+                        <FlatArtworkFrame item={selectedWork} eager className="h-full w-full" />
+                      </div>
+                    </motion.div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setZoomedIn((z) => !z)}
+                    className="inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] text-muted-foreground transition-colors duration-300 hover:text-foreground"
+                  >
+                    {zoomedIn ? (
+                      <>
+                        <Minimize2 className="size-3.5" strokeWidth={1.3} />
+                        <span>Riduci vista</span>
+                      </>
+                    ) : (
+                      <>
+                        <Maximize2 className="size-3.5" strokeWidth={1.3} />
+                        <span>Osserva più da vicino</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Archival sheet column */}
+                <div className="flex flex-col gap-[clamp(1.25rem,2.4vw,1.875rem)] border-t border-foreground/15 pt-[1.5rem] lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-[clamp(1.75rem,3.5vw,3rem)] lg:pt-0">
+                  <div className="flex flex-col gap-2">
+                    <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                      {selectedMeta}
+                    </p>
+                    <h3 className="text-balance text-[length:var(--text-h2)] font-extralight leading-[1.06] tracking-[0.04em] text-foreground">
+                      {selectedWork.title}
+                    </h3>
+                  </div>
+
+                  {selectedWork.quote && (
+                    <blockquote
+                      className="border-l-2 pl-4 text-[length:var(--text-body)] font-light italic leading-[1.6] text-foreground/90"
+                      style={{ borderColor: accentColor }}
+                    >
+                      {selectedWork.quote}
+                    </blockquote>
+                  )}
+
+                  {selectedWork.dimensions && (
+                    <div className="flex flex-col gap-1 border-t border-foreground/12 pt-4">
+                      <p className="font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                        Dimensioni (H × L × P)
+                      </p>
+                      <p className="text-[length:var(--text-body)] font-light text-foreground">
+                        {selectedWork.dimensions}
+                      </p>
+                    </div>
+                  )}
+
+                  {selectedWork.technique && (
+                    <div className="flex flex-col gap-1 border-t border-foreground/12 pt-4">
+                      <p className="font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                        Tecnica e materiali
+                      </p>
+                      <p className="text-[length:var(--text-small)] font-light leading-[1.65] text-foreground/90 lg:text-[length:var(--text-body)]">
+                        {selectedWork.technique}
+                      </p>
+                    </div>
+                  )}
+
+                  {selectedWork.howMade && (
+                    <div className="flex flex-col gap-1 border-t border-foreground/12 pt-4">
+                      <p className="font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                        Come è stata realizzata
+                      </p>
+                      <p className="text-[length:var(--text-small)] font-light leading-[1.65] text-foreground/90 lg:text-[length:var(--text-body)]">
+                        {selectedWork.howMade}
+                      </p>
+                    </div>
+                  )}
+
+                  {storyText && (
+                    <div className="flex flex-col gap-1 border-t border-foreground/12 pt-4">
+                      <p className="font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                        {selectedWork.meaning ? "Significato dichiarato dall’autore" : "Descrizione"}
+                      </p>
+                      <p className="text-[length:var(--text-small)] font-light leading-[1.68] text-foreground/90 lg:text-[length:var(--text-body)]">
+                        {storyText}
+                      </p>
+                    </div>
+                  )}
+
+                  {showShortSummary && selectedWork.shortSummary && (
+                    <div className="flex flex-col gap-1 border-t border-foreground/12 pt-4">
+                      <p className="font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+                        Presentazione breve
+                      </p>
+                      <p className="text-[length:var(--text-small)] font-light leading-[1.6] text-foreground/80">
+                        {selectedWork.shortSummary}
+                      </p>
+                    </div>
+                  )}
+
+                  {selectedWork.note && (
+                    <p className="border-t border-foreground/12 pt-4 font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] text-foreground/85">
+                      ✦ {selectedWork.note}
+                    </p>
+                  )}
+
+                  {selectedWork.materialsNote && (
+                    <p className="text-[0.75rem] font-light italic leading-[1.5] text-muted-foreground">
+                      Nota d’archivio: {selectedWork.materialsNote}
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </motion.div>
         )}
       </AnimatePresence>

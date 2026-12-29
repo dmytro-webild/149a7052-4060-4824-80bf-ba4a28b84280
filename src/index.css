@@ -9,40 +9,40 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #f4f1ec;
-  --primary-cta-text: #0d0c0b;
-  --secondary-cta: #1a1816;
-  --secondary-cta-text: #f4f1ec;
-  --background-accent: #f4f1ec;
+  --primary-cta: #171614;
+  --primary-cta-text: #f5f2ec;
+  --secondary-cta: #ded9cf;
+  --secondary-cta-text: #171614;
+  --background-accent: #171614;
 
-  --background: #0d0c0b;
-  --foreground: #f4f1ec;
-  --card: #161412;
+  --background: #ece8e1;
+  --foreground: #171614;
+  --card: #e5e0d7;
   --card-foreground: var(--foreground);
-  --popover: var(--card);
+  --popover: #f0ece5;
   --popover-foreground: var(--foreground);
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #161412;
-  --muted-foreground: #a5a09a;
+  --muted: #e2ddd4;
+  --muted-foreground: #59544e;
   --accent: var(--background-accent);
-  --accent-foreground: #1b1917;
-  --deep: #090807;
-  --deep-foreground: #f4f1ec;
-  --destructive: #e5484d;
-  --destructive-foreground: #161616;
-  --border: #2a2623;
-  --input: #3a3530;
+  --accent-foreground: #f5f2ec;
+  --deep: #e2ddd4;
+  --deep-foreground: #171614;
+  --destructive: #c92a2a;
+  --destructive-foreground: #f5f2ec;
+  --border: #cfc9be;
+  --input: #bfb8ac;
   --ring: var(--primary-cta);
-  --tint-1: #3b352f;
-  --tint-2: #24201c;
-  --tint-3: #141210;
+  --tint-1: #d8d2c7;
+  --tint-2: #e4dfd6;
+  --tint-3: #f3f0ea;
   --glow: var(--tint-1);
-  --glass: #11100e;
-  --accent-glass: color-mix(in srgb, var(--accent) 70%, transparent);
-  --model-tone: dark;
+  --glass: #f1eee8;
+  --accent-glass: color-mix(in srgb, var(--accent) 10%, transparent);
+  --model-tone: light;
 
   --font-heading: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -239,21 +239,24 @@
     color: var(--accent-foreground);
   }
 
+  .btn-primary::before,
+  .btn-secondary::before {
+    background: var(--foreground);
+  }
+
   .btn-primary:hover,
   .btn-primary:focus-visible {
-    color: var(--accent);
-    color: var(--btn-hover, oklch(from var(--accent) min(l, 0.6) c h));
+    color: var(--background);
   }
 
   .btn-secondary {
-    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    background: color-mix(in srgb, var(--foreground) 6%, transparent);
     color: var(--foreground);
   }
 
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
-    color: var(--accent);
-    color: var(--btn-hover, oklch(from var(--accent) min(l, 0.6) c h));
+    color: var(--background);
   }
 
   .btn-link {
@@ -303,16 +306,16 @@
   }
 
   .kit-glass {
-    background: color-mix(in srgb, var(--glass) 58%, transparent);
+    background: color-mix(in srgb, var(--glass) 68%, transparent);
     color: var(--foreground);
-    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--foreground) 11%, transparent);
     border-radius: var(--radius-card);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
 
   .kit-card {
-    background: color-mix(in srgb, var(--card) 72%, transparent);
+    background: color-mix(in srgb, var(--card) 78%, transparent);
     color: var(--card-foreground);
     border-radius: var(--radius-card);
     backdrop-filter: blur(14px);
@@ -320,8 +323,8 @@
   }
 
   .kit-glass .kit-card {
-    background: color-mix(in srgb, var(--foreground) 5%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 8%, transparent);
+    background: color-mix(in srgb, var(--foreground) 4.5%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 9%, transparent);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -359,14 +362,13 @@
     pointer-events: none;
     background-color: var(--background);
     background-image:
-      radial-gradient(ellipse 85% 65% at 50% 18%, rgba(56, 49, 43, 0.34) 0%, rgba(28, 25, 22, 0.16) 46%, rgba(8, 7, 6, 0.55) 100%),
-      radial-gradient(ellipse 60% 50% at 14% 78%, rgba(44, 39, 34, 0.24) 0%, transparent 65%),
-      radial-gradient(ellipse 55% 48% at 88% 72%, rgba(30, 34, 39, 0.20) 0%, transparent 65%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E"),
-      repeating-linear-gradient(0deg, rgba(244, 241, 236, 0.024) 0px, rgba(244, 241, 236, 0.024) 1px, transparent 1px, transparent 4px),
-      repeating-linear-gradient(90deg, rgba(244, 241, 236, 0.022) 0px, rgba(244, 241, 236, 0.022) 1px, transparent 1px, transparent 4px),
-      repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.12) 0px, rgba(0, 0, 0, 0.12) 1px, transparent 1px, transparent 6px);
-    background-size: auto, auto, auto, 220px 220px, 4px 4px, 4px 4px, 6px 6px;
+      radial-gradient(ellipse 90% 70% at 50% 10%, rgba(255, 253, 249, 0.72) 0%, rgba(242, 238, 231, 0.34) 48%, rgba(206, 199, 188, 0.42) 100%),
+      radial-gradient(ellipse 58% 48% at 16% 62%, rgba(214, 207, 196, 0.36) 0%, transparent 72%),
+      radial-gradient(ellipse 52% 46% at 84% 74%, rgba(209, 203, 193, 0.34) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 35% at 72% 22%, rgba(255, 254, 250, 0.46) 0%, transparent 65%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014 0.018' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.075'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23w)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.055'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: auto, auto, auto, auto, 520px 520px, 180px 180px;
   }
 
   .rebelion-canvas-bg::after {
@@ -374,17 +376,18 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 100% 100% at 50% 50%, transparent 45%, rgba(5, 4, 4, 0.68) 100%);
+      linear-gradient(180deg, rgba(255, 253, 249, 0.22) 0%, transparent 28%, transparent 72%, rgba(164, 157, 146, 0.16) 100%),
+      radial-gradient(ellipse 100% 100% at 50% 50%, transparent 56%, rgba(154, 147, 136, 0.2) 100%);
   }
 
   .rebelion-canvas-surface {
     background-color: var(--background);
     background-image:
-      radial-gradient(ellipse 80% 60% at 50% 24%, rgba(52, 46, 40, 0.28) 0%, transparent 72%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E"),
-      repeating-linear-gradient(0deg, rgba(244, 241, 236, 0.022) 0px, rgba(244, 241, 236, 0.022) 1px, transparent 1px, transparent 4px),
-      repeating-linear-gradient(90deg, rgba(244, 241, 236, 0.02) 0px, rgba(244, 241, 236, 0.02) 1px, transparent 1px, transparent 4px);
-    background-size: auto, 220px 220px, 4px 4px, 4px 4px;
+      radial-gradient(ellipse 85% 65% at 50% 18%, rgba(255, 253, 249, 0.58) 0%, transparent 72%),
+      radial-gradient(ellipse 55% 45% at 18% 76%, rgba(212, 205, 194, 0.3) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015 0.018' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.068'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23w)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: auto, auto, 480px 480px, 180px 180px;
   }
 
   .kit-ground::before {
@@ -435,16 +438,16 @@
 [data-tone="deep"] {
   --background: var(--deep);
   --foreground: var(--deep-foreground);
-  --card: #141414;
+  --card: #dcd6cb;
   --card-foreground: var(--deep-foreground);
   --primary: var(--deep-foreground);
   --primary-foreground: var(--deep);
-  --secondary: #141414;
+  --secondary: #dcd6cb;
   --secondary-foreground: var(--deep-foreground);
-  --muted: #141414;
-  --muted-foreground: #9a9a9a;
-  --border: #1e1e1e;
-  --input: #333333;
+  --muted: #dcd6cb;
+  --muted-foreground: #59544e;
+  --border: #c6bfb3;
+  --input: #b5aea2;
   --ring: var(--deep-foreground);
   background-color: var(--background);
   color: var(--foreground);

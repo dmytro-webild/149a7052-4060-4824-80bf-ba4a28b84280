@@ -18,9 +18,13 @@ export interface RebelionArtwork {
   year?: string;
   dimensions?: string;
   technique?: string;
+  howMade?: string;
+  meaning?: string;
+  shortSummary?: string;
   description?: string;
   quote?: string;
   note?: string;
+  materialsNote?: string;
   imageSrc: string;
   imageAlt: string;
   isOriginalPhoto: boolean;
@@ -70,8 +74,15 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     dimensions: "70 × 50 × 4 cm",
     technique:
       "Tecnica mista; pittura acrilica e assemblaggio in rilievo con il primo telaio serigrafico del progetto di abbigliamento, destinato alla stampa su tessuto.",
+    howMade:
+      "Il telaio originale, usato per le prime prove di stampa su tessuto, è stato conservato e poi montato in rilievo sulla superficie dipinta, diventando parte integrante dell’opera.",
+    meaning:
+      "Il progetto di abbigliamento REBELION nasce nel 2012 in un garage con un amico. Il primo telaio racconta il passaggio da quella prima idea alla pittura: uno strumento di lavoro si trasforma in memoria materiale.",
+    shortSummary:
+      "Il primo telaio per stampare su tessuto: la traccia concreta del progetto di abbigliamento da cui nasce REBELION.",
     description:
-      "Il telaio originale, usato per le prime prove di stampa su tessuto, è stato conservato e poi montato in rilievo sulla superficie dipinta, diventando parte integrante dell’opera. Il progetto di abbigliamento REBELION nasce nel 2012 in un garage con un amico: uno strumento di lavoro si trasforma in memoria materiale.",
+      "Il primo telaio per stampare su tessuto: la traccia concreta del progetto di abbigliamento da cui nasce REBELION.",
+    materialsNote: "Supporto esatto e materiali della superficie da verificare.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798536821668-281mr3s4.jpg",
     imageAlt: "REBELION 01 — Le origini, opera originale con telaio serigrafico viola e simbolo bianco al centro su tela materica chiara",
     isOriginalPhoto: true,
@@ -79,7 +90,7 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1548,
     aspectRatio: 1179 / 1548,
     crop: { top: 0.022, right: 0.048, bottom: 0.039, left: 0.050 },
-    world: { accentHex: "#4b2e6f", cameraOffset: [0, 0, 2.2], ready: false },
+    world: { accentHex: "#4b2e6f", cameraOffset: [0, 0, 2.2], ready: true },
   },
   {
     id: "02",
@@ -89,11 +100,18 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     dimensions: "70 × 50 × 2,5 cm",
     technique:
       "Tecnica mista; superficie pittorica materica, impronte e frammento di racla serigrafica assemblato; elementi luminosi al buio.",
+    howMade:
+      "La base bianca porta impronte ripetute e un frammento di racla datato 2018, come indicato sull’oggetto. In alto a sinistra la traccia che sembra sporco rappresenta la serratura di un cassetto.",
+    meaning:
+      "L’idea di REBELION risale al 2012. Sul bordo superiore è scritta la frase: «Ogni cosa nasce da un’idea, puoi chiuderla in un cassetto, ma non dimenticare mai dove hai messo la “chiave”». I sogni e i progetti riposti possono riprendere vita: la serratura e la racla ne conservano la possibilità.",
+    shortSummary:
+      "Una vecchia racla, una serratura e una chiave simbolica: i sogni custoditi nel tempo possono trovare una nuova forma.",
     description:
-      "La base bianca porta impronte ripetute e un frammento di racla datato 2018. In alto a sinistra la traccia rappresenta la serratura di un cassetto: i sogni e i progetti riposti nel tempo possono riprendere vita.",
+      "Una vecchia racla, una serratura e una chiave simbolica: i sogni custoditi nel tempo possono trovare una nuova forma.",
     quote:
-      "«Ogni cosa nasce da un’idea, puoi chiuderla in un cassetto, ma non dimenticare mai dove hai messo la “chiave”».",
+      "«Ogni cosa nasce da un’idea, puoi chiuderla in un cassetto, ma non dimenticare mai dove hai messo la “chiave”»",
     note: "Elementi luminosi al buio",
+    materialsNote: "Materiale luminoso e composizione delle paste da precisare.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798536821669-wth73030.jpg",
     imageAlt: "REBELION 02 — L'incompiuta, opera bianca con timbri ripetuti REBELION -02 e targa gialla 2018",
     isOriginalPhoto: true,
@@ -101,7 +119,7 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1454,
     aspectRatio: 1093 / 1454,
     crop: { top: 0.024, right: 0.044, bottom: 0.037, left: 0.050 },
-    world: { accentHex: "#c9971c", cameraOffset: [0, 0, 2.2], ready: false },
+    world: { accentHex: "#c9971c", cameraOffset: [0, 0, 2.2], ready: true },
   },
   {
     id: "03",
@@ -111,8 +129,16 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     dimensions: "70 × 50 × 1,8 cm",
     technique:
       "Pittura acrilica su tela, segni gestuali e impronte digitali di colore; nessuna pasta modellante.",
+    howMade:
+      "Gli elementi e i colori originali del logo REBELION sono riproposti e distribuiti sulla tela. Sopra il cerchio, i puntini arancioni e bianchi sono impronte realizzate con il dito e rappresentano le piume.",
+    meaning:
+      "Un ritorno alla prima idea del simbolo, nata in garage: riprendere cerchio, linee, piume e colori originali attraverso il gesto del dito e della pittura, trasformando il linguaggio grafico in un’opera libera.",
+    shortSummary:
+      "I simboli originari di REBELION ritornano attraverso il colore e le impronte delle dita, come alle origini dell’idea.",
     description:
-      "Gli elementi e i colori originali del logo REBELION sono riproposti e distribuiti sulla tela. Sopra il cerchio, i puntini arancioni e bianchi sono impronte realizzate con il dito e rappresentano le piume: un ritorno alla prima idea del simbolo, nata in garage, trasformando il linguaggio grafico in un’opera libera.",
+      "I simboli originari di REBELION ritornano attraverso il colore e le impronte delle dita, come alle origini dell’idea.",
+    materialsNote:
+      "Supporto confermato in generale come tela di cotone pronta, ma da verificare individualmente.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798536821666-8zgvzluh.jpg",
     imageAlt: "REBELION 03 — L'essenza, opera con cerchio blu centrale, tre punti arancioni e due linee rosse orizzontali",
     isOriginalPhoto: true,
@@ -120,7 +146,7 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1184,
     aspectRatio: 919 / 1184,
     crop: { top: 0.039, right: 0.058, bottom: 0.048, left: 0.058 },
-    world: { accentHex: "#1546a0", cameraOffset: [0, 0, 2.2], ready: false },
+    world: { accentHex: "#1546a0", cameraOffset: [0, 0, 2.2], ready: true },
   },
   {
     id: "04",
@@ -130,6 +156,8 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     dimensions: "70 × 50 × 1,8 cm",
     technique:
       "Pittura acrilica su supporto pittorico, superfici stratificate e interventi gestuali. Nessuna pasta modellante.",
+    howMade:
+      "Opera realizzata insieme al fratello. La composizione, divisa da una fascia chiara, richiama lo schermo condiviso della PlayStation. Sui lati si trovano scritte che identificano il colore del rispettivo player.",
     description:
       "Opera realizzata insieme al fratello. La composizione, divisa da una fascia chiara, richiama lo schermo condiviso della PlayStation. Sui lati si trovano scritte che identificano il colore del rispettivo player.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798536821669-p2cwgvr2.jpg",
@@ -139,7 +167,7 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1002,
     aspectRatio: 741 / 1002,
     crop: { top: 0.042, right: 0.068, bottom: 0.045, left: 0.048 },
-    world: { accentHex: "#b81d18", cameraOffset: [0, 0, 2.2], ready: false },
+    world: { accentHex: "#b81d18", cameraOffset: [0, 0, 2.2], ready: true },
   },
   {
     id: "05",
@@ -147,6 +175,8 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     category: "REBELION 05",
     year: "2026",
     note: "Elementi luminosi al buio",
+    materialsNote:
+      "Il tipo preciso di materiale luminoso è da verificare prima di utilizzare una denominazione tecnica come “fosforescente”.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798536821668-jxrksfp5.jpg",
     imageAlt: "REBELION 05 — Ancora umani, opera scura attraversata da una grande X diagonale bianca e nera",
     isOriginalPhoto: true,
