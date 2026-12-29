@@ -51,7 +51,7 @@ export default function Layout() {
               href: "#gallery"
             },
             {
-              text: "Manifesto",
+              text: "FILOSOFIA",
               href: "#about"
             },
             {
