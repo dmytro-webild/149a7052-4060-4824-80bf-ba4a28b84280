@@ -58,10 +58,18 @@ export default function FooterWordmarkLanding({
   return (
     <footer aria-label={ariaLabel ?? "Footer"} className={cn("relative pb-[var(--gutter)] pt-[clamp(2.5rem,1.8rem+2.8vw,3rem)] text-foreground", className)}>
       <div className="kit-glass mx-auto flex w-[var(--container)] flex-col px-[1.375rem] pt-[1.375rem] lg:px-[clamp(2rem,3.5vw,3.5rem)] lg:pt-[clamp(2rem,3.5vw,3.5rem)]">
-        {logoSrc ? (
-          <img src={logoSrc} alt={brand} loading="lazy" decoding="async" className="block h-auto w-full max-h-[clamp(4rem,14vw,12rem)] object-contain object-left" />
-        ) : (
-          <div ref={rowRef} className="flex text-[length:var(--text-display)]">
+        <div className="flex items-center gap-[clamp(1rem,2.4vw,2.5rem)]">
+          {logoSrc && (
+            <img
+              src={logoSrc}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="block h-[clamp(3.25rem,8vw,8.5rem)] w-auto shrink-0 object-contain opacity-95"
+            />
+          )}
+          <div ref={rowRef} className="flex min-w-0 flex-1 text-[length:var(--text-display)]">
             <div ref={wordRef} aria-label={brand} role="img" className="flex w-max shrink-0 items-start">
               <p aria-hidden="true" className="whitespace-nowrap font-extralight leading-[0.95] tracking-[0.06em]">
                 {brand}
@@ -73,7 +81,7 @@ export default function FooterWordmarkLanding({
               )}
             </div>
           </div>
-        )}
+        </div>
 
         {links.length > 0 && (
           <ul className="mt-[clamp(1.75rem,1.5rem+1vw,2.25rem)] flex flex-wrap gap-x-[clamp(1.25rem,2.2vw,2rem)] gap-y-[8px]">
@@ -98,8 +106,19 @@ export default function FooterWordmarkLanding({
           </ul>
         )}
 
-        <div className="mt-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] grid grid-cols-1 gap-[8px] border-t border-border py-[28px] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground lg:grid-cols-3 lg:items-center">
-          <div aria-hidden="true" className="hidden lg:block" />
+        <div className="mt-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] grid grid-cols-1 gap-[12px] border-t border-border py-[28px] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground lg:grid-cols-3 lg:items-center">
+          <div className="flex items-center gap-2.5">
+            {logoSrc && (
+              <img
+                src={logoSrc}
+                alt={`Firma ${brand}`}
+                loading="lazy"
+                decoding="async"
+                className="h-[1.65rem] w-auto shrink-0 object-contain opacity-85"
+              />
+            )}
+            <span className="tracking-[0.16em] text-foreground/80">{brand}</span>
+          </div>
           {tagline && <p className="text-balance lg:text-center">{tagline}</p>}
           {copyright && <p className="whitespace-nowrap lg:text-right">{copyright}</p>}
         </div>

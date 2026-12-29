@@ -14,6 +14,7 @@ type AuthorAnonymousSectionProps = {
   tag?: string;
   title?: string;
   subtitle?: string;
+  logoSrc?: string;
   originParagraphs?: string[];
   bioParagraphs?: string[];
   keywords?: string[];
@@ -22,9 +23,9 @@ type AuthorAnonymousSectionProps = {
   className?: string;
 };
 
-function MysteriousSilhouette() {
+function MysteriousSilhouette({ logoSrc }: { logoSrc?: string }) {
   return (
-    <div className="relative flex aspect-[3/4] w-full flex-col items-center justify-end overflow-hidden border border-foreground/15 bg-background">
+    <div className="rebelion-canvas-surface relative flex aspect-[3/4] w-full flex-col items-center justify-end overflow-hidden border border-foreground/15">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -86,7 +87,19 @@ function MysteriousSilhouette() {
       </svg>
 
       <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between border-t border-foreground/10 bg-background/80 px-4 py-3 font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] backdrop-blur-sm">
-        <span className="text-foreground">REBELION</span>
+        <span className="flex items-center gap-2 text-foreground">
+          {logoSrc && (
+            <img
+              src={logoSrc}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="h-[1.25rem] w-auto shrink-0 object-contain opacity-90"
+            />
+          )}
+          <span>REBELION</span>
+        </span>
         <span className="text-muted-foreground">Identità anonima</span>
       </div>
     </div>
@@ -97,6 +110,7 @@ export default function AuthorAnonymousSection({
   tag = "03 / L'AUTORE",
   title = "L’autore",
   subtitle = "Identità anonima — REBELION",
+  logoSrc,
   originParagraphs = [],
   bioParagraphs = [],
   keywords = [],
@@ -151,7 +165,7 @@ export default function AuthorAnonymousSection({
             transition={{ duration: kit.slow * 0.8, ease: kit.ease }}
             className="mx-auto w-full max-w-[26rem] lg:sticky lg:top-[6rem] lg:col-span-5 lg:max-w-none"
           >
-            <MysteriousSilhouette />
+            <MysteriousSilhouette logoSrc={logoSrc} />
           </motion.div>
 
           <div className="flex flex-col gap-[clamp(1.5rem,2.8vw,2.5rem)] lg:col-span-7">

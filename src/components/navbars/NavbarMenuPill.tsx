@@ -56,9 +56,9 @@ const NavbarMenuPill = ({
         style={{ y: open ? "0%" : y }}
         className={`fixed inset-x-0 top-0 flex items-center justify-between py-[1.25rem] pl-[0.75rem] pr-[1.25rem] text-foreground lg:pl-[1.5rem] ${open ? "z-[56]" : "z-50"}`}
       >
-        <a href="#" className="flex min-w-0 items-center gap-[0.375rem]">
+        <a href="#" className="flex min-w-0 items-center gap-[0.55rem]">
           {logoSrc ? (
-            <img src={logoSrc} alt="" loading="eager" decoding="async" className="size-[1.125rem] object-contain" />
+            <img src={logoSrc} alt="" loading="eager" decoding="async" className="h-[1.75rem] w-auto shrink-0 object-contain" />
           ) : (
             <svg aria-hidden="true" viewBox="0 0 18 18" className="size-[1.125rem] shrink-0 fill-current">
               <path d="M0 9a9 9 0 0 1 9-9v5.5A3.5 3.5 0 0 0 5.5 9Z" />
@@ -103,7 +103,7 @@ const NavbarMenuPill = ({
             animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
             exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
             transition={{ duration: 0.8, ease: EXPO_OUT }}
-            className="fixed inset-0 z-[55] flex flex-col bg-background px-[var(--gutter)] pb-[clamp(1.5rem,4svh,2.5rem)] pt-[clamp(6.5rem,16svh,9rem)] text-foreground"
+            className="rebelion-canvas-surface fixed inset-0 z-[55] flex flex-col px-[var(--gutter)] pb-[clamp(1.5rem,4svh,2.5rem)] pt-[clamp(6.5rem,16svh,9rem)] text-foreground"
           >
             <ul className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(0.25rem,1svh,0.75rem)] overflow-y-auto">
               {navItems.map((item, i) => {
@@ -148,7 +148,19 @@ const NavbarMenuPill = ({
                 >
                   {contact.text}
                 </a>
-                <p className="text-muted-foreground">{brand}</p>
+                <p className="flex items-center gap-2 text-muted-foreground">
+                  {logoSrc && (
+                    <img
+                      src={logoSrc}
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-[1.2rem] w-auto shrink-0 object-contain opacity-85"
+                    />
+                  )}
+                  <span>{brand}</span>
+                </p>
               </motion.div>
             )}
           </motion.div>

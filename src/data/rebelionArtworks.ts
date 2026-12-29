@@ -47,6 +47,20 @@ export function getCroppedAspectRatio(
   return (baseRatio * visibleW) / visibleH;
 }
 
+export const REBELION_LOGO_WHITE =
+  "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798538532641-xu9j7ut0.png";
+export const REBELION_LOGO_BLACK =
+  "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798538532642-rmi9746z.png";
+
+export function getArtworkDepthScale(artwork: Pick<RebelionArtwork, "dimensions">): number {
+  if (!artwork.dimensions) return 0.024;
+  const match = artwork.dimensions.match(/×\s*([\d.,]+)\s*cm/i);
+  if (!match) return 0.024;
+  const cm = parseFloat(match[1].replace(",", "."));
+  if (!Number.isFinite(cm) || cm <= 0) return 0.024;
+  return Math.min(0.056, Math.max(0.02, cm * 0.011));
+}
+
 export const REBELION_ARTWORKS: RebelionArtwork[] = [
   {
     id: "01",
@@ -254,7 +268,7 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "35 × 40 × 5 cm",
     description:
-      "Opera realizzata insieme al nipote. Il dipinto è montato sopra una cornice recuperata appartenuta al nonno, contenente sabbia e forme che richiamano le vacanze trascorse insieme: guardare il mondo attraverso l’immaginazione di un bambino.",
+      "Opera realizzata insieme al nipote. Il dipinto è montato sopra una cornice recuperata appartenuta al nonno, contenente sabbia e forme di pesci che richiamano le vacanze trascorse insieme: guardare il mondo attraverso l’immaginazione di un bambino.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537540264-x7thmsl2.jpg",
     imageAlt: "REBELION 12 — Realtà aumentata, opera montata su cornice bianca con bordo a pois neri, elementi astratti rossi, viola, arancioni e firma REBELION 12",
     isOriginalPhoto: true,
