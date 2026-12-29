@@ -1,5 +1,12 @@
 export interface RebelionArtworkWorld {
   accentHex: string;
+  bgHex: string;
+  bgSecondaryHex: string;
+  highlightHex: string;
+  glowHex: string;
+  textMode: "light" | "dark";
+  splitGradient?: string;
+  ambientImageOpacity?: number;
   cameraOffset: [number, number, number];
   ready: boolean;
 }
@@ -90,7 +97,17 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1548,
     aspectRatio: 1179 / 1548,
     crop: { top: 0.022, right: 0.048, bottom: 0.039, left: 0.050 },
-    world: { accentHex: "#4b2e6f", cameraOffset: [0, 0, 2.2], ready: true },
+    world: {
+      accentHex: "#4b2e6f",
+      bgHex: "#eae4ef",
+      bgSecondaryHex: "#d4c8e0",
+      highlightHex: "#7b56a6",
+      glowHex: "#f5f0f9",
+      textMode: "dark",
+      ambientImageOpacity: 0.22,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
   {
     id: "02",
@@ -119,7 +136,17 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1454,
     aspectRatio: 1093 / 1454,
     crop: { top: 0.024, right: 0.044, bottom: 0.037, left: 0.050 },
-    world: { accentHex: "#c9971c", cameraOffset: [0, 0, 2.2], ready: true },
+    world: {
+      accentHex: "#b88614",
+      bgHex: "#f1ede2",
+      bgSecondaryHex: "#e1d7bc",
+      highlightHex: "#d6a92e",
+      glowHex: "#f6eb9f",
+      textMode: "dark",
+      ambientImageOpacity: 0.24,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
   {
     id: "03",
@@ -146,7 +173,17 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1184,
     aspectRatio: 919 / 1184,
     crop: { top: 0.039, right: 0.058, bottom: 0.048, left: 0.058 },
-    world: { accentHex: "#1546a0", cameraOffset: [0, 0, 2.2], ready: true },
+    world: {
+      accentHex: "#1546a0",
+      bgHex: "#e8ecf4",
+      bgSecondaryHex: "#cdd8ec",
+      highlightHex: "#d9661e",
+      glowHex: "#c93b2e",
+      textMode: "dark",
+      ambientImageOpacity: 0.24,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
   {
     id: "04",
@@ -167,7 +204,19 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1002,
     aspectRatio: 741 / 1002,
     crop: { top: 0.042, right: 0.068, bottom: 0.045, left: 0.048 },
-    world: { accentHex: "#b81d18", cameraOffset: [0, 0, 2.2], ready: true },
+    world: {
+      accentHex: "#df4842",
+      bgHex: "#1c1324",
+      bgSecondaryHex: "#2d1114",
+      highlightHex: "#6f7de2",
+      glowHex: "#f4f1ec",
+      textMode: "light",
+      splitGradient:
+        "linear-gradient(180deg, rgba(28, 22, 68, 0.94) 0%, rgba(44, 31, 88, 0.88) 46%, rgba(242, 239, 233, 0.42) 50%, rgba(102, 16, 18, 0.88) 54%, rgba(20, 12, 14, 0.96) 100%)",
+      ambientImageOpacity: 0.34,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
   {
     id: "05",
@@ -184,7 +233,17 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1463,
     aspectRatio: 1099 / 1463,
     crop: { top: 0.040, right: 0.066, bottom: 0.034, left: 0.050 },
-    world: { accentHex: "#1e6e6c", cameraOffset: [0, 0, 2.2], ready: false },
+    world: {
+      accentHex: "#6fe0d4",
+      bgHex: "#111616",
+      bgSecondaryHex: "#192626",
+      highlightHex: "#d8f6f2",
+      glowHex: "#2ca6a0",
+      textMode: "light",
+      ambientImageOpacity: 0.32,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
   {
     id: "06",
@@ -199,7 +258,17 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1463,
     aspectRatio: 1123 / 1463,
     crop: { top: 0.040, right: 0.054, bottom: 0.030, left: 0.050 },
-    world: { accentHex: "#7a2267", cameraOffset: [0, 0, 2.2], ready: false },
+    world: {
+      accentHex: "#d892c9",
+      bgHex: "#261224",
+      bgSecondaryHex: "#461b3e",
+      highlightHex: "#f0dce9",
+      glowHex: "#8c357a",
+      textMode: "light",
+      ambientImageOpacity: 0.34,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
   {
     id: "07",
@@ -213,7 +282,17 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1179,
     aspectRatio: 1485 / 1179,
     crop: { top: 0.100, right: 0.054, bottom: 0.138, left: 0.060 },
-    world: { accentHex: "#3b8cb8", cameraOffset: [0, 0, 2.2], ready: false },
+    world: {
+      accentHex: "#1e6c94",
+      bgHex: "#dcecf2",
+      bgSecondaryHex: "#bedbe6",
+      highlightHex: "#c99b49",
+      glowHex: "#62b7cc",
+      textMode: "dark",
+      ambientImageOpacity: 0.30,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
   {
     id: "08",
@@ -242,7 +321,17 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
       [0.0, 0.090],
       [0.082, 0.090],
     ],
-    world: { accentHex: "#8c1f24", cameraOffset: [0, 0, 2.2], ready: false },
+    world: {
+      accentHex: "#d65d63",
+      bgHex: "#24121b",
+      bgSecondaryHex: "#1c2a24",
+      highlightHex: "#d99ea9",
+      glowHex: "#8c1f24",
+      textMode: "light",
+      ambientImageOpacity: 0.34,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
   {
     id: "09",
@@ -257,7 +346,17 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1494,
     aspectRatio: 1179 / 1494,
     crop: { top: 0.080, right: 0.096, bottom: 0.122, left: 0.096 },
-    world: { accentHex: "#4c1e6e", cameraOffset: [0, 0, 2.2], ready: false },
+    world: {
+      accentHex: "#d8b25a",
+      bgHex: "#21102f",
+      bgSecondaryHex: "#36184e",
+      highlightHex: "#f3e3b4",
+      glowHex: "#7c3ba8",
+      textMode: "light",
+      ambientImageOpacity: 0.32,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
   {
     id: "10",
@@ -272,7 +371,17 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1523,
     aspectRatio: 1179 / 1523,
     crop: { top: 0.038, right: 0.099, bottom: 0.029, left: 0.097 },
-    world: { accentHex: "#7bd62f", cameraOffset: [0, 0, 2.2], ready: false },
+    world: {
+      accentHex: "#8be03f",
+      bgHex: "#10140f",
+      bgSecondaryHex: "#1c2618",
+      highlightHex: "#ef8a47",
+      glowHex: "#6ec926",
+      textMode: "light",
+      ambientImageOpacity: 0.36,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
   {
     id: "11",
@@ -289,7 +398,17 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1513,
     aspectRatio: 1179 / 1513,
     crop: { top: 0.046, right: 0.038, bottom: 0.022, left: 0.038 },
-    world: { accentHex: "#6f3382", cameraOffset: [0, 0, 2.2], ready: false },
+    world: {
+      accentHex: "#76d156",
+      bgHex: "#26122f",
+      bgSecondaryHex: "#422152",
+      highlightHex: "#d5b0e6",
+      glowHex: "#48993b",
+      textMode: "light",
+      ambientImageOpacity: 0.32,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
   {
     id: "12",
@@ -306,7 +425,17 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 905,
     aspectRatio: 1179 / 905,
     crop: { top: 0.034, right: 0.065, bottom: 0.015, left: 0.059 },
-    world: { accentHex: "#c41e18", cameraOffset: [0, 0, 2.2], ready: false },
+    world: {
+      accentHex: "#c41e18",
+      bgHex: "#f3eee9",
+      bgSecondaryHex: "#e8d6d0",
+      highlightHex: "#d96c1d",
+      glowHex: "#7a3b96",
+      textMode: "dark",
+      ambientImageOpacity: 0.25,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
   {
     id: "13",
@@ -323,7 +452,17 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     naturalHeight: 1549,
     aspectRatio: 1179 / 1549,
     crop: { top: 0.032, right: 0.150, bottom: 0.019, left: 0.146 },
-    world: { accentHex: "#145369", cameraOffset: [0, 0, 2.2], ready: false },
+    world: {
+      accentHex: "#47c18a",
+      bgHex: "#0b2733",
+      bgSecondaryHex: "#144254",
+      highlightHex: "#d6453e",
+      glowHex: "#1e7a5a",
+      textMode: "light",
+      ambientImageOpacity: 0.34,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
   },
 ];
 
