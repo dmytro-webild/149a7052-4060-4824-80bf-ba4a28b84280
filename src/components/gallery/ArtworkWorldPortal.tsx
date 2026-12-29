@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { ArrowLeft, ArrowRight, Maximize2, Minimize2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
 import Media from "@/components/kit/Media";
 import type { ArtworkCrop, RebelionArtworkWorld } from "@/data/rebelionArtworks";
 
@@ -44,14 +44,20 @@ type ArtworkWorldPortalProps = {
   reducedMotion: boolean;
 };
 
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 4;
+const ZOOM_STEP = 0.5;
+
 function FlatArtworkFrame({
   item,
   eager = true,
   className,
+  disableShadow = false,
 }: {
   item: WorldWork;
   eager?: boolean;
   className?: string;
+  disableShadow?: boolean;
 }) {
   const crop = item.crop;
   const visibleW = crop ? Math.max(0.05, 1 - crop.left - crop.right) : 1;
@@ -68,7 +74,7 @@ function FlatArtworkFrame({
       className={cn("relative overflow-hidden", className)}
       style={{
         clipPath,
-        filter: "drop-shadow(0 28px 54px rgba(10, 9, 8, 0.34))",
+        filter: disableShadow ? undefined : "drop-shadow(0 28px 54px rgba(10, 9, 8, 0.34))",
       }}
     >
       <Media
@@ -100,6 +106,231 @@ function FlatArtworkFrame({
   );
 }
 
+function FullscreenArtworkViewer({
+  item,
+  onClose,
+  reducedMotion,
+}: {
+  item: WorldWork;
+  onClose: () => void;
+  reducedMotion: boolean;
+}) {
+  const [scale, setScale] = useState(1);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const viewerRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    originX: number;
+    originY: number;
+  } | null>(null);
+
+  const ratio = item.aspectRatio ?? 0.76;
+
+  const resetView = useCallback(() => {
+    setScale(1);
+    setOffset({ x: 0, y: 0 });
+  }, []);
+
+  const updateScale = useCallback((nextRaw: number) => {
+    const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(nextRaw * 100) / 100));
+    setScale(next);
+    if (next <= MIN_ZOOM) {
+      setOffset({ x: 0, y: 0 });
+    }
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        onClose();
+      } else if (event.key === "+" || event.key === "=") {
+        event.preventDefault();
+        event.stopPropagation();
+        setScale((prev) => Math.min(MAX_ZOOM, Math.round((prev + ZOOM_STEP) * 100) / 100));
+      } else if (event.key === "-") {
+        event.preventDefault();
+        event.stopPropagation();
+        setScale((prev) => {
+          const next = Math.max(MIN_ZOOM, Math.round((prev - ZOOM_STEP) * 100) / 100);
+          if (next <= MIN_ZOOM) setOffset({ x: 0, y: 0 });
+          return next;
+        });
+      } else if (event.key === "0") {
+        event.preventDefault();
+        event.stopPropagation();
+        resetView();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [onClose, resetView]);
+
+  useEffect(() => {
+    const node = viewerRef.current;
+    if (!node) return;
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const delta = event.deltaY < 0 ? 0.35 : -0.35;
+      setScale((prev) => {
+        const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round((prev + delta) * 100) / 100));
+        if (next <= MIN_ZOOM) {
+          setOffset({ x: 0, y: 0 });
+        }
+        return next;
+      });
+    };
+    node.addEventListener("wheel", onWheel, { passive: false });
+    return () => node.removeEventListener("wheel", onWheel);
+  }, []);
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (scale <= MIN_ZOOM) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setIsDragging(true);
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: offset.x,
+      originY: offset.y,
+    };
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    setOffset({
+      x: drag.originX + (event.clientX - drag.startX),
+      y: drag.originY + (event.clientY - drag.startY),
+    });
+  };
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (dragRef.current && dragRef.current.pointerId === event.pointerId) {
+      dragRef.current = null;
+      setIsDragging(false);
+    }
+  };
+
+  const handleDoubleClick = () => {
+    if (scale > MIN_ZOOM) {
+      resetView();
+    } else {
+      updateScale(2);
+    }
+  };
+
+  return (
+    <motion.div
+      ref={viewerRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Vista a schermo intero di ${item.category} — ${item.title}`}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reducedMotion ? 0 : 0.25, ease: [0.19, 1, 0.22, 1] }}
+      className="pointer-events-auto fixed inset-0 z-[115] flex flex-col bg-[#0b0a0c]/96 text-[#f4f1eb] backdrop-blur-md"
+    >
+      {/* Minimal top viewer toolbar */}
+      <div className="flex shrink-0 items-center justify-between gap-4 border-b border-white/10 px-[var(--gutter)] py-3.5">
+        <div className="flex min-w-0 items-center gap-3 font-mono text-[0.6875rem] font-light uppercase tracking-[var(--label-tracking)]">
+          <span className="truncate text-[#f4f1eb]">{item.category}</span>
+          <span className="hidden text-white/40 sm:inline">—</span>
+          <span className="hidden truncate font-sans text-[0.8125rem] font-light normal-case tracking-[0.02em] text-white/75 sm:inline">
+            {item.title}
+          </span>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={() => updateScale(scale - ZOOM_STEP)}
+            disabled={scale <= MIN_ZOOM}
+            aria-label="Riduci zoom"
+            className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/18 text-[#f4f1eb] transition-colors duration-200 hover:border-white/45 disabled:cursor-not-allowed disabled:opacity-30"
+          >
+            <Minus className="size-3.5" strokeWidth={1.3} />
+          </button>
+          <span className="min-w-[3.25rem] text-center font-mono text-[0.6875rem] font-light tracking-[0.08em] text-white/80">
+            {Math.round(scale * 100)}%
+          </span>
+          <button
+            type="button"
+            onClick={() => updateScale(scale + ZOOM_STEP)}
+            disabled={scale >= MAX_ZOOM}
+            aria-label="Aumenta zoom"
+            className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/18 text-[#f4f1eb] transition-colors duration-200 hover:border-white/45 disabled:cursor-not-allowed disabled:opacity-30"
+          >
+            <Plus className="size-3.5" strokeWidth={1.3} />
+          </button>
+          <button
+            type="button"
+            onClick={resetView}
+            disabled={scale === MIN_ZOOM && offset.x === 0 && offset.y === 0}
+            aria-label="Reimposta zoom"
+            className="ml-0.5 flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/18 text-[#f4f1eb] transition-colors duration-200 hover:border-white/45 disabled:cursor-not-allowed disabled:opacity-30"
+          >
+            <RotateCcw className="size-3.5" strokeWidth={1.3} />
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Chiudi vista a schermo intero"
+            className="ml-2 flex h-9 cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 font-mono text-[0.6875rem] font-light uppercase tracking-[var(--label-tracking)] text-[#f4f1eb] transition-colors duration-200 hover:bg-white hover:text-[#0b0a0c]"
+          >
+            <X className="size-3.5" strokeWidth={1.4} />
+            <span className="hidden sm:inline">Chiudi</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Interactive zoomable original artwork stage */}
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onDoubleClick={handleDoubleClick}
+        className={cn(
+          "relative flex min-h-0 flex-1 items-center justify-center overflow-hidden p-4 sm:p-8 select-none touch-none",
+          scale > MIN_ZOOM ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in",
+        )}
+      >
+        <div
+          className="relative flex h-full w-full items-center justify-center [container-type:size]"
+          style={{
+            transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
+            transition: isDragging || reducedMotion ? "none" : "transform 0.32s cubic-bezier(0.19, 1, 0.22, 1)",
+            transformOrigin: "center center",
+          }}
+        >
+          <div
+            style={{
+              width: `min(100cqw, ${(ratio * 100).toFixed(4)}cqh)`,
+              height: `min(100cqh, ${(100 / ratio).toFixed(4)}cqw)`,
+            }}
+          >
+            <FlatArtworkFrame item={item} eager disableShadow className="h-full w-full" />
+          </div>
+        </div>
+      </div>
+
+      {/* Discreet footer hint */}
+      <div className="shrink-0 border-t border-white/10 px-[var(--gutter)] py-2.5 text-center font-mono text-[length:var(--text-label)] font-light uppercase tracking-[var(--label-tracking)] text-white/70">
+        {scale > MIN_ZOOM
+          ? "Trascina per esplorare i dettagli · Doppio clic per reimpostare"
+          : "Doppio clic o usa + / rotellina per ingrandire i dettagli originali"}
+      </div>
+    </motion.div>
+  );
+}
+
 const GRAIN_SVG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.024' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.095'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
 export default function ArtworkWorldPortal({
@@ -109,14 +340,18 @@ export default function ArtworkWorldPortal({
   onClose,
   reducedMotion,
 }: ArtworkWorldPortalProps) {
-  const [zoomedIn, setZoomedIn] = useState(false);
+  const [fullscreenOpen, setFullscreenOpen] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
   const count = items.length;
   const selectedWork = selectedIndex !== null ? items[selectedIndex] : null;
+  const prevIndex = selectedIndex !== null ? (selectedIndex - 1 + count) % count : 0;
+  const nextIndex = selectedIndex !== null ? (selectedIndex + 1) % count : 0;
+  const prevWork = count > 0 ? items[prevIndex] : null;
+  const nextWork = count > 0 ? items[nextIndex] : null;
 
   useEffect(() => {
-    setZoomedIn(false);
+    setFullscreenOpen(false);
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = 0;
     }
@@ -129,6 +364,7 @@ export default function ArtworkWorldPortal({
     lenis?.stop();
 
     const onKeyDown = (event: KeyboardEvent) => {
+      if (fullscreenOpen) return;
       if (event.key === "Escape") {
         onClose();
       } else if (event.key === "ArrowRight") {
@@ -143,7 +379,7 @@ export default function ArtworkWorldPortal({
       lenis?.start();
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [selectedIndex, count, onClose, onSelectIndex, lenis]);
+  }, [selectedIndex, count, onClose, onSelectIndex, lenis, fullscreenOpen]);
 
   const world = selectedWork?.world;
   const isDark = world?.textMode === "light";
@@ -156,22 +392,17 @@ export default function ArtworkWorldPortal({
   const hasGlowNote = Boolean(selectedWork?.note?.toLowerCase().includes("luminos"));
 
   const textPrimary = isDark ? "#f4f1eb" : "#171614";
+  const textSecondary = isDark ? "rgba(244, 241, 235, 0.88)" : "rgba(23, 22, 20, 0.86)";
   const textMuted = isDark ? "rgba(244, 241, 235, 0.72)" : "rgba(23, 22, 20, 0.68)";
-  const ruleColor = isDark ? "rgba(244, 241, 235, 0.16)" : "rgba(23, 22, 20, 0.14)";
-  const panelBg = isDark ? "rgba(18, 16, 20, 0.42)" : "rgba(248, 245, 240, 0.56)";
-  const topBarBg = isDark ? "rgba(14, 13, 16, 0.64)" : "rgba(244, 240, 234, 0.68)";
+  const ruleColor = isDark ? "rgba(244, 241, 235, 0.14)" : "rgba(23, 22, 20, 0.12)";
+  const topBarBg = isDark ? "rgba(14, 13, 16, 0.68)" : "rgba(244, 240, 234, 0.72)";
+  const readingScrim = isDark
+    ? "linear-gradient(90deg, rgba(12, 11, 14, 0) 0%, rgba(12, 11, 14, 0.28) 100%)"
+    : "linear-gradient(90deg, rgba(246, 243, 238, 0) 0%, rgba(246, 243, 238, 0.26) 100%)";
 
   const selectedMeta = selectedWork
-    ? [selectedWork.category, selectedWork.year, selectedWork.dimensions]
-        .filter(Boolean)
-        .join("  ·  ")
+    ? [selectedWork.category, selectedWork.year].filter(Boolean).join("  ·  ")
     : "";
-
-  const storyText = selectedWork?.meaning || selectedWork?.description;
-  const showShortSummary =
-    Boolean(selectedWork?.shortSummary) &&
-    selectedWork?.shortSummary !== storyText &&
-    Boolean(selectedWork?.meaning);
 
   const portalContent = (
     <AnimatePresence>
@@ -239,8 +470,8 @@ export default function ArtworkWorldPortal({
                   className="h-full w-full object-cover"
                   style={{
                     filter: isDark
-                      ? "blur(46px) saturate(1.38) brightness(0.68)"
-                      : "blur(52px) saturate(1.22) brightness(1.06)",
+                      ? "blur(46px) saturate(1.32) brightness(0.60)"
+                      : "blur(52px) saturate(1.18) brightness(1.06)",
                   }}
                 />
               </motion.div>
@@ -252,9 +483,12 @@ export default function ArtworkWorldPortal({
               style={{
                 background: world?.splitGradient
                   ? world.splitGradient
-                  : `radial-gradient(ellipse 76% 68% at 24% 46%, color-mix(in srgb, ${glowHex} ${isDark ? "34%" : "28%"}, transparent) 0%, transparent 70%), radial-gradient(ellipse 68% 60% at 86% 78%, color-mix(in srgb, ${highlightHex} ${isDark ? "28%" : "24%"}, transparent) 0%, transparent 72%), linear-gradient(155deg, color-mix(in srgb, ${bgHex} 66%, transparent) 0%, color-mix(in srgb, ${bgSecondaryHex} 76%, transparent) 100%)`,
+                  : `radial-gradient(ellipse 76% 68% at 24% 46%, color-mix(in srgb, ${glowHex} ${isDark ? "30%" : "24%"}, transparent) 0%, transparent 70%), radial-gradient(ellipse 68% 60% at 86% 78%, color-mix(in srgb, ${highlightHex} ${isDark ? "22%" : "20%"}, transparent) 0%, transparent 72%), linear-gradient(155deg, color-mix(in srgb, ${bgHex} 72%, transparent) 0%, color-mix(in srgb, ${bgSecondaryHex} 80%, transparent) 100%)`,
               }}
             />
+
+            {/* Soft lateral scrim so box-free narrative stays crisp and effortless to read */}
+            <div className="absolute inset-0" style={{ background: readingScrim }} />
 
             {/* Layer 3: Subtle painted-wall / canvas grain texture */}
             <div
@@ -262,7 +496,7 @@ export default function ArtworkWorldPortal({
               style={{
                 backgroundImage: GRAIN_SVG,
                 backgroundSize: "340px 340px",
-                opacity: isDark ? 0.65 : 0.8,
+                opacity: isDark ? 0.55 : 0.72,
                 mixBlendMode: isDark ? "overlay" : "multiply",
               }}
             />
@@ -272,17 +506,17 @@ export default function ArtworkWorldPortal({
               className="absolute inset-0"
               style={{
                 background: isDark
-                  ? "radial-gradient(ellipse 92% 88% at 50% 48%, transparent 42%, rgba(6, 5, 8, 0.56) 100%)"
+                  ? "radial-gradient(ellipse 92% 88% at 50% 48%, transparent 42%, rgba(6, 5, 8, 0.58) 100%)"
                   : "radial-gradient(ellipse 92% 88% at 50% 48%, transparent 48%, rgba(28, 25, 22, 0.14) 100%)",
               }}
             />
 
-            {/* Layer 5: Giant translucent archival numeral deep in the space */}
+            {/* Layer 5: Subtle archival numeral deep in the space */}
             <div
-              className="absolute -bottom-8 right-[4vw] select-none font-[family-name:var(--font-heading)] text-[clamp(8rem,26vw,24rem)] font-extralight leading-none tracking-[-0.05em]"
+              className="absolute -bottom-8 right-[4vw] select-none font-[family-name:var(--font-heading)] text-[clamp(8rem,22vw,20rem)] font-extralight leading-none tracking-[-0.05em]"
               style={{
                 color: highlightHex,
-                opacity: isDark ? 0.11 : 0.085,
+                opacity: isDark ? 0.065 : 0.05,
               }}
             >
               {selectedWork.id ?? String(selectedIndex + 1).padStart(2, "0")}
@@ -297,13 +531,13 @@ export default function ArtworkWorldPortal({
               borderColor: ruleColor,
             }}
           >
-            <div className="flex min-w-0 items-center gap-3 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]">
+            <div className="flex min-w-0 items-center gap-3 font-mono text-[0.6875rem] font-light uppercase tracking-[var(--label-tracking)]">
               <span
                 aria-hidden="true"
-                className="size-2.5 shrink-0 rounded-full"
+                className="size-2 shrink-0 rounded-full"
                 style={{
                   backgroundColor: accentColor,
-                  boxShadow: hasGlowNote ? `0 0 12px 2px ${glowHex}` : undefined,
+                  boxShadow: hasGlowNote ? `0 0 10px 2px ${glowHex}` : undefined,
                 }}
               />
               <span className="truncate">{selectedWork.category}</span>
@@ -317,33 +551,33 @@ export default function ArtworkWorldPortal({
                 type="button"
                 onClick={(event) => {
                   event.stopPropagation();
-                  onSelectIndex((selectedIndex - 1 + count) % count);
+                  onSelectIndex(prevIndex);
                 }}
                 aria-label="Opera precedente"
-                className="flex size-10 cursor-pointer items-center justify-center rounded-full border transition-all duration-300 hover:scale-105"
+                className="flex size-9 cursor-pointer items-center justify-center rounded-full border transition-all duration-300 hover:scale-105"
                 style={{
                   borderColor: ruleColor,
                   color: textPrimary,
-                  backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.48)",
+                  backgroundColor: isDark ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.42)",
                 }}
               >
-                <ArrowLeft className="size-4" strokeWidth={1.3} />
+                <ArrowLeft className="size-3.5" strokeWidth={1.3} />
               </button>
               <button
                 type="button"
                 onClick={(event) => {
                   event.stopPropagation();
-                  onSelectIndex((selectedIndex + 1) % count);
+                  onSelectIndex(nextIndex);
                 }}
                 aria-label="Opera successiva"
-                className="flex size-10 cursor-pointer items-center justify-center rounded-full border transition-all duration-300 hover:scale-105"
+                className="flex size-9 cursor-pointer items-center justify-center rounded-full border transition-all duration-300 hover:scale-105"
                 style={{
                   borderColor: ruleColor,
                   color: textPrimary,
-                  backgroundColor: isDark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.48)",
+                  backgroundColor: isDark ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.42)",
                 }}
               >
-                <ArrowRight className="size-4" strokeWidth={1.3} />
+                <ArrowRight className="size-3.5" strokeWidth={1.3} />
               </button>
               <button
                 type="button"
@@ -351,238 +585,324 @@ export default function ArtworkWorldPortal({
                   event.stopPropagation();
                   onClose();
                 }}
-                aria-label="Torna all’archivio 3D"
-                className="ml-1 flex h-10 cursor-pointer items-center gap-2 rounded-full border px-3.5 font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-80 sm:px-4"
+                aria-label="Torna all’archivio completo"
+                className="ml-1 flex h-9 cursor-pointer items-center gap-2 rounded-full border px-3.5 font-mono text-[0.6875rem] font-light uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-80 sm:px-4"
                 style={{
                   borderColor: textPrimary,
                   backgroundColor: textPrimary,
                   color: isDark ? "#121114" : "#f5f2ec",
                 }}
               >
-                <X className="size-3.5" strokeWidth={1.5} />
+                <X className="size-3.5" strokeWidth={1.4} />
                 <span>Archivio</span>
               </button>
             </div>
           </div>
 
-          {/* World interior content */}
+          {/* Standardized gallery artwork page content */}
           <AnimatePresence mode="wait">
             <motion.div
               key={`world-content-${selectedWork.id ?? selectedIndex}`}
               initial={
                 reducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.96, y: 14 }
+                  : { opacity: 0, scale: 0.97, y: 12 }
               }
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={
                 reducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, scale: 1.02, y: -10 }
+                  : { opacity: 0, scale: 1.015, y: -8 }
               }
               transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.19, 1, 0.22, 1] }}
-              className="relative z-10 mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(1.75rem,4vw,4rem)] pb-[clamp(1.5rem,3svh,2.5rem)] pt-[clamp(1.5rem,4svh,3rem)] lg:min-h-[calc(100svh-9.25rem)] lg:grid-cols-12 lg:items-center"
+              className="relative z-10 mx-auto w-[var(--container)] pb-[clamp(2rem,4svh,3.5rem)] pt-[clamp(2rem,4.5svh,3.75rem)]"
             >
-              {/* Artwork column */}
-              <div className="flex flex-col items-center justify-center gap-4 lg:col-span-7">
-                <button
-                  type="button"
-                  onClick={() => setZoomedIn((z) => !z)}
-                  aria-label={zoomedIn ? "Riduci zoom opera" : "Ingrandisci dettagli opera"}
-                  className={cn(
-                    "group relative flex w-full items-center justify-center border-0 bg-transparent p-0 outline-none focus-visible:ring-1",
-                    zoomedIn ? "cursor-zoom-out" : "cursor-zoom-in",
-                  )}
-                  style={{
-                    height: zoomedIn ? "76svh" : "clamp(46svh, 64svh, 72svh)",
-                  }}
-                >
-                  {/* Soft ambient pigment halo behind the physical painting */}
-                  <motion.div
-                    aria-hidden="true"
-                    animate={
-                      hasGlowNote && !reducedMotion
-                        ? { opacity: [0.42, 0.72, 0.42], scale: [0.96, 1.04, 0.96] }
-                        : { opacity: isDark ? 0.34 : 0.22 }
-                    }
-                    transition={
-                      hasGlowNote && !reducedMotion
-                        ? { duration: 4.5, repeat: Infinity, ease: "easeInOut" }
-                        : { duration: 0.4 }
-                    }
-                    className="pointer-events-none absolute inset-[10%] rounded-full blur-3xl"
+              <div className="grid grid-cols-1 gap-[clamp(2.25rem,5vw,5rem)] lg:min-h-[calc(100svh-14rem)] lg:grid-cols-12 lg:items-start">
+                {/* Original artwork column — prominent, untouched proportions, fullscreen zoom trigger */}
+                <div className="flex flex-col items-center gap-4 lg:sticky lg:top-[5.5rem] lg:col-span-7">
+                  <button
+                    type="button"
+                    onClick={() => setFullscreenOpen(true)}
+                    aria-label={`Apri ${selectedWork.category} — ${selectedWork.title} a schermo intero con zoom`}
+                    className="group relative flex w-full cursor-zoom-in items-center justify-center border-0 bg-transparent p-0 outline-none focus-visible:ring-1"
                     style={{
-                      background: `radial-gradient(circle, ${glowHex} 0%, transparent 72%)`,
+                      height: "clamp(44svh, 64svh, 72svh)",
                     }}
-                  />
-
-                  <motion.div
-                    animate={{ scale: zoomedIn ? 1.09 : 1 }}
-                    transition={{ duration: reducedMotion ? 0 : 0.55, ease: [0.19, 1, 0.22, 1] }}
-                    className="relative flex h-full w-full items-center justify-center [container-type:size]"
                   >
-                    <div
-                      style={{
-                        width: `min(100cqw, ${((selectedWork.aspectRatio ?? 0.76) * 100).toFixed(4)}cqh)`,
-                        height: `min(100cqh, ${(100 / (selectedWork.aspectRatio ?? 0.76)).toFixed(4)}cqw)`,
-                      }}
-                    >
-                      <FlatArtworkFrame item={selectedWork} eager className="h-full w-full" />
-                    </div>
-                  </motion.div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setZoomedIn((z) => !z)}
-                  className="inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-100"
-                  style={{ color: textMuted }}
-                >
-                  {zoomedIn ? (
-                    <>
-                      <Minimize2 className="size-3.5" strokeWidth={1.3} />
-                      <span>Riduci vista</span>
-                    </>
-                  ) : (
-                    <>
-                      <Maximize2 className="size-3.5" strokeWidth={1.3} />
-                      <span>Osserva più da vicino</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {/* Archival narrative & technical sheet column */}
-              <div
-                className="flex flex-col gap-[clamp(1.125rem,2.2vw,1.75rem)] border p-[clamp(1.375rem,2.5vw,2.5rem)] backdrop-blur-xl lg:col-span-5"
-                style={{
-                  backgroundColor: panelBg,
-                  borderColor: ruleColor,
-                }}
-              >
-                <div className="flex flex-col gap-2">
-                  <p
-                    className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)]"
-                    style={{ color: textMuted }}
-                  >
-                    {selectedMeta}
-                  </p>
-                  <h3 className="text-balance text-[length:var(--text-h2)] font-extralight leading-[1.06] tracking-[0.04em]">
-                    {selectedWork.title}
-                  </h3>
-                </div>
-
-                {selectedWork.quote && (
-                  <blockquote
-                    className="border-l-2 pl-4 text-[length:var(--text-body)] font-light italic leading-[1.6]"
-                    style={{ borderColor: accentColor, color: textPrimary }}
-                  >
-                    {selectedWork.quote}
-                  </blockquote>
-                )}
-
-                {selectedWork.dimensions && (
-                  <div className="flex flex-col gap-1 border-t pt-4" style={{ borderColor: ruleColor }}>
-                    <p
-                      className="font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)]"
-                      style={{ color: textMuted }}
-                    >
-                      Dimensioni (H × L × P)
-                    </p>
-                    <p className="text-[length:var(--text-body)] font-light">
-                      {selectedWork.dimensions}
-                    </p>
-                  </div>
-                )}
-
-                {selectedWork.technique && (
-                  <div className="flex flex-col gap-1 border-t pt-4" style={{ borderColor: ruleColor }}>
-                    <p
-                      className="font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)]"
-                      style={{ color: textMuted }}
-                    >
-                      Tecnica e materiali
-                    </p>
-                    <p className="text-[length:var(--text-small)] font-light leading-[1.65] lg:text-[length:var(--text-body)]">
-                      {selectedWork.technique}
-                    </p>
-                  </div>
-                )}
-
-                {selectedWork.howMade && (
-                  <div className="flex flex-col gap-1 border-t pt-4" style={{ borderColor: ruleColor }}>
-                    <p
-                      className="font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)]"
-                      style={{ color: textMuted }}
-                    >
-                      Come è stata realizzata
-                    </p>
-                    <p className="text-[length:var(--text-small)] font-light leading-[1.65] lg:text-[length:var(--text-body)]">
-                      {selectedWork.howMade}
-                    </p>
-                  </div>
-                )}
-
-                {storyText && (
-                  <div className="flex flex-col gap-1 border-t pt-4" style={{ borderColor: ruleColor }}>
-                    <p
-                      className="font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)]"
-                      style={{ color: textMuted }}
-                    >
-                      {selectedWork.meaning ? "Significato dichiarato dall’autore" : "Descrizione"}
-                    </p>
-                    <p className="text-[length:var(--text-small)] font-light leading-[1.68] lg:text-[length:var(--text-body)]">
-                      {storyText}
-                    </p>
-                  </div>
-                )}
-
-                {showShortSummary && selectedWork.shortSummary && (
-                  <div className="flex flex-col gap-1 border-t pt-4" style={{ borderColor: ruleColor }}>
-                    <p
-                      className="font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)]"
-                      style={{ color: textMuted }}
-                    >
-                      Presentazione breve
-                    </p>
-                    <p className="text-[length:var(--text-small)] font-light leading-[1.6]" style={{ color: textMuted }}>
-                      {selectedWork.shortSummary}
-                    </p>
-                  </div>
-                )}
-
-                {selectedWork.note && (
-                  <p
-                    className="flex items-center gap-2 border-t pt-4 font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)]"
-                    style={{ borderColor: ruleColor }}
-                  >
-                    <span
+                    {/* Soft ambient pigment halo behind the physical painting */}
+                    <motion.div
                       aria-hidden="true"
-                      className="size-2 shrink-0 rounded-full"
+                      animate={
+                        hasGlowNote && !reducedMotion
+                          ? { opacity: [0.38, 0.68, 0.38], scale: [0.96, 1.04, 0.96] }
+                          : { opacity: isDark ? 0.3 : 0.2 }
+                      }
+                      transition={
+                        hasGlowNote && !reducedMotion
+                          ? { duration: 4.5, repeat: Infinity, ease: "easeInOut" }
+                          : { duration: 0.4 }
+                      }
+                      className="pointer-events-none absolute inset-[10%] rounded-full blur-3xl"
                       style={{
-                        backgroundColor: accentColor,
-                        boxShadow: hasGlowNote ? `0 0 10px 2px ${glowHex}` : undefined,
+                        background: `radial-gradient(circle, ${glowHex} 0%, transparent 72%)`,
                       }}
                     />
-                    <span>{selectedWork.note}</span>
-                  </p>
-                )}
 
-                {selectedWork.materialsNote && (
-                  <p
-                    className="text-[0.75rem] font-light italic leading-[1.5]"
+                    <div className="relative flex h-full w-full items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.018] [container-type:size]">
+                      <div
+                        style={{
+                          width: `min(100cqw, ${((selectedWork.aspectRatio ?? 0.76) * 100).toFixed(4)}cqh)`,
+                          height: `min(100cqh, ${(100 / (selectedWork.aspectRatio ?? 0.76)).toFixed(4)}cqw)`,
+                        }}
+                      >
+                        <FlatArtworkFrame item={selectedWork} eager className="h-full w-full" />
+                      </div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setFullscreenOpen(true)}
+                    className="inline-flex cursor-pointer items-center gap-2 font-mono text-[0.6875rem] font-light uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-100"
                     style={{ color: textMuted }}
                   >
-                    Nota d’archivio: {selectedWork.materialsNote}
-                  </p>
-                )}
+                    <Maximize2 className="size-3.5" strokeWidth={1.25} />
+                    <span>Schermo intero e zoom</span>
+                  </button>
+                </div>
+
+                {/* Open, box-free archival documentation column */}
+                <div className="flex flex-col lg:col-span-5 lg:pt-2">
+                  {/* Header: REBELION number, year & official title */}
+                  <div className="flex flex-col gap-3">
+                    <p
+                      className="font-mono text-[0.6875rem] font-light uppercase tracking-[0.18em]"
+                      style={{ color: textMuted }}
+                    >
+                      {selectedMeta}
+                    </p>
+                    <h2 className="text-balance text-[length:clamp(1.75rem,2.5vw,2.5rem)] font-extralight leading-[1.12] tracking-[0.03em]">
+                      {selectedWork.title}
+                    </h2>
+                  </div>
+
+                  {/* Section A: Technical Documentation (separated from narrative by generous spacing) */}
+                  <dl
+                    className="mt-8 grid grid-cols-1 gap-y-5 border-t pt-6 sm:grid-cols-2 sm:gap-x-6"
+                    style={{ borderColor: ruleColor }}
+                  >
+                    {selectedWork.year && (
+                      <div className="flex flex-col gap-1.5">
+                        <dt
+                          className="font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.18em]"
+                          style={{ color: textMuted }}
+                        >
+                          Anno
+                        </dt>
+                        <dd className="text-[0.9375rem] font-light leading-[1.55]" style={{ color: textPrimary }}>
+                          {selectedWork.year}
+                        </dd>
+                      </div>
+                    )}
+
+                    {selectedWork.dimensions && (
+                      <div className="flex flex-col gap-1.5">
+                        <dt
+                          className="font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.18em]"
+                          style={{ color: textMuted }}
+                        >
+                          Dimensioni (H × L × P)
+                        </dt>
+                        <dd className="text-[0.9375rem] font-light leading-[1.55]" style={{ color: textPrimary }}>
+                          {selectedWork.dimensions}
+                        </dd>
+                      </div>
+                    )}
+
+                    {selectedWork.technique && (
+                      <div className="flex flex-col gap-1.5 sm:col-span-2">
+                        <dt
+                          className="font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.18em]"
+                          style={{ color: textMuted }}
+                        >
+                          Tecnica e materiali
+                        </dt>
+                        <dd className="text-[0.9375rem] font-light leading-[1.68]" style={{ color: textSecondary }}>
+                          {selectedWork.technique}
+                        </dd>
+                      </div>
+                    )}
+
+                    {selectedWork.note && (
+                      <div className="flex flex-col gap-1.5 sm:col-span-2">
+                        <dt
+                          className="font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.18em]"
+                          style={{ color: textMuted }}
+                        >
+                          Particolarità
+                        </dt>
+                        <dd className="flex items-center gap-2 text-[0.875rem] font-light leading-[1.55]" style={{ color: textSecondary }}>
+                          <span
+                            aria-hidden="true"
+                            className="size-1.5 shrink-0 rounded-full"
+                            style={{
+                              backgroundColor: accentColor,
+                              boxShadow: hasGlowNote ? `0 0 8px 2px ${glowHex}` : undefined,
+                            }}
+                          />
+                          <span>{selectedWork.note}</span>
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+
+                  {/* Section B: Emotional Narrative & Story (generous breathing space, no heavy boxes) */}
+                  <div
+                    className="mt-10 flex flex-col gap-7 border-t pt-8 lg:mt-12 lg:pt-10"
+                    style={{ borderColor: ruleColor }}
+                  >
+                    {selectedWork.quote && (
+                      <blockquote
+                        className="border-l pl-4 text-[0.9375rem] font-light italic leading-[1.72]"
+                        style={{ borderColor: accentColor, color: textPrimary }}
+                      >
+                        {selectedWork.quote}
+                      </blockquote>
+                    )}
+
+                    {selectedWork.description && (
+                      <div className="flex flex-col gap-2">
+                        <p
+                          className="font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.18em]"
+                          style={{ color: textMuted }}
+                        >
+                          Descrizione
+                        </p>
+                        <p
+                          className="max-w-[38rem] text-[0.9375rem] font-light leading-[1.75] lg:text-[1rem]"
+                          style={{ color: textSecondary }}
+                        >
+                          {selectedWork.description}
+                        </p>
+                      </div>
+                    )}
+
+                    {selectedWork.howMade && (
+                      <div className="flex flex-col gap-2">
+                        <p
+                          className="font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.18em]"
+                          style={{ color: textMuted }}
+                        >
+                          Come è stata realizzata
+                        </p>
+                        <p
+                          className="max-w-[38rem] text-[0.9375rem] font-light leading-[1.75] lg:text-[1rem]"
+                          style={{ color: textSecondary }}
+                        >
+                          {selectedWork.howMade}
+                        </p>
+                      </div>
+                    )}
+
+                    {selectedWork.meaning && (
+                      <div className="flex flex-col gap-2">
+                        <p
+                          className="font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.18em]"
+                          style={{ color: textMuted }}
+                        >
+                          Significato e storia
+                        </p>
+                        <p
+                          className="max-w-[38rem] text-[0.9375rem] font-light leading-[1.75] lg:text-[1rem]"
+                          style={{ color: textSecondary }}
+                        >
+                          {selectedWork.meaning}
+                        </p>
+                      </div>
+                    )}
+
+                    {selectedWork.materialsNote && (
+                      <p
+                        className="pt-2 text-[0.75rem] font-light italic leading-[1.6]"
+                        style={{ color: textMuted }}
+                      >
+                        Nota d’archivio: {selectedWork.materialsNote}
+                      </p>
+                    )}
+                  </div>
+                </div>
               </div>
+
+              {/* Discreet Opera precedente / Torna all'archivio / Opera successiva navigation */}
+              <nav
+                aria-label="Navigazione tra le opere"
+                className="mt-[clamp(3rem,6svh,5rem)] grid grid-cols-2 items-start gap-4 border-t pt-6 sm:grid-cols-3 sm:items-center"
+                style={{ borderColor: ruleColor }}
+              >
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onSelectIndex(prevIndex);
+                  }}
+                  className="group flex w-full min-w-0 cursor-pointer flex-col items-start gap-1 text-left transition-opacity duration-300 hover:opacity-100"
+                  style={{ color: textPrimary }}
+                >
+                  <span
+                    className="inline-flex items-center gap-2 font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.16em] transition-transform duration-300 group-hover:-translate-x-0.5"
+                    style={{ color: textMuted }}
+                  >
+                    <ArrowLeft className="size-3 shrink-0" strokeWidth={1.25} />
+                    <span>Opera precedente</span>
+                  </span>
+                  {prevWork && (
+                    <span className="max-w-full truncate text-[0.8125rem] font-light tracking-[0.02em] opacity-85 group-hover:opacity-100">
+                      {prevWork.id} — {prevWork.title}
+                    </span>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onClose();
+                  }}
+                  className="hidden cursor-pointer justify-self-center font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.16em] underline underline-offset-4 transition-opacity duration-300 hover:opacity-100 sm:inline-block"
+                  style={{ color: textMuted }}
+                >
+                  Torna all’archivio
+                </button>
+
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onSelectIndex(nextIndex);
+                  }}
+                  className="group flex w-full min-w-0 cursor-pointer flex-col items-end gap-1 justify-self-end text-right transition-opacity duration-300 hover:opacity-100"
+                  style={{ color: textPrimary }}
+                >
+                  <span
+                    className="inline-flex items-center gap-2 font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.16em] transition-transform duration-300 group-hover:translate-x-0.5"
+                    style={{ color: textMuted }}
+                  >
+                    <span>Opera successiva</span>
+                    <ArrowRight className="size-3 shrink-0" strokeWidth={1.25} />
+                  </span>
+                  {nextWork && (
+                    <span className="max-w-full truncate text-[0.8125rem] font-light tracking-[0.02em] opacity-85 group-hover:opacity-100">
+                      {nextWork.id} — {nextWork.title}
+                    </span>
+                  )}
+                </button>
+              </nav>
             </motion.div>
           </AnimatePresence>
 
-          {/* World switcher strip at bottom */}
+          {/* Numerical archive switcher strip (01–13) at bottom */}
           <div
-            className="relative z-20 border-t px-[var(--gutter)] py-4 backdrop-blur-md"
+            className="relative z-20 border-t px-[var(--gutter)] py-3.5 backdrop-blur-md"
             style={{ borderColor: ruleColor, backgroundColor: topBarBg }}
           >
             <div className="mx-auto flex w-[var(--container)] items-center justify-between gap-4">
@@ -598,8 +918,8 @@ export default function ArtworkWorldPortal({
                         event.stopPropagation();
                         onSelectIndex(idx);
                       }}
-                      aria-label={`Entra in ${item.category} — ${item.title}`}
-                      className="flex shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] transition-all duration-300"
+                      aria-label={`Vai a ${item.category} — ${item.title}`}
+                      className="flex shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 py-1 font-mono text-[0.6875rem] font-light uppercase tracking-[0.1em] transition-all duration-300"
                       style={{
                         borderColor: isCurrent ? textPrimary : ruleColor,
                         backgroundColor: isCurrent ? textPrimary : "transparent",
@@ -629,13 +949,24 @@ export default function ArtworkWorldPortal({
                   event.stopPropagation();
                   onClose();
                 }}
-                className="hidden shrink-0 cursor-pointer font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] underline underline-offset-4 transition-opacity hover:opacity-75 md:inline"
+                className="shrink-0 cursor-pointer font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.16em] underline underline-offset-4 transition-opacity hover:opacity-75 sm:hidden"
                 style={{ color: textMuted }}
               >
-                Esci dal mondo
+                Archivio
               </button>
             </div>
           </div>
+
+          {/* Dedicated fullscreen zoom lightbox viewer */}
+          <AnimatePresence>
+            {fullscreenOpen && (
+              <FullscreenArtworkViewer
+                item={selectedWork}
+                onClose={() => setFullscreenOpen(false)}
+                reducedMotion={reducedMotion}
+              />
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>
