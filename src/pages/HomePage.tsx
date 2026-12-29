@@ -105,14 +105,14 @@ export default function HomePage() {
         <AuthorAnonymousSection
           tag="03 / L'AUTORE"
           title="Un’identità dietro le opere."
-          subtitle="Anonimo — REBELION"
+          subtitle="Anonimo — "
           originParagraphs={[
-            "REBELION nasce nel 2012 in un garage, da un’idea condivisa con un amico. Il progetto era inizialmente legato all’abbigliamento: dopo tentativi, disegni e prove prende forma un segno che diventa il simbolo del progetto. La prima ricerca non era pittorica, ma aveva già al centro il desiderio di creare qualcosa di autentico, proprio e imperfetto.",
-            "Il logo riunisce riferimenti alla terra, all’acqua e al vento; può ricordare, a seconda dell’orientamento, un copricapo o un acchiappasogni. Le lettere «IO» dentro REBELION rimandano all’individuo e, nel tempo, assumono anche un valore spirituale personale.",
-            "La familiarità con il mondo della stampa e della serigrafia rimane parte dell’immaginario e dei materiali. Soltanto nel 2026 REBELION assume in modo significativo la forma di una serie di opere pittoriche e materiche: un nuovo inizio, non quindici anni di carriera nella pittura."
+            " nasce nel 2012 in un garage, da un’idea condivisa con un amico. Il progetto era inizialmente legato all’abbigliamento: dopo tentativi, disegni e prove prende forma un segno che diventa il simbolo del progetto. La prima ricerca non era pittorica, ma aveva già al centro il desiderio di creare qualcosa di autentico, proprio e imperfetto.",
+            "Il logo riunisce riferimenti alla terra, all’acqua e al vento; può ricordare, a seconda dell’orientamento, un copricapo o un acchiappasogni. Le lettere «IO» dentro  rimandano all’individuo e, nel tempo, assumono anche un valore spirituale personale.",
+            "La familiarità con il mondo della stampa e della serigrafia rimane parte dell’immaginario e dei materiali. Soltanto nel 2026  assume in modo significativo la forma di una serie di opere pittoriche e materiche: un nuovo inizio, non quindici anni di carriera nella pittura."
           ]}
           bioParagraphs={[
-            "Artista autodidatta italiano e ideatore di REBELION, progetto creativo nato nel 2012 e cresciuto tra grafica, abbigliamento e serigrafia. Nel 2026 il progetto evolve in una ricerca pittorica indipendente attraverso opere astratte, figurative e materiche, pittura acrilica, stratificazioni, collage e assemblaggi con materiali di recupero.",
+            "Artista autodidatta italiano e ideatore di , progetto creativo nato nel 2012 e cresciuto tra grafica, abbigliamento e serigrafia. Nel 2026 il progetto evolve in una ricerca pittorica indipendente attraverso opere astratte, figurative e materiche, pittura acrilica, stratificazioni, collage e assemblaggi con materiali di recupero.",
             "Il lavoro attraversa identità, memoria, relazioni familiari, natura, tecnologia e libertà creativa. La precedente esperienza professionale nel settore della stampa alimenta l’attenzione per i colori, i supporti e i processi. “Imperfected by nature” esprime la scelta di accogliere irregolarità, casualità e tracce del tempo come elementi autentici dell’opera.",
             "Nella vita professionale si occupa di direzione aziendale nel settore della stampa. L’attività artistica costituisce uno spazio autonomo, non subordinato a obiettivi produttivi o commerciali."
           ]}
@@ -128,7 +128,7 @@ export default function HomePage() {
             },
             {
               label: "Produzione pittorica",
-              value: "2026 — realizzazione della serie REBELION 01–13."
+              value: "2026 — realizzazione della serie  01–13."
             },
             {
               label: "Competenze",
