@@ -291,9 +291,12 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     category: "REBELION 07",
     year: "2026",
     dimensions: "100 × 150 × 1,8 cm",
-    technique: "Pittura acrilica materica.",
-    description: "Pittura acrilica materica.",
-    meaning: "Mare, cielo, viaggio, libertà e scoperta.",
+    technique:
+      "Pittura acrilica materica su tela, lavorazione a spatola e sovrapposizione di segni pittorici.",
+    description:
+      "L’opera nasce dalla mia passione per i viaggi, dalla curiosità di conoscere il mondo e dalle esperienze vissute lontano da casa.Il mare, il cielo, gli aerei e lo spazio si fondono in un’unica composizione, senza confini definiti.Il viaggio non è soltanto uno spostamento geografico, ma un modo per scoprire nuove realtà, cambiare prospettiva e andare oltre ciò che già conosciamo.",
+    meaning:
+      "Le linee bianche che attraversano la tela richiamano le traiettorie degli aerei, mentre i movimenti della materia evocano le correnti del mare e le orbite nello spazio.Non esiste un punto di partenza né una destinazione obbligata.",
     shortSummary: "Mare, cielo, viaggio, libertà e scoperta.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537125393-kckpl890.jpg",
     imageAlt: "REBELION 07 — Senza confini, tela orizzontale materica con pennellate azzurre, turchesi, ocra e filamenti bianchi che evocano mare e cielo",
