@@ -9,7 +9,7 @@ const LANDSCAPE_HEIGHT_FACTOR = 0.82;
 const CANVAS_DEPTH = 0.042;
 const BACKING_PAD = 0.012;
 const FRAME_GAP = 0.14;
-const Y_OFFSETS = [0.02, 0.14, -0.09, 0.1, -0.11, 0.06, -0.06, 0.12, -0.08, 0.04];
+const Y_OFFSETS = [0.02, 0.14, -0.09, 0.1, -0.11, 0.06, -0.06, 0.12, -0.08, 0.04, -0.1, 0.09, -0.07];
 
 function getArtworkSize(artwork: RebelionArtwork) {
   const ratio = artwork.aspectRatio ?? 0.75;

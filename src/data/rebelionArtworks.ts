@@ -8,6 +8,7 @@ export interface RebelionArtwork {
   id: string;
   title: string;
   category: string;
+  dimensions?: string;
   description?: string;
   imageSrc: string;
   imageAlt: string;
@@ -148,19 +149,43 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     id: "11",
     title: "Torello",
     category: "REBELION 11",
+    dimensions: "2026 | 90 × 66 × 2 cm",
     description: "Torello: autoritratto giocoso in verde.",
-    imageSrc: "https://img.b2bpic.net/free-photo/elevated-view-smiling-woman-covered-with-holi-color-powder_23-2148129255.jpg",
-    imageAlt: "An elevated view of smiling woman covered with holi color powder",
-    isOriginalPhoto: false,
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537540261-j7rtqwwa.jpg",
+    imageAlt: "REBELION 11 — Torello, fotografia originale dell'opera incorniciata in nero con toro verde che indossa occhiali su sfondo viola e firma REBELION 11",
+    isOriginalPhoto: true,
+    naturalWidth: 1179,
+    naturalHeight: 1513,
+    aspectRatio: 1179 / 1513,
+    world: { accentHex: "#6f3382", cameraOffset: [0, 0, 2.2], ready: false },
   },
   {
     id: "12",
-    title: "Aumentata",
+    title: "Realtà aumentata",
     category: "REBELION 12",
+    dimensions: "2026 | 35 × 40 × 5 cm",
     description: "Realtà aumentata: l'infanzia e il nonno.",
-    imageSrc: "https://img.b2bpic.net/free-photo/elevated-view-picture-frame-multi-colored-crumpled-paper_23-2147826758.jpg",
-    imageAlt: "Elevated view of picture frame over multi colored crumpled paper",
-    isOriginalPhoto: false,
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537540264-x7thmsl2.jpg",
+    imageAlt: "REBELION 12 — Realtà aumentata, fotografia originale dell'opera montata su cornice bianca con bordo a pois neri, elementi astratti rossi, viola, arancioni e firma REBELION 12",
+    isOriginalPhoto: true,
+    naturalWidth: 1179,
+    naturalHeight: 905,
+    aspectRatio: 1179 / 905,
+    world: { accentHex: "#c41e18", cameraOffset: [0, 0, 2.2], ready: false },
+  },
+  {
+    id: "13",
+    title: "Oltre la superficie",
+    category: "REBELION 13",
+    dimensions: "2026 | 80 × 40 × 2 cm",
+    description: "Oltre la superficie: dipinto astratto in blu, verde, nero, rosso e bianco su un'opera realizzata con il nipote, tra linee bianche fluide e forme geometriche rigide.",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537540264-szgweh7c.jpg",
+    imageAlt: "REBELION 13 — Oltre la superficie, fotografia originale del dipinto astratto su sfondo blu scuro con rettangolo verde, bande nere materiche, linee rosse, linee bianche fluide e firma REBELION 13",
+    isOriginalPhoto: true,
+    naturalWidth: 1179,
+    naturalHeight: 1549,
+    aspectRatio: 1179 / 1549,
+    world: { accentHex: "#145369", cameraOffset: [0, 0, 2.2], ready: false },
   },
 ];
 
