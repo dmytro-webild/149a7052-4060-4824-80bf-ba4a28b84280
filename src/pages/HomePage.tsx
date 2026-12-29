@@ -92,6 +92,7 @@ export default function HomePage() {
             id: artwork.id,
             title: artwork.title,
             category: artwork.category,
+            dimensions: artwork.dimensions,
             description: artwork.description,
             imageSrc: artwork.imageSrc,
             imageAlt: artwork.imageAlt,

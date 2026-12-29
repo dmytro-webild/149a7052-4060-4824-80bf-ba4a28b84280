@@ -12,6 +12,7 @@ type Work = {
   id?: string;
   title: string;
   category: string;
+  dimensions?: string;
   description?: string;
   imageSrc: string;
   imageAlt?: string;
@@ -191,8 +192,19 @@ function Panel({ item, index, total, x, kit, reduce }: { item: Work; index: numb
               </motion.div>
             </motion.div>
           </motion.div>
-          {item.description && (
-            <p className="max-w-[25rem] text-balance text-[length:var(--text-small)] font-light leading-[1.6] opacity-80 lg:text-[length:var(--text-body)]">{item.description}</p>
+          {(item.dimensions || item.description) && (
+            <div className="flex max-w-[25rem] flex-col gap-1.5">
+              {item.dimensions && (
+                <p className="font-mono text-[length:var(--text-label)] font-light leading-[1.5] tracking-[var(--label-tracking)] opacity-75">
+                  {item.dimensions}
+                </p>
+              )}
+              {item.description && (
+                <p className="text-balance text-[length:var(--text-small)] font-light leading-[1.6] opacity-80 lg:text-[length:var(--text-body)]">
+                  {item.description}
+                </p>
+              )}
+            </div>
           )}
         </div>
       </div>
