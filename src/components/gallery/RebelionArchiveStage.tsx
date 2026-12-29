@@ -144,15 +144,16 @@ function ArchiveSceneController({
     const portalOpen = isPortalOpenRef.current;
     const visible = !offscreenAbove && !portalOpen;
 
-    // Update catapult dive-in progress when entering an artwork world
+    // Update cinematic forward dive-in progress when entering an artwork
     if (enteringIdx !== null) {
       const targetAngle = -enteringIdx * stepRad;
       const diff = shortestAngleDelta(rotRef.current, targetAngle);
-      rotRef.current += diff * Math.min(1, dt * 13);
+      rotRef.current += diff * Math.min(1, dt * (compact ? 11 : 7.2));
       velRef.current = 0;
-      enterProgressRef.current = clamp01(enterProgressRef.current + dt * 2.35);
+      const enterRate = compact ? 1.85 : 1.08;
+      enterProgressRef.current = clamp01(enterProgressRef.current + dt * enterRate);
     } else if (enterProgressRef.current > 0) {
-      enterProgressRef.current = Math.max(0, enterProgressRef.current - dt * 3.8);
+      enterProgressRef.current = Math.max(0, enterProgressRef.current - dt * (compact ? 2.8 : 1.85));
     }
 
     if (portalOpen && targetRotRef.current !== null) {
@@ -161,7 +162,9 @@ function ArchiveSceneController({
       velRef.current = 0;
     }
 
-    const enterP = smoothstep(enterProgressRef.current);
+    // Smooth ease-out-expo curve echoing ChapterVideoPlayer's cinematic opening momentum
+    const rawEnter = enterProgressRef.current;
+    const enterP = compact ? smoothstep(rawEnter) : 1 - Math.pow(1 - rawEnter, 3.2);
 
     // Rotation update when idling / spinning / dragging
     if (visible && !draggingRef.current && enteringIdx === null) {
@@ -201,7 +204,7 @@ function ArchiveSceneController({
     // Camera distance & framing computed accurately from viewport & slot height
     const easeP = smoothstep(rawP);
     const baseFov = compact ? 34 : 30;
-    const fov = lerp(baseFov, compact ? 42 : 40, enterP);
+    const fov = lerp(baseFov, compact ? 38 : 42, enterP);
     if (Math.abs(persp.fov - fov) > 0.02) {
       persp.fov = fov;
       persp.updateProjectionMatrix();
@@ -214,7 +217,7 @@ function ArchiveSceneController({
     const neededDistFront = REBELION_CANVAS_HEIGHT / (2 * tanHalfFov * Math.max(0.28, frontFractionOfVh));
     const archiveCamZ = ringRadius + Math.max(compact ? 3.2 : 2.95, Math.min(5.6, neededDistFront));
     const heroCamZ = archiveCamZ + (compact ? 1.15 : 1.05);
-    const diveCamZ = ringRadius + (compact ? 1.55 : 1.25);
+    const diveCamZ = ringRadius + (compact ? 1.65 : 1.05);
 
     const baseCamZ = lerp(heroCamZ, archiveCamZ, easeP);
     persp.position.set(0, 0, lerp(baseCamZ, diveCamZ, enterP));
@@ -238,7 +241,7 @@ function ArchiveSceneController({
 
     const heroScale = compact ? 0.84 : 0.76;
     const archiveScale = 1.0;
-    const gScale = lerp(lerp(heroScale, archiveScale, easeP), 1.08, enterP);
+    const gScale = lerp(lerp(heroScale, archiveScale, easeP), compact ? 1.06 : 1.16, enterP);
     const gTiltX = lerp(lerp(compact ? -0.09 : -0.11, -0.02, easeP), 0, enterP);
 
     // Dim gracefully while passing behind the Manifesto glass panel so copy stays razor-sharp

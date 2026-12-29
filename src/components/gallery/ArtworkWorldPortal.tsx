@@ -6,11 +6,33 @@ import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { ArrowLeft, ArrowRight, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Maximize2, Minus, Plus, Rotate3d, RotateCcw, X } from "lucide-react";
 import Media from "@/components/kit/Media";
+import ArtworkCanvasBack3D from "@/components/gallery/ArtworkCanvasBack3D";
 import type { ArtworkCrop, RebelionArtworkWorld } from "@/data/rebelionArtworks";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+
+function parseDepthCm(dimensions?: string): number | undefined {
+  if (!dimensions) return undefined;
+  const match = dimensions.match(/×[^×]+×\s*([\d.,]+)\s*cm/i);
+  if (!match) return undefined;
+  const cm = parseFloat(match[1].replace(",", "."));
+  return Number.isFinite(cm) && cm > 0 ? cm : undefined;
+}
+
+function isStretchedCanvas(work?: WorldWork | null): boolean {
+  if (!work) return false;
+  const details = [work.technique, work.howMade, work.description, work.imageAlt]
+    .filter(Boolean)
+    .join(" ");
+  if (!details) return false;
+  const isFramed = /incorniciat|cornice|passe-partout/i.test(details);
+  const isAssembled = /assemblag|assemblat|telaio serigrafico|racla serigrafica|elementi metallici|in rilievo/i.test(
+    details,
+  );
+  return !isFramed && !isAssembled;
+}
 
 export type WorldWork = {
   id?: string;
@@ -333,6 +355,106 @@ function FullscreenArtworkViewer({
 
 const GRAIN_SVG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.024' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.095'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
+const EASE_OUT_EXPO: [number, number, number, number] = [0.19, 1, 0.22, 1];
+const EASE_OUT_QUART: [number, number, number, number] = [0.165, 0.84, 0.44, 1];
+const EXPAND_THRESHOLD = 420;
+
+function ExpandableNarrativeText({
+  text,
+  textColor,
+  mutedColor,
+  ruleColor,
+}: {
+  text: string;
+  textColor: string;
+  mutedColor: string;
+  ruleColor: string;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const paragraphs = text
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const isLong = text.length > EXPAND_THRESHOLD || paragraphs.length > 2;
+  const visibleParagraphs = isLong && !expanded ? paragraphs.slice(0, 1) : paragraphs;
+
+  useEffect(() => {
+    setExpanded(false);
+  }, [text]);
+
+  return (
+    <div className="flex flex-col gap-3.5">
+      {visibleParagraphs.map((paragraph, idx) => (
+        <p
+          key={`p-${idx}`}
+          className="max-w-[38rem] text-[0.9375rem] font-light leading-[1.78] lg:text-[1rem]"
+          style={{ color: textColor }}
+        >
+          {paragraph}
+        </p>
+      ))}
+      {isLong && (
+        <button
+          type="button"
+          onClick={() => setExpanded((prev) => !prev)}
+          aria-expanded={expanded}
+          className="mt-0.5 inline-flex w-fit cursor-pointer items-center gap-2 border-b pb-0.5 font-mono text-[0.6875rem] font-light uppercase tracking-[0.16em] transition-opacity duration-300 hover:opacity-100"
+          style={{ color: mutedColor, borderColor: ruleColor }}
+        >
+          <span>{expanded ? "Mostra meno" : "Leggi tutto"}</span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+function ChapterAnimatedTitle({
+  title,
+  shouldAnimate,
+  delayBase,
+}: {
+  title: string;
+  shouldAnimate: boolean;
+  delayBase: number;
+}) {
+  const words = title.trim().split(/\s+/).filter(Boolean);
+  if (!shouldAnimate || words.length === 0) {
+    return (
+      <h2 className="text-balance text-[length:clamp(1.75rem,2.5vw,2.5rem)] font-extralight leading-[1.12] tracking-[0.03em]">
+        {title}
+      </h2>
+    );
+  }
+  return (
+    <h2
+      aria-label={title}
+      className="text-balance text-[length:clamp(1.75rem,2.5vw,2.5rem)] font-extralight leading-[1.12] tracking-[0.03em]"
+    >
+      {words.map((word, idx) => (
+        <span
+          key={`${word}-${idx}`}
+          aria-hidden="true"
+          className="mr-[0.24em] inline-block overflow-hidden pb-[0.1em] align-top last:mr-0"
+        >
+          <motion.span
+            className="inline-block"
+            initial={{ y: "110%", opacity: 0.25 }}
+            animate={{ y: "0%", opacity: 1 }}
+            transition={{
+              duration: 0.82,
+              ease: EASE_OUT_EXPO,
+              delay: delayBase + Math.min(idx, 8) * 0.045,
+            }}
+          >
+            {word}
+          </motion.span>
+        </span>
+      ))}
+    </h2>
+  );
+}
+
 export default function ArtworkWorldPortal({
   items,
   selectedIndex,
@@ -341,6 +463,13 @@ export default function ArtworkWorldPortal({
   reducedMotion,
 }: ArtworkWorldPortalProps) {
   const [fullscreenOpen, setFullscreenOpen] = useState(false);
+  const [showBack, setShowBack] = useState(false);
+  const [backMounted, setBackMounted] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined" ? window.innerWidth < 880 : false,
+  );
+  const [entryCycle, setEntryCycle] = useState(0);
+  const wasOpenRef = useRef(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
   const count = items.length;
@@ -351,9 +480,41 @@ export default function ArtworkWorldPortal({
   const nextWork = count > 0 ? items[nextIndex] : null;
 
   useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 880);
+    onResize();
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  useEffect(() => {
+    const isNowOpen = selectedIndex !== null;
+    if (isNowOpen && !wasOpenRef.current) {
+      setEntryCycle((prev) => prev + 1);
+    }
+    wasOpenRef.current = isNowOpen;
+  }, [selectedIndex]);
+
+  useEffect(() => {
     setFullscreenOpen(false);
+    setShowBack(false);
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = 0;
+    }
+  }, [selectedIndex]);
+
+  const canFlipCanvasBack = isStretchedCanvas(selectedWork);
+
+  // Lazy-mount the 3D canvas back only once requested on an eligible stretched canvas
+  useEffect(() => {
+    if (showBack && canFlipCanvasBack) {
+      setBackMounted(true);
+    }
+  }, [showBack, canFlipCanvasBack]);
+
+  useEffect(() => {
+    if (selectedIndex === null) {
+      const t = window.setTimeout(() => setBackMounted(false), 600);
+      return () => window.clearTimeout(t);
     }
   }, [selectedIndex]);
 
@@ -404,34 +565,80 @@ export default function ArtworkWorldPortal({
     ? [selectedWork.category, selectedWork.year].filter(Boolean).join("  ·  ")
     : "";
 
+  const shouldUseSimpleMotion = reducedMotion || isMobile;
+  const openDuration = reducedMotion ? 0 : isMobile ? 0.56 : 1.02;
+  const closeDuration = reducedMotion ? 0 : isMobile ? 0.34 : 0.52;
+  const selectedAspectRatio = selectedWork?.aspectRatio ?? 0.76;
+  const selectedDepthCm = parseDepthCm(selectedWork?.dimensions);
+  const isShowingBack = canFlipCanvasBack && showBack;
+
   const portalContent = (
     <AnimatePresence>
       {selectedWork && selectedIndex !== null && (
         <motion.div
-          key="rebelion-artwork-world"
-          ref={scrollContainerRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${selectedWork.category} — ${selectedWork.title}`}
-          data-lenis-prevent
-          initial={
-            reducedMotion
-              ? { opacity: 0 }
-              : { opacity: 0, scale: 0.84, filter: "blur(14px)" }
-          }
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-          exit={
-            reducedMotion
-              ? { opacity: 0 }
-              : { opacity: 0, scale: 1.07, filter: "blur(10px)" }
-          }
-          transition={{ duration: reducedMotion ? 0 : 0.52, ease: [0.19, 1, 0.22, 1] }}
-          className="pointer-events-auto fixed inset-0 z-[95] overflow-y-auto overscroll-contain transition-colors duration-700"
-          style={{
-            backgroundColor: bgHex,
-            color: textPrimary,
+          key="rebelion-artwork-world-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{
+            duration: reducedMotion ? 0 : isMobile ? 0.38 : 0.62,
+            ease: EASE_OUT_QUART,
           }}
+          className="pointer-events-auto fixed inset-0 z-[94] bg-[#0a090b]/45 backdrop-blur-md"
         >
+          <motion.div
+            key="rebelion-artwork-world"
+            ref={scrollContainerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedWork.category} — ${selectedWork.title}`}
+            data-lenis-prevent
+            initial={
+              reducedMotion
+                ? { opacity: 0 }
+                : isMobile
+                  ? { opacity: 0, scale: 0.96, y: 14 }
+                  : {
+                      opacity: 0,
+                      scale: 0.9,
+                      y: 28,
+                      clipPath: "inset(6% 7% 6% 7% round 12px)",
+                    }
+            }
+            animate={
+              reducedMotion
+                ? { opacity: 1 }
+                : isMobile
+                  ? { opacity: 1, scale: 1, y: 0 }
+                  : {
+                      opacity: 1,
+                      scale: 1,
+                      y: 0,
+                      clipPath: "inset(0% 0% 0% 0% round 0px)",
+                    }
+            }
+            exit={
+              reducedMotion
+                ? { opacity: 0 }
+                : isMobile
+                  ? { opacity: 0, scale: 0.97, y: 10, transition: { duration: closeDuration, ease: EASE_OUT_QUART } }
+                  : {
+                      opacity: 0,
+                      scale: 0.94,
+                      y: 16,
+                      clipPath: "inset(5% 6% 5% 6% round 10px)",
+                      transition: { duration: closeDuration, ease: EASE_OUT_EXPO },
+                    }
+            }
+            transition={{ duration: openDuration, ease: EASE_OUT_EXPO }}
+            className="pointer-events-auto fixed inset-0 z-[95] overflow-y-auto overscroll-contain transition-colors duration-700"
+            style={{
+              backgroundColor: bgHex,
+              color: textPrimary,
+              transformOrigin: "center center",
+              willChange: "transform, opacity, clip-path",
+            }}
+          >
           {/* Full-viewport living atmosphere derived from the painting itself */}
           <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
             {/* Layer 1: Enlarged blurred painting photo echoing its exact pigments & brushwork */}
@@ -602,11 +809,11 @@ export default function ArtworkWorldPortal({
           {/* Standardized gallery artwork page content */}
           <AnimatePresence mode="wait">
             <motion.div
-              key={`world-content-${selectedWork.id ?? selectedIndex}`}
+              key={`world-content-${selectedWork.id ?? selectedIndex}-${entryCycle}`}
               initial={
                 reducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.97, y: 12 }
+                  : { opacity: 0, scale: isMobile ? 0.985 : 0.96, y: isMobile ? 8 : 16 }
               }
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={
@@ -614,19 +821,31 @@ export default function ArtworkWorldPortal({
                   ? { opacity: 0 }
                   : { opacity: 0, scale: 1.015, y: -8 }
               }
-              transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.19, 1, 0.22, 1] }}
+              transition={{
+                duration: reducedMotion ? 0 : isMobile ? 0.36 : 0.56,
+                ease: EASE_OUT_EXPO,
+              }}
               className="relative z-10 mx-auto w-[var(--container)] pb-[clamp(2rem,4svh,3.5rem)] pt-[clamp(2rem,4.5svh,3.75rem)]"
             >
               <div className="grid grid-cols-1 gap-[clamp(2.25rem,5vw,5rem)] lg:min-h-[calc(100svh-14rem)] lg:grid-cols-12 lg:items-start">
-                {/* Original artwork column — prominent, untouched proportions, fullscreen zoom trigger */}
+                {/* Original artwork column — prominent, untouched proportions, fullscreen zoom + discreet 3D canvas flip */}
                 <div className="flex flex-col items-center gap-4 lg:sticky lg:top-[5.5rem] lg:col-span-7">
-                  <button
-                    type="button"
-                    onClick={() => setFullscreenOpen(true)}
-                    aria-label={`Apri ${selectedWork.category} — ${selectedWork.title} a schermo intero con zoom`}
-                    className="group relative flex w-full cursor-zoom-in items-center justify-center border-0 bg-transparent p-0 outline-none focus-visible:ring-1"
+                  <motion.div
+                    initial={
+                      shouldUseSimpleMotion
+                        ? false
+                        : { opacity: 0.4, scale: 0.92, y: 12 }
+                    }
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{
+                      duration: shouldUseSimpleMotion ? 0 : 0.92,
+                      ease: EASE_OUT_EXPO,
+                      delay: shouldUseSimpleMotion ? 0 : 0.08,
+                    }}
+                    className="relative flex w-full items-center justify-center"
                     style={{
                       height: "clamp(44svh, 64svh, 72svh)",
+                      perspective: "1400px",
                     }}
                   >
                     {/* Soft ambient pigment halo behind the physical painting */}
@@ -648,46 +867,153 @@ export default function ArtworkWorldPortal({
                       }}
                     />
 
-                    <div className="relative flex h-full w-full items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.018] [container-type:size]">
+                    {/* Sized container matching the exact original painting proportions */}
+                    <div className="relative flex h-full w-full items-center justify-center [container-type:size]">
                       <div
+                        className="relative"
                         style={{
-                          width: `min(100cqw, ${((selectedWork.aspectRatio ?? 0.76) * 100).toFixed(4)}cqh)`,
-                          height: `min(100cqh, ${(100 / (selectedWork.aspectRatio ?? 0.76)).toFixed(4)}cqw)`,
+                          width: `min(100cqw, ${(selectedAspectRatio * 100).toFixed(4)}cqh)`,
+                          height: `min(100cqh, ${(100 / selectedAspectRatio).toFixed(4)}cqw)`,
+                          transformStyle: canFlipCanvasBack ? "preserve-3d" : undefined,
+                          transform: canFlipCanvasBack
+                            ? `rotateY(${isShowingBack ? 180 : 0}deg)`
+                            : undefined,
+                          transition:
+                            reducedMotion || !canFlipCanvasBack
+                              ? "none"
+                              : "transform 0.95s cubic-bezier(0.19, 1, 0.22, 1)",
                         }}
                       >
-                        <FlatArtworkFrame item={selectedWork} eager className="h-full w-full" />
+                        {/* Front face: untouched original artwork photograph */}
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            backfaceVisibility: canFlipCanvasBack ? "hidden" : undefined,
+                            WebkitBackfaceVisibility: canFlipCanvasBack ? "hidden" : undefined,
+                            pointerEvents: isShowingBack ? "none" : "auto",
+                          }}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setFullscreenOpen(true)}
+                            aria-label={`Apri ${selectedWork.category} — ${selectedWork.title} a schermo intero con zoom`}
+                            className="group relative block h-full w-full cursor-zoom-in border-0 bg-transparent p-0 outline-none focus-visible:ring-1"
+                          >
+                            <div className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.018]">
+                              <FlatArtworkFrame item={selectedWork} eager className="h-full w-full" />
+                            </div>
+                          </button>
+                        </div>
+
+                        {/* Back face: symbolic stretched artist canvas back (3D Modelbae3b233) */}
+                        {canFlipCanvasBack && (
+                          <div
+                            aria-hidden={!isShowingBack}
+                            className="absolute inset-0"
+                            style={{
+                              transform: "rotateY(180deg)",
+                              backfaceVisibility: "hidden",
+                              WebkitBackfaceVisibility: "hidden",
+                              pointerEvents: isShowingBack ? "auto" : "none",
+                            }}
+                          >
+                            {backMounted && (
+                              <ArtworkCanvasBack3D
+                                aspectRatio={selectedAspectRatio}
+                                depthCm={selectedDepthCm}
+                                active={isShowingBack && !fullscreenOpen}
+                                reducedMotion={reducedMotion}
+                                className="h-full w-full"
+                              />
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
-                  </button>
+                  </motion.div>
 
-                  <button
-                    type="button"
-                    onClick={() => setFullscreenOpen(true)}
-                    className="inline-flex cursor-pointer items-center gap-2 font-mono text-[0.6875rem] font-light uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-100"
-                    style={{ color: textMuted }}
-                  >
-                    <Maximize2 className="size-3.5" strokeWidth={1.25} />
-                    <span>Schermo intero e zoom</span>
-                  </button>
+                  {/* Discreet controls: fullscreen zoom + optional 3D canvas back flip (stretched canvases only) */}
+                  <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                    {!isShowingBack && (
+                      <button
+                        type="button"
+                        onClick={() => setFullscreenOpen(true)}
+                        className="inline-flex cursor-pointer items-center gap-2 font-mono text-[0.6875rem] font-light uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-100"
+                        style={{ color: textMuted }}
+                      >
+                        <Maximize2 className="size-3.5" strokeWidth={1.25} />
+                        <span>Schermo intero e zoom</span>
+                      </button>
+                    )}
+
+                    {canFlipCanvasBack && !isShowingBack && (
+                      <span
+                        aria-hidden="true"
+                        className="hidden h-3 w-px sm:inline-block"
+                        style={{ backgroundColor: ruleColor }}
+                      />
+                    )}
+
+                    {canFlipCanvasBack && (
+                      <button
+                        type="button"
+                        onClick={() => setShowBack((prev) => !prev)}
+                        aria-pressed={isShowingBack}
+                        className="inline-flex cursor-pointer items-center gap-2 font-mono text-[0.6875rem] font-light uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-100"
+                        style={{ color: isShowingBack ? textPrimary : textMuted }}
+                      >
+                        <Rotate3d className="size-3.5" strokeWidth={1.25} />
+                        <span>{isShowingBack ? "Fronte opera" : "Retro tela"}</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {isShowingBack && (
+                    <motion.p
+                      initial={reducedMotion ? false : { opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, ease: EASE_OUT_QUART }}
+                      className="max-w-[26rem] text-center text-[0.75rem] font-light italic leading-[1.55]"
+                      style={{ color: textMuted }}
+                    >
+                      Rappresentazione simbolica del retro di una tela su telaio in legno.
+                    </motion.p>
+                  )}
                 </div>
 
                 {/* Open, box-free archival documentation column */}
                 <div className="flex flex-col lg:col-span-5 lg:pt-2">
-                  {/* Header: REBELION number, year & official title */}
+                  {/* Header: REBELION number, year & official title with subtle chapter reveal */}
                   <div className="flex flex-col gap-3">
-                    <p
+                    <motion.p
+                      initial={shouldUseSimpleMotion ? false : { opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: shouldUseSimpleMotion ? 0 : 0.62,
+                        ease: EASE_OUT_EXPO,
+                        delay: shouldUseSimpleMotion ? 0 : 0.2,
+                      }}
                       className="font-mono text-[0.6875rem] font-light uppercase tracking-[0.18em]"
                       style={{ color: textMuted }}
                     >
                       {selectedMeta}
-                    </p>
-                    <h2 className="text-balance text-[length:clamp(1.75rem,2.5vw,2.5rem)] font-extralight leading-[1.12] tracking-[0.03em]">
-                      {selectedWork.title}
-                    </h2>
+                    </motion.p>
+                    <ChapterAnimatedTitle
+                      title={selectedWork.title}
+                      shouldAnimate={!shouldUseSimpleMotion}
+                      delayBase={0.28}
+                    />
                   </div>
 
                   {/* Section A: Technical Documentation (separated from narrative by generous spacing) */}
-                  <dl
+                  <motion.dl
+                    initial={shouldUseSimpleMotion ? false : { opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: shouldUseSimpleMotion ? 0 : 0.68,
+                      ease: EASE_OUT_EXPO,
+                      delay: shouldUseSimpleMotion ? 0 : 0.42,
+                    }}
                     className="mt-8 grid grid-cols-1 gap-y-5 border-t pt-6 sm:grid-cols-2 sm:gap-x-6"
                     style={{ borderColor: ruleColor }}
                   >
@@ -754,10 +1080,17 @@ export default function ArtworkWorldPortal({
                         </dd>
                       </div>
                     )}
-                  </dl>
+                  </motion.dl>
 
-                  {/* Section B: Emotional Narrative & Story (generous breathing space, no heavy boxes) */}
-                  <div
+                  {/* Section B: Emotional Narrative & Story (generous breathing space, no heavy boxes, no internal notes) */}
+                  <motion.div
+                    initial={shouldUseSimpleMotion ? false : { opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: shouldUseSimpleMotion ? 0 : 0.72,
+                      ease: EASE_OUT_EXPO,
+                      delay: shouldUseSimpleMotion ? 0 : 0.56,
+                    }}
                     className="mt-10 flex flex-col gap-7 border-t pt-8 lg:mt-12 lg:pt-10"
                     style={{ borderColor: ruleColor }}
                   >
@@ -778,12 +1111,12 @@ export default function ArtworkWorldPortal({
                         >
                           Descrizione
                         </p>
-                        <p
-                          className="max-w-[38rem] text-[0.9375rem] font-light leading-[1.75] lg:text-[1rem]"
-                          style={{ color: textSecondary }}
-                        >
-                          {selectedWork.description}
-                        </p>
+                        <ExpandableNarrativeText
+                          text={selectedWork.description}
+                          textColor={textSecondary}
+                          mutedColor={textMuted}
+                          ruleColor={ruleColor}
+                        />
                       </div>
                     )}
 
@@ -795,12 +1128,12 @@ export default function ArtworkWorldPortal({
                         >
                           Come è stata realizzata
                         </p>
-                        <p
-                          className="max-w-[38rem] text-[0.9375rem] font-light leading-[1.75] lg:text-[1rem]"
-                          style={{ color: textSecondary }}
-                        >
-                          {selectedWork.howMade}
-                        </p>
+                        <ExpandableNarrativeText
+                          text={selectedWork.howMade}
+                          textColor={textSecondary}
+                          mutedColor={textMuted}
+                          ruleColor={ruleColor}
+                        />
                       </div>
                     )}
 
@@ -812,24 +1145,15 @@ export default function ArtworkWorldPortal({
                         >
                           Significato e storia
                         </p>
-                        <p
-                          className="max-w-[38rem] text-[0.9375rem] font-light leading-[1.75] lg:text-[1rem]"
-                          style={{ color: textSecondary }}
-                        >
-                          {selectedWork.meaning}
-                        </p>
+                        <ExpandableNarrativeText
+                          text={selectedWork.meaning}
+                          textColor={textSecondary}
+                          mutedColor={textMuted}
+                          ruleColor={ruleColor}
+                        />
                       </div>
                     )}
-
-                    {selectedWork.materialsNote && (
-                      <p
-                        className="pt-2 text-[0.75rem] font-light italic leading-[1.6]"
-                        style={{ color: textMuted }}
-                      >
-                        Nota d’archivio: {selectedWork.materialsNote}
-                      </p>
-                    )}
-                  </div>
+                  </motion.div>
                 </div>
               </div>
 
@@ -967,6 +1291,7 @@ export default function ArtworkWorldPortal({
               />
             )}
           </AnimatePresence>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
