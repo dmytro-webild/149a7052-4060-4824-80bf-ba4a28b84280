@@ -13,7 +13,7 @@ export default function Layout() {
           brand="REBELION"
           navItems={[
             {
-              name: "Manifesto",
+              name: "Filosofia",
               href: "#about"
             },
             {
