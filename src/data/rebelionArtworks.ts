@@ -370,9 +370,11 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "29 × 23 × 1,5 cm",
     technique:
-      "Testo dipinto a mano su superficie incorniciata. Nessuna pasta modellante.",
-    description: "Testo dipinto a mano su superficie incorniciata.",
-    meaning: "Il tempo e l’importanza di creare ricordi significativi.",
+      "Pittura e scrittura manuale su vetro, con cornice di recupero.",
+    description:
+      "L’opera nasce da una riflessione sul valore del tempo e sull’importanza delle esperienze che viviamo.Con il passare degli anni, ciò che rimane di molti momenti della nostra vita sono i ricordi. Da questa consapevolezza nasce il desiderio di vivere il presente, dedicando il proprio tempo a ciò che ha realmente valore.Non è un invito a vivere nel passato, ma a costruire un presente che un giorno saremo felici di ricordare.",
+    meaning:
+      "«Rimangono solo i ricordi, allora vivi per averne di belli da ricordare».La scritta è realizzata direttamente sul vetro, originariamente trasparente e destinato a proteggere un quadro o una fotografia, successivamente dipinto di nero.Dietro il vetro non c’è nulla. Quello che avrebbe dovuto proteggere un’immagine diventa esso stesso l’opera, affidando alle parole il compito di evocare i ricordi di chi la osserva.",
     shortSummary: "Il tempo e l’importanza di creare ricordi significativi.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537125395-vs8j5poo.jpg",
     imageAlt: "REBELION 09 — Ciò che rimane, opera con cornice viola, filetto dorato e scritta bianca dipinta a mano sui ricordi",
