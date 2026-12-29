@@ -85,11 +85,11 @@ const HeroShapeSplit = ({
   return (
     <section
       aria-label={ariaLabel ?? "Intro"}
-      className={cn("relative overflow-x-clip text-foreground", className)}
+      className={cn("pointer-events-none relative overflow-x-clip text-foreground", className)}
     >
       <div className="relative min-h-svh overflow-hidden">
         <div className="relative mx-auto flex min-h-svh w-[var(--container)] flex-col pb-[clamp(4rem,12svh,7rem)] pt-[clamp(6.5rem,15svh,10rem)] lg:pt-[clamp(7rem,17svh,10rem)]">
-          <div className="relative z-10 flex flex-col items-start lg:w-1/2 lg:pr-[var(--gap)]">
+          <div className="pointer-events-auto relative z-10 flex flex-col items-start lg:w-1/2 lg:pr-[var(--gap)]">
             <div className="flex items-center gap-[0.875rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
               <p className="sr-only">{tag}</p>
               <div aria-hidden="true" className="flex whitespace-nowrap">
@@ -148,7 +148,7 @@ const HeroShapeSplit = ({
               initial={reduce ? false : { opacity: 0 }}
               animate={go ? { opacity: 1 } : undefined}
               transition={{ duration: slow, ease, delay: 0.5 }}
-              className="absolute bottom-[clamp(1.5rem,5svh,3.5rem)] left-0 hidden items-center gap-[0.75rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground lg:flex"
+              className="pointer-events-auto absolute bottom-[clamp(1.5rem,5svh,3.5rem)] left-0 hidden items-center gap-[0.75rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-muted-foreground lg:flex"
             >
               <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" className="size-[0.75rem]">
                 <path d="M6 1.5v9M2.5 7L6 10.5 9.5 7" stroke="currentColor" strokeWidth="1" />

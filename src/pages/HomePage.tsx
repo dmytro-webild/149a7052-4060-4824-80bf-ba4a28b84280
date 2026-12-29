@@ -4,9 +4,7 @@ import GalleryWordPanels from "@/components/sections/gallery/GalleryWordPanels";
 import AuthorAnonymousSection from "@/components/sections/about/AuthorAnonymousSection";
 import ProcessBentoPanels from "@/components/sections/features/ProcessBentoPanels";
 import InstagramOnlySection from "@/components/sections/contact/InstagramOnlySection";
-import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
-import RebelionGalleryModel from "@/components/models/RebelionGalleryModel";
 import {
   REBELION_ARTWORKS,
   REBELION_LOGO_BLACK,
@@ -18,36 +16,12 @@ const INSTAGRAM_URL = "https://www.instagram.com/rebelion.work/";
 export default function HomePage() {
   return (
     <>
-      <ModelStage
-        model={<RebelionGalleryModel />}
-        autoRotate={5}
-        fixed={{
-          x: 0.72,
-          y: 0.5,
-          scale: 0.72,
-          sm: {
-            y: 0.8,
-            scale: 0.72
-          },
-          scroll: {
-            rotate: 360,
-            tilt: 10,
-            scale: 0.08,
-            x: 0.04
-          }
-        }}
-        dpr={{
-          lg: 1.5,
-          sm: 1.25
-        }}
-      />
-
       <LoaderWordmarkHandoff
         brand="REBELION"
         logoSrc={REBELION_LOGO_BLACK}
       />
 
-      <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
+      <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="pointer-events-none relative z-[45]">
         <HeroShapeSplit
           tag="Archivio 2026"
           title="REBELION"
@@ -99,7 +73,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" data-model-hide className="relative z-[45]" data-scene>
+      <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="pointer-events-none relative" data-scene>
         <GalleryWordPanels
           label="Opere 01–13 / Archivio 2026"
           title="Archivio Artistico"
@@ -128,7 +102,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="team" data-webild-section="AuthorAnonymousSection" data-webild-section-id="AuthorAnonymousSection-1" data-section="team" data-model-hide className="relative z-[45]">
+      <div id="team" data-webild-section="AuthorAnonymousSection" data-webild-section-id="AuthorAnonymousSection-1" data-section="team" className="relative z-[45]">
         <AuthorAnonymousSection
           tag="03 / L'AUTORE"
           title="Un’identità dietro le opere."
