@@ -233,13 +233,15 @@ export default function GalleryWordPanels({
         return;
       }
 
-      // Trigger forward 3D catapult rush inside the WebGL rotunda before opening the painting's world
+      // Trigger smooth 3D approach inside the WebGL rotunda before unfolding the chapter-style detail portal
+      const isMobile = typeof window !== "undefined" && window.innerWidth < 880;
+      const leadMs = isMobile ? 300 : 680;
       setEnteringIndex(safeIndex);
       enterTimerRef.current = window.setTimeout(() => {
         enterTimerRef.current = null;
         setSelectedIndex(safeIndex);
         setEnteringIndex(null);
-      }, 340);
+      }, leadMs);
     },
     [count, reduce, hasWebGL],
   );

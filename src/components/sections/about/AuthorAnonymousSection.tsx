@@ -25,209 +25,120 @@ type AuthorAnonymousSectionProps = {
 
 function PaintedQuestionMark({ logoSrc }: { logoSrc?: string }) {
   return (
-    <div className="rebelion-canvas-surface relative flex aspect-[3/4] w-full flex-col items-center justify-end overflow-hidden border border-foreground/15 shadow-[0_22px_48px_rgba(23,22,20,0.08)]">
-      {/* Subtle limewash daylight variation matching a painted plaster wall */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 76% 62% at 50% 24%, rgba(255,253,248,0.68) 0%, rgba(236,232,225,0.18) 54%, rgba(176,169,157,0.22) 100%)",
-        }}
-      />
-
+    <div className="relative flex aspect-[3/4] w-full flex-col items-center justify-end overflow-hidden bg-transparent">
       <svg
         viewBox="0 0 360 480"
         fill="none"
         role="img"
-        aria-label="Punto interrogativo dipinto a pennello largo su un muro chiaro"
-        className="relative z-10 h-full w-full"
+        aria-hidden="true"
+        className="pointer-events-none relative z-10 h-full w-full"
+        style={{ opacity: 0.08 }}
       >
         <defs>
-          {/* Organic plaster-absorption & bristle edge roughness */}
-          <filter id="rebelion-brush-wall" x="-12%" y="-12%" width="124%" height="124%">
+          {/* Thin irregular hand-painted bristle edge */}
+          <filter id="rebelion-red-brush" x="-14%" y="-14%" width="128%" height="128%">
             <feTurbulence
               type="fractalNoise"
-              baseFrequency="0.032 0.055"
-              numOctaves="4"
-              seed="14"
+              baseFrequency="0.036 0.068"
+              numOctaves="3"
+              seed="17"
               result="noise"
             />
             <feDisplacementMap
               in="SourceGraphic"
               in2="noise"
-              scale="5.5"
+              scale="6"
               xChannelSelector="R"
               yChannelSelector="G"
               result="displaced"
             />
             <feTurbulence
               type="fractalNoise"
-              baseFrequency="0.38 0.06"
+              baseFrequency="0.42 0.055"
               numOctaves="2"
-              seed="8"
+              seed="12"
               result="bristle"
             />
             <feDisplacementMap
               in="displaced"
               in2="bristle"
-              scale="2.1"
+              scale="2.4"
               xChannelSelector="G"
               yChannelSelector="R"
             />
           </filter>
 
-          {/* Soft dry-brush bleed for outer halo */}
-          <filter id="rebelion-brush-bleed" x="-15%" y="-15%" width="130%" height="130%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.045 0.09"
-              numOctaves="3"
-              seed="21"
-              result="n"
-            />
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="9" />
-          </filter>
-
-          <linearGradient id="rebelion-paint-main" x1="115" y1="68" x2="255" y2="375" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#1b1a18" stopOpacity="0.95" />
-            <stop offset="38%" stopColor="#23211e" stopOpacity="0.92" />
-            <stop offset="72%" stopColor="#181715" stopOpacity="0.88" />
-            <stop offset="100%" stopColor="#2b2824" stopOpacity="0.8" />
-          </linearGradient>
-
-          <linearGradient id="rebelion-paint-dry" x1="100" y1="90" x2="260" y2="360" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#3c3731" stopOpacity="0.34" />
-            <stop offset="52%" stopColor="#1f1e1c" stopOpacity="0.48" />
-            <stop offset="100%" stopColor="#464038" stopOpacity="0.22" />
+          <linearGradient id="rebelion-crimson-stroke" x1="120" y1="68" x2="245" y2="380" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#8d1f1b" stopOpacity="0.95" />
+            <stop offset="48%" stopColor="#7a1b18" stopOpacity="0.82" />
+            <stop offset="100%" stopColor="#631613" stopOpacity="0.72" />
           </linearGradient>
         </defs>
 
-        {/* Faint wall trowel haze behind the mark */}
-        <g filter="url(#rebelion-brush-bleed)" opacity="0.22">
+        <g filter="url(#rebelion-red-brush)">
+          {/* Thin, irregular primary red brushstroke sweeping the curve */}
           <path
-            d="M114 148 C114 88 158 72 198 76 C246 81 268 118 260 162 C252 204 204 222 184 256 C174 274 176 292 178 308"
-            stroke="#3a352f"
-            strokeWidth="46"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M168 352 C176 346 196 346 202 356 C206 365 194 377 177 376 C163 374 159 360 168 352 Z"
-            fill="#3a352f"
-          />
-        </g>
-
-        {/* Main broad-brush question mark painted on the plaster */}
-        <g filter="url(#rebelion-brush-wall)">
-          {/* Wide under-stroke laying down matte acrylic body */}
-          <path
-            d="M108 154 C104 106 138 78 188 76 C236 74 266 106 261 152 C256 198 214 217 190 248 C176 266 177 288 181 308"
-            stroke="url(#rebelion-paint-main)"
-            strokeWidth="36"
-            strokeLinecap="butt"
-            strokeLinejoin="round"
-          />
-
-          {/* Secondary overlapping flat-brush pass slightly offset for hand-painted asymmetry */}
-          <path
-            d="M116 146 C117 104 146 82 191 81 C231 80 256 111 251 150 C246 191 206 211 186 244 C174 263 176 286 184 304"
-            stroke="url(#rebelion-paint-dry)"
-            strokeWidth="42"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* Loaded-brush core sweep adding darker pigment density */}
-          <path
-            d="M114 148 C114 106 146 83 189 82 C230 81 254 111 250 150 C246 189 208 209 185 245 C175 261 177 282 179 302"
-            stroke="#161513"
-            strokeWidth="22"
-            strokeOpacity="0.88"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* Tapered dry-brush start edge & pull-off bristles */}
-          <path
-            d="M104 162 C102 152 104 140 109 130"
-            stroke="#2a2723"
+            d="M122 146 C118 98 150 74 190 73 C232 72 257 104 251 146 C245 189 208 209 186 242 C175 260 176 284 180 306"
+            stroke="url(#rebelion-crimson-stroke)"
             strokeWidth="12"
-            strokeOpacity="0.52"
             strokeLinecap="round"
-          />
-          <path
-            d="M174 292 C175 304 176 314 179 321"
-            stroke="#1b1a18"
-            strokeWidth="8"
-            strokeOpacity="0.62"
-            strokeLinecap="round"
-          />
-          <path
-            d="M188 289 C189 302 190 310 193 317"
-            stroke="#24221f"
-            strokeWidth="5"
-            strokeOpacity="0.46"
-            strokeLinecap="round"
+            strokeLinejoin="round"
           />
 
-          {/* Subtle plaster peek-through lines mimicking coarse flat-brush hairs */}
+          {/* Dry-brush secondary hairline trailing slightly off axis */}
           <path
-            d="M114 142 C116 104 147 85 189 84 C228 83 252 111 247 149 C243 187 206 207 184 242 C175 257 176 277 178 296"
-            stroke="#eae6df"
-            strokeWidth="1.9"
-            strokeOpacity="0.32"
+            d="M128 139 C130 99 157 81 193 80 C228 79 249 109 243 145 C238 181 203 203 183 237 C174 253 175 276 177 298"
+            stroke="#9a2622"
+            strokeWidth="4.5"
+            strokeOpacity="0.6"
             strokeLinecap="round"
-            fill="none"
-          />
-          <path
-            d="M126 150 C128 116 153 96 190 95 C220 94 241 116 237 148 C233 179 201 198 189 233"
-            stroke="#eae6df"
-            strokeWidth="1.4"
-            strokeOpacity="0.26"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <path
-            d="M107 148 C108 100 144 74 189 74 C236 73 263 105 258 153"
-            stroke="#eae6df"
-            strokeWidth="1.5"
-            strokeOpacity="0.24"
-            strokeLinecap="round"
-            fill="none"
+            strokeLinejoin="round"
           />
 
-          {/* Broad-brush dab for the question mark dot */}
+          {/* Subtle frayed brush entry & pull-off tails */}
           <path
-            d="M161 356 C168 341 193 336 205 349 C215 360 207 381 186 383 C168 385 155 370 161 356 Z"
-            fill="url(#rebelion-paint-main)"
+            d="M116 154 C115 144 117 134 123 125"
+            stroke="#8d1f1b"
+            strokeWidth="3.2"
+            strokeOpacity="0.48"
+            strokeLinecap="round"
           />
           <path
-            d="M166 364 C178 357 195 356 206 362"
-            stroke="#eae6df"
+            d="M180 296 C181 305 182 313 185 320"
+            stroke="#7a1b18"
+            strokeWidth="2.8"
+            strokeOpacity="0.54"
+            strokeLinecap="round"
+          />
+          <path
+            d="M174 292 C175 301 175 309 177 315"
+            stroke="#9a2622"
             strokeWidth="1.6"
-            strokeOpacity="0.22"
-            strokeLinecap="round"
-          />
-          <path
-            d="M158 370 C166 376 177 382 188 381"
-            stroke="#1b1a18"
-            strokeWidth="5"
-            strokeOpacity="0.55"
+            strokeOpacity="0.42"
             strokeLinecap="round"
           />
 
-          {/* Tiny organic brush flecks */}
-          <circle cx="241" cy="186" r="2.2" fill="#1d1b19" fillOpacity="0.52" />
-          <circle cx="256" cy="196" r="1.3" fill="#1d1b19" fillOpacity="0.38" />
-          <circle cx="152" cy="338" r="1.8" fill="#1d1b19" fillOpacity="0.45" />
-          <circle cx="216" cy="378" r="1.9" fill="#1d1b19" fillOpacity="0.42" />
-          <circle cx="122" cy="96" r="1.4" fill="#1d1b19" fillOpacity="0.36" />
-          <circle cx="272" cy="128" r="1.6" fill="#1d1b19" fillOpacity="0.34" />
+          {/* Irregular tapered dot dab */}
+          <path
+            d="M170 361 C174 352 190 350 197 358 C203 366 196 378 183 378 C172 378 166 369 170 361 Z"
+            fill="url(#rebelion-crimson-stroke)"
+          />
+          <path
+            d="M167 368 C176 374 186 377 195 373"
+            stroke="#7a1b18"
+            strokeWidth="2.2"
+            strokeOpacity="0.48"
+            strokeLinecap="round"
+          />
+
+          {/* Tiny organic splatter specks */}
+          <circle cx="242" cy="182" r="1.4" fill="#8d1f1b" fillOpacity="0.55" />
+          <circle cx="158" cy="339" r="1.1" fill="#8d1f1b" fillOpacity="0.48" />
+          <circle cx="209" cy="375" r="1.2" fill="#8d1f1b" fillOpacity="0.44" />
         </g>
       </svg>
 
-      <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between border-t border-foreground/12 bg-background/82 px-4 py-3 font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)] backdrop-blur-sm">
+      <div className="relative z-20 flex w-full items-center justify-between border-t border-border px-1 py-3 font-mono text-[0.6875rem] uppercase tracking-[var(--label-tracking)]">
         <span className="flex items-center gap-2 text-foreground">
           {logoSrc && (
             <img
