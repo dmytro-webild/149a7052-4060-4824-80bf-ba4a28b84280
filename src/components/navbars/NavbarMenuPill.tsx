@@ -57,15 +57,8 @@ const NavbarMenuPill = ({
         className={`fixed inset-x-0 top-0 flex items-center justify-between py-[1.25rem] pl-[0.75rem] pr-[1.25rem] text-foreground lg:pl-[1.5rem] ${open ? "z-[56]" : "z-50"}`}
       >
         <a href="#" className="flex min-w-0 items-center gap-[0.55rem]">
-          {logoSrc ? (
+          {logoSrc && (
             <img src={logoSrc} alt="" loading="eager" decoding="async" className="h-[1.75rem] w-auto shrink-0 object-contain" />
-          ) : (
-            <svg aria-hidden="true" viewBox="0 0 18 18" className="size-[1.125rem] shrink-0 fill-current">
-              <path d="M0 9a9 9 0 0 1 9-9v5.5A3.5 3.5 0 0 0 5.5 9Z" />
-              <path d="M9 0a9 9 0 0 1 9 9h-5.5A3.5 3.5 0 0 0 9 5.5Z" opacity="0.55" />
-              <path d="M18 9a9 9 0 0 1-9 9v-5.5A3.5 3.5 0 0 0 12.5 9Z" />
-              <path d="M9 18a9 9 0 0 1-9-9h5.5A3.5 3.5 0 0 0 9 12.5Z" opacity="0.55" />
-            </svg>
           )}
           <div className="flex items-start">
             <p className="truncate text-[length:var(--text-body)] font-light leading-[1.5] tracking-[0.14em]">{brand}</p>
