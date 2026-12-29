@@ -1109,7 +1109,7 @@ export default function ArtworkWorldPortal({
                           className="font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.18em]"
                           style={{ color: textMuted }}
                         >
-                          Descrizione
+                          La STORIA
                         </p>
                         <ExpandableNarrativeText
                           text={selectedWork.description}
@@ -1126,7 +1126,7 @@ export default function ArtworkWorldPortal({
                           className="font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.18em]"
                           style={{ color: textMuted }}
                         >
-                          Come è stata realizzata
+                          
                         </p>
                         <ExpandableNarrativeText
                           text={selectedWork.howMade}
@@ -1143,7 +1143,7 @@ export default function ArtworkWorldPortal({
                           className="font-mono text-[length:var(--text-label)] font-light uppercase tracking-[0.18em]"
                           style={{ color: textMuted }}
                         >
-                          Significato e storia
+                          UN DETTAGLIO DA SCOPRIRE
                         </p>
                         <ExpandableNarrativeText
                           text={selectedWork.meaning}
