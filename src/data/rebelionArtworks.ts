@@ -115,17 +115,15 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "70 × 50 × 2,5 cm",
     technique:
-      "Tecnica mista; superficie pittorica materica, impronte e frammento di racla serigrafica assemblato; elementi luminosi al buio.",
-    howMade:
-      "La base bianca porta impronte ripetute e un frammento di racla datato 2018, come indicato sull’oggetto. In alto a sinistra la traccia che sembra sporco rappresenta la serratura di un cassetto.",
+      "Tecnica mista su tela, pittura materica, impronte, frammento di racla serigrafica del 2018 ed elementi luminosi al buio.",
+    howMade: "",
     meaning:
-      "L’idea di REBELION risale al 2012. Sul bordo superiore è scritta la frase: «Ogni cosa nasce da un’idea, puoi chiuderla in un cassetto, ma non dimenticare mai dove hai messo la “chiave”». I sogni e i progetti riposti possono riprendere vita: la serratura e la racla ne conservano la possibilità.",
+      "Sul bordo superiore compare una frase che invita a non dimenticare dove abbiamo lasciato la chiave dei nostri sogni. La traccia scura in alto a sinistra rappresenta proprio la serratura di quel cassetto immaginario.",
     shortSummary:
       "Una vecchia racla, una serratura e una chiave simbolica: i sogni custoditi nel tempo possono trovare una nuova forma.",
     description:
-      "Una vecchia racla, una serratura e una chiave simbolica: i sogni custoditi nel tempo possono trovare una nuova forma.",
-    quote:
-      "«Ogni cosa nasce da un’idea, puoi chiuderla in un cassetto, ma non dimenticare mai dove hai messo la “chiave”»",
+      "REBELION nasce nel 2012, ma per molto tempo rimane un progetto in sospeso. Come tante idee, viene messo da parte senza essere davvero dimenticato.La superficie bianca conserva impronte ripetute e un frammento della vecchia racla serigrafica, datata 2018. Oggetti e segni appartenenti a momenti diversi della stessa storia.L’incompiuta racconta le idee che lasciamo ferme per anni, ma che possono ancora trovare una strada. Perché un progetto interrotto non è necessariamente un progetto finito.",
+    quote: "",
     note: "Elementi luminosi al buio",
     materialsNote: "Materiale luminoso e composizione delle paste da precisare.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798536821669-wth73030.jpg",
