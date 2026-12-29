@@ -467,11 +467,12 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "35 × 40 × 5 cm",
     technique:
-      "Tecnica mista; acrilici, matite, pastelli, sabbia e cornice recuperata.",
-    howMade: "Realizzata insieme al nipote dell’autore.",
+      "Tecnica mista con acrilici, pastelli, matite e sabbia, lavorazione con pennello e spatola. Tela fissata sopra una cornice di recupero.",
+    howMade: "",
     description:
-      "Opera realizzata insieme al nipote. Il dipinto è montato sopra una cornice recuperata appartenuta al nonno, contenente sabbia e forme di pesci che richiamano le vacanze trascorse insieme: guardare il mondo attraverso l’immaginazione di un bambino.",
-    meaning: "Immaginazione infantile e ricordi condivisi.",
+      "L’opera nasce da un momento di condivisione con mio nipote e dal desiderio di osservare la realtà attraverso i suoi occhi.Durante la realizzazione è emersa spontaneamente una forma che ricorda un pesce. Insieme alla sabbia presente nell’opera, ha riportato alla memoria le vacanze e i momenti vissuti insieme, senza che ci fosse l’intenzione iniziale di rappresentarli.Il quadro custodisce così due ricordi: quello riaffiorato attraverso il disegno e quello nato durante la sua stessa creazione.Il titolo «Realtà aumentata» non fa riferimento alla tecnologia, ma alla capacità di vedere oltre la realtà attraverso la fantasia e l’immaginazione di un bambino.",
+    meaning:
+      "La cornice, recuperata da un vecchio quadro di mio nonno, non racchiude la tela come avviene tradizionalmente, ma si trova dietro di essa, diventandone il sostegno.Tre generazioni si incontrano nella stessa opera: un oggetto appartenuto a mio nonno, il mio gesto pittorico e la spontaneità creativa di mio nipote.Sulla cornice, una frase racchiude il valore di questa esperienza:«I momenti più belli sono quelli che vivi davvero».",
     shortSummary: "Immaginazione infantile e ricordi condivisi.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537540264-x7thmsl2.jpg",
     imageAlt: "REBELION 12 — Realtà aumentata, opera montata su cornice bianca con bordo a pois neri, elementi astratti rossi, viola, arancioni e firma REBELION 12",
