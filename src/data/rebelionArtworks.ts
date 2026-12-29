@@ -80,15 +80,14 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "70 × 50 × 4 cm",
     technique:
-      "Tecnica mista; pittura acrilica e assemblaggio in rilievo con il primo telaio serigrafico del progetto di abbigliamento, destinato alla stampa su tessuto.",
-    howMade:
-      "Il telaio originale, usato per le prime prove di stampa su tessuto, è stato conservato e poi montato in rilievo sulla superficie dipinta, diventando parte integrante dell’opera.",
+      "Pittura acrilica e assemblaggio con telaio serigrafico originale in rilievo.",
+    howMade: "",
     meaning:
-      "Il progetto di abbigliamento REBELION nasce nel 2012 in un garage con un amico. Il primo telaio racconta il passaggio da quella prima idea alla pittura: uno strumento di lavoro si trasforma in memoria materiale.",
+      "Il telaio al centro è quello realmente utilizzato agli inizi del progetto, non una riproduzione.",
     shortSummary:
       "Il primo telaio per stampare su tessuto: la traccia concreta del progetto di abbigliamento da cui nasce REBELION.",
     description:
-      "Il primo telaio per stampare su tessuto: la traccia concreta del progetto di abbigliamento da cui nasce REBELION.",
+      "Nel 2012, in un garage, nasce REBELION: un progetto di abbigliamento condiviso con un amico. Il telaio serigrafico utilizzato per le prime prove di stampa viene conservato e, anni dopo, diventa parte integrante di quest'opera.Montato in rilievo sulla superficie dipinta, il telaio unisce il primo progetto creativo alla ricerca pittorica iniziata nel 2026.Le origini racconta come un'idea possa cambiare forma senza perdere la propria identità.",
     materialsNote: "Supporto esatto e materiali della superficie da verificare.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798536821668-281mr3s4.jpg",
     imageAlt: "REBELION 01 — Le origini, opera originale con telaio serigrafico viola e simbolo bianco al centro su tela materica chiara",
