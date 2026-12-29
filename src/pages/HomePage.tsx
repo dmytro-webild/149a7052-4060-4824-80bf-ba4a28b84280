@@ -29,7 +29,7 @@ export default function HomePage() {
             href: "#gallery"
           }}
           secondaryButton={{
-            text: "Manifesto",
+            text: "FILOSOFIA",
             href: "#about"
           }}
           scrollLabel="Scorri per esplorare"
