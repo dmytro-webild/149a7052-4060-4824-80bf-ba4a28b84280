@@ -1,17 +1,13 @@
-import { useEffect, useMemo, useRef } from "react";
-import { useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import {
   REBELION_ORIGINAL_ARTWORKS,
   getArtworkDepthScale,
-  getCroppedAspectRatio,
   type RebelionArtwork,
 } from "@/data/rebelionArtworks";
+import { getArtworkSize, getRebelionRingRadius } from "./rebelionGalleryMath";
 
-const MIN_RING_RADIUS = 1.28;
-const CANVAS_HEIGHT = 1.22;
-const LANDSCAPE_HEIGHT_FACTOR = 0.82;
-const FRAME_GAP = 0.16;
 const Y_OFFSETS = [0.02, 0.12, -0.08, 0.09, -0.1, 0.06, -0.06, 0.11, -0.07, 0.04, -0.09, 0.08, -0.06];
 
 const FLAT_VERTEX_SHADER = /* glsl */ `
@@ -44,12 +40,6 @@ const FLAT_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
-function getArtworkSize(artwork: RebelionArtwork) {
-  const ratio = getCroppedAspectRatio(artwork);
-  const height = ratio > 1 ? CANVAS_HEIGHT * LANDSCAPE_HEIGHT_FACTOR : CANVAS_HEIGHT;
-  return { width: height * ratio, height, ratio };
-}
-
 function buildPolygonShape(polygon: [number, number][], width: number, height: number): THREE.Shape {
   const pts = polygon.map(([nx, ny]) => new THREE.Vector2((nx - 0.5) * width, (0.5 - ny) * height));
   if (THREE.ShapeUtils.isClockWise(pts)) {
@@ -64,37 +54,48 @@ function buildPolygonShape(polygon: [number, number][], width: number, height: n
   return shape;
 }
 
-function getRingRadius(artworks: RebelionArtwork[]) {
-  const count = artworks.length;
-  if (count <= 2) return MIN_RING_RADIUS;
-  let maxChord = 0;
-  for (let i = 0; i < count; i += 1) {
-    const curr = getArtworkSize(artworks[i]).width;
-    const next = getArtworkSize(artworks[(i + 1) % count]).width;
-    const chord = (curr + next) / 2 + FRAME_GAP;
-    if (chord > maxChord) maxChord = chord;
-  }
-  const needed = maxChord / (2 * Math.sin(Math.PI / count));
-  return Math.max(MIN_RING_RADIUS, needed);
-}
+export type RebelionGalleryModelProps = {
+  opacityRef?: MutableRefObject<number>;
+  hoveredIndexRef?: MutableRefObject<number | null>;
+  enteringIndexRef?: MutableRefObject<number | null>;
+  enterProgressRef?: MutableRefObject<number>;
+  onArtworkHover?: (index: number | null) => void;
+  onArtworkSelect?: (index: number) => void;
+  interactive?: boolean;
+};
 
 function ArtworkCanvas({
   artwork,
+  index,
   angle,
   radius,
   yOffset,
-  edgeMaterial,
   fallbackTex,
+  opacityRef,
+  hoveredIndexRef,
+  enteringIndexRef,
+  enterProgressRef,
+  onArtworkHover,
+  onArtworkSelect,
 }: {
   artwork: RebelionArtwork;
+  index: number;
   angle: number;
   radius: number;
   yOffset: number;
-  edgeMaterial: THREE.MeshStandardMaterial;
   fallbackTex: THREE.DataTexture;
+  opacityRef?: MutableRefObject<number>;
+  hoveredIndexRef?: MutableRefObject<number | null>;
+  enteringIndexRef?: MutableRefObject<number | null>;
+  enterProgressRef?: MutableRefObject<number>;
+  onArtworkHover?: (index: number | null) => void;
+  onArtworkSelect?: (index: number) => void;
 }) {
   const invalidate = useThree((state) => state.invalidate);
+  const groupRef = useRef<THREE.Group>(null);
+  const edgeMeshRef = useRef<THREE.Mesh>(null);
   const faceMeshRef = useRef<THREE.Mesh>(null);
+  const hoverLiftRef = useRef(0);
   const { width, height, ratio } = getArtworkSize(artwork);
   const canvasDepth = getArtworkDepthScale(artwork);
 
@@ -134,12 +135,21 @@ function ArtworkCanvas({
       canvasBody = new THREE.BoxGeometry(width, height, canvasDepth);
     }
 
+    const edgeMaterial = new THREE.MeshStandardMaterial({
+      name: `gallery-edge-${artwork.id}`,
+      color: "#cfc8bc",
+      roughness: 0.94,
+      metalness: 0.02,
+      transparent: true,
+      opacity: 1,
+    });
+
     const faceMaterial = new THREE.ShaderMaterial({
       name: `artwork-flat-${artwork.id}`,
       vertexShader: FLAT_VERTEX_SHADER,
       fragmentShader: FLAT_FRAGMENT_SHADER,
       side: THREE.FrontSide,
-      transparent: false,
+      transparent: true,
       toneMapped: false,
       uniforms: {
         uMap: { value: fallbackTex },
@@ -151,9 +161,9 @@ function ArtworkCanvas({
     });
     faceMaterial.opacity = 1;
     faceMaterial.userData.baseOpacity = 1;
-    faceMaterial.userData.baseTransparent = false;
+    faceMaterial.userData.baseTransparent = true;
 
-    return { face, canvasBody, faceMaterial };
+    return { face, canvasBody, faceMaterial, edgeMaterial };
   }, [width, height, canvasDepth, artwork.id, artwork.clipPolygon, fallbackTex, cropOffset, cropRepeat]);
 
   useEffect(() => {
@@ -194,40 +204,75 @@ function ArtworkCanvas({
     };
   }, [artwork.imageSrc, resources.faceMaterial, fallbackTex, invalidate]);
 
-  useEffect(() => {
-    const mesh = faceMeshRef.current;
-    const mat = resources.faceMaterial;
-    if (!mesh) return undefined;
-    const syncOpacity = () => {
-      mat.uniforms.uOpacity.value = mat.opacity;
-    };
-    mesh.onBeforeRender = syncOpacity;
-    return () => {
-      if (mesh.onBeforeRender === syncOpacity) {
-        mesh.onBeforeRender = () => {};
-      }
-    };
-  }, [resources.faceMaterial]);
-
   useEffect(
     () => () => {
       resources.face.dispose();
       resources.canvasBody.dispose();
       resources.faceMaterial.dispose();
+      resources.edgeMaterial.dispose();
     },
     [resources],
   );
+
+  useFrame((_, delta) => {
+    const dt = Math.min(0.05, Math.max(0.001, delta));
+    const group = groupRef.current;
+    if (!group) return;
+
+    const baseOpacity = opacityRef ? opacityRef.current : 1;
+    const hovered = hoveredIndexRef?.current === index;
+    const targetLift = hovered ? 1 : 0;
+    hoverLiftRef.current += (targetLift - hoverLiftRef.current) * Math.min(1, dt * 10);
+
+    const enteringIdx = enteringIndexRef?.current ?? null;
+    const enterP = enterProgressRef?.current ?? 0;
+    const isEntering = enteringIdx === index;
+
+    let itemOpacity = baseOpacity;
+    let extraPush = hoverLiftRef.current * 0.14;
+    let itemScale = 1 + hoverLiftRef.current * 0.045;
+    let targetY = yOffset + hoverLiftRef.current * 0.04;
+
+    if (enteringIdx !== null) {
+      if (isEntering) {
+        itemOpacity = baseOpacity;
+        extraPush += enterP * 0.35;
+        itemScale += enterP * 0.12;
+        targetY = yOffset * (1 - enterP);
+      } else {
+        itemOpacity = baseOpacity * Math.max(0, 1 - enterP * 1.4);
+      }
+    }
+
+    const r = radius + extraPush;
+    group.position.set(Math.sin(angle) * r, targetY, Math.cos(angle) * r);
+    group.scale.setScalar(itemScale);
+
+    const faceMat = faceMeshRef.current?.material;
+    if (faceMat instanceof THREE.ShaderMaterial) {
+      faceMat.uniforms.uOpacity.value = itemOpacity;
+      faceMat.opacity = itemOpacity;
+      faceMat.depthWrite = itemOpacity > 0.35;
+    }
+    const edgeMat = edgeMeshRef.current?.material;
+    if (edgeMat instanceof THREE.MeshStandardMaterial) {
+      edgeMat.opacity = itemOpacity;
+      edgeMat.depthWrite = itemOpacity > 0.35;
+    }
+  });
 
   const x = Math.sin(angle) * radius;
   const z = Math.cos(angle) * radius;
 
   return (
     <group
+      ref={groupRef}
       name={`artwork-${artwork.id}`}
       position={[x, yOffset, z]}
       rotation={[0, angle, 0]}
       userData={{
         artworkId: artwork.id,
+        artworkIndex: index,
         title: artwork.title,
         category: artwork.category,
         aspectRatio: ratio,
@@ -235,8 +280,23 @@ function ArtworkCanvas({
         accentHex: artwork.world?.accentHex,
         cameraOffset: artwork.world?.cameraOffset,
       }}
+      onPointerOver={(event) => {
+        if (!onArtworkHover) return;
+        event.stopPropagation();
+        onArtworkHover(index);
+      }}
+      onPointerOut={(event) => {
+        if (!onArtworkHover) return;
+        event.stopPropagation();
+        onArtworkHover(null);
+      }}
+      onClick={(event) => {
+        if (!onArtworkSelect) return;
+        event.stopPropagation();
+        onArtworkSelect(index);
+      }}
     >
-      <mesh geometry={resources.canvasBody} material={edgeMaterial} />
+      <mesh ref={edgeMeshRef} geometry={resources.canvasBody} material={resources.edgeMaterial} />
       <mesh
         ref={faceMeshRef}
         geometry={resources.face}
@@ -247,42 +307,48 @@ function ArtworkCanvas({
   );
 }
 
-export default function RebelionGalleryModel() {
+export default function RebelionGalleryModel({
+  opacityRef,
+  hoveredIndexRef,
+  enteringIndexRef,
+  enterProgressRef,
+  onArtworkHover,
+  onArtworkSelect,
+}: RebelionGalleryModelProps = {}) {
   const artworks = REBELION_ORIGINAL_ARTWORKS;
-  const ringRadius = useMemo(() => getRingRadius(artworks), [artworks]);
-  const shared = useMemo(() => {
-    const edgeMaterial = new THREE.MeshStandardMaterial({
-      name: "gallery-edge",
-      color: "#cfc8bc",
-      roughness: 0.94,
-      metalness: 0.02,
-    });
-    const fallbackTex = new THREE.DataTexture(new Uint8Array([215, 209, 199, 255]), 1, 1);
-    fallbackTex.needsUpdate = true;
-    return { edgeMaterial, fallbackTex };
+  const ringRadius = useMemo(() => getRebelionRingRadius(artworks), [artworks]);
+  const fallbackTex = useMemo(() => {
+    const tex = new THREE.DataTexture(new Uint8Array([215, 209, 199, 255]), 1, 1);
+    tex.needsUpdate = true;
+    return tex;
   }, []);
 
   useEffect(
     () => () => {
-      shared.edgeMaterial.dispose();
-      shared.fallbackTex.dispose();
+      fallbackTex.dispose();
     },
-    [shared],
+    [fallbackTex],
   );
 
   const count = artworks.length;
 
   return (
-    <group name="rebelion-rotunda" rotation={[-0.08, 0, 0]}>
+    <group name="rebelion-rotunda">
       {artworks.map((artwork, index) => (
         <ArtworkCanvas
           key={artwork.id}
           artwork={artwork}
+          index={index}
           angle={(index * Math.PI * 2) / Math.max(1, count)}
           radius={ringRadius}
           yOffset={Y_OFFSETS[index % Y_OFFSETS.length] ?? 0}
-          edgeMaterial={shared.edgeMaterial}
-          fallbackTex={shared.fallbackTex}
+          fallbackTex={fallbackTex}
+          opacityRef={opacityRef}
+          hoveredIndexRef={hoveredIndexRef}
+          enteringIndexRef={enteringIndexRef}
+          enterProgressRef={enterProgressRef}
+          onArtworkHover={onArtworkHover}
+          onArtworkSelect={onArtworkSelect}
         />
       ))}
     </group>

@@ -7,7 +7,6 @@ import InstagramOnlySection from "@/components/sections/contact/InstagramOnlySec
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 import {
   REBELION_ARTWORKS,
-  REBELION_LOGO_BLACK,
   getCroppedAspectRatio,
 } from "@/data/rebelionArtworks";
 
@@ -18,7 +17,6 @@ export default function HomePage() {
     <>
       <LoaderWordmarkHandoff
         brand="REBELION"
-        logoSrc={REBELION_LOGO_BLACK}
       />
 
       <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="pointer-events-none relative z-[45]">
@@ -98,6 +96,7 @@ export default function HomePage() {
             crop: artwork.crop,
             clipPolygon: artwork.clipPolygon,
             accentHex: artwork.world?.accentHex,
+            world: artwork.world,
           }))}
         />
       </div>
@@ -107,7 +106,6 @@ export default function HomePage() {
           tag="03 / L'AUTORE"
           title="Un’identità dietro le opere."
           subtitle="Anonimo — REBELION"
-          logoSrc={REBELION_LOGO_BLACK}
           originParagraphs={[
             "REBELION nasce nel 2012 in un garage, da un’idea condivisa con un amico. Il progetto era inizialmente legato all’abbigliamento: dopo tentativi, disegni e prove prende forma un segno che diventa il simbolo del progetto. La prima ricerca non era pittorica, ma aveva già al centro il desiderio di creare qualcosa di autentico, proprio e imperfetto.",
             "Il logo riunisce riferimenti alla terra, all’acqua e al vento; può ricordare, a seconda dell’orientamento, un copricapo o un acchiappasogni. Le lettere «IO» dentro REBELION rimandano all’individuo e, nel tempo, assumono anche un valore spirituale personale.",
@@ -178,7 +176,6 @@ export default function HomePage() {
           handle="@rebelion.work"
           href={INSTAGRAM_URL}
           buttonText="Vai a @rebelion.work"
-          logoSrc={REBELION_LOGO_BLACK}
         />
       </div>
     </>
