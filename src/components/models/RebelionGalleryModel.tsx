@@ -3,34 +3,57 @@ import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { REBELION_ORIGINAL_ARTWORKS, type RebelionArtwork } from "@/data/rebelionArtworks";
 
-const RING_RADIUS = 1.28;
+const MIN_RING_RADIUS = 1.28;
 const CANVAS_HEIGHT = 1.18;
+const LANDSCAPE_HEIGHT_FACTOR = 0.82;
 const CANVAS_DEPTH = 0.042;
 const BACKING_PAD = 0.012;
-const Y_OFFSETS = [0.02, 0.14, -0.09, 0.1, -0.11];
+const FRAME_GAP = 0.14;
+const Y_OFFSETS = [0.02, 0.14, -0.09, 0.1, -0.11, 0.06, -0.06, 0.12, -0.08, 0.04];
+
+function getArtworkSize(artwork: RebelionArtwork) {
+  const ratio = artwork.aspectRatio ?? 0.75;
+  const height = ratio > 1 ? CANVAS_HEIGHT * LANDSCAPE_HEIGHT_FACTOR : CANVAS_HEIGHT;
+  return { width: height * ratio, height, ratio };
+}
+
+function getRingRadius(artworks: RebelionArtwork[]) {
+  const count = artworks.length;
+  if (count <= 2) return MIN_RING_RADIUS;
+  let maxChord = 0;
+  for (let i = 0; i < count; i += 1) {
+    const curr = getArtworkSize(artworks[i]).width + BACKING_PAD * 2;
+    const next = getArtworkSize(artworks[(i + 1) % count]).width + BACKING_PAD * 2;
+    const chord = (curr + next) / 2 + FRAME_GAP;
+    if (chord > maxChord) maxChord = chord;
+  }
+  const needed = maxChord / (2 * Math.sin(Math.PI / count));
+  return Math.max(MIN_RING_RADIUS, needed);
+}
 
 function ArtworkCanvas({
   artwork,
   angle,
+  radius,
   yOffset,
   backingMaterial,
   edgeMaterial,
 }: {
   artwork: RebelionArtwork;
   angle: number;
+  radius: number;
   yOffset: number;
   backingMaterial: THREE.MeshStandardMaterial;
   edgeMaterial: THREE.MeshStandardMaterial;
 }) {
   const invalidate = useThree((state) => state.invalidate);
-  const ratio = artwork.aspectRatio ?? 0.75;
-  const width = CANVAS_HEIGHT * ratio;
+  const { width, height, ratio } = getArtworkSize(artwork);
 
   const resources = useMemo(() => {
-    const face = new THREE.PlaneGeometry(width, CANVAS_HEIGHT);
+    const face = new THREE.PlaneGeometry(width, height);
     const backing = new THREE.BoxGeometry(
       width + BACKING_PAD * 2,
-      CANVAS_HEIGHT + BACKING_PAD * 2,
+      height + BACKING_PAD * 2,
       CANVAS_DEPTH,
     );
     const trim = new THREE.BoxGeometry(
@@ -45,7 +68,7 @@ function ArtworkCanvas({
     });
     faceMaterial.name = `artwork-face-${artwork.id}`;
     return { face, backing, trim, faceMaterial };
-  }, [width, artwork.id]);
+  }, [width, height, artwork.id]);
 
   useEffect(() => {
     let active = true;
@@ -96,8 +119,8 @@ function ArtworkCanvas({
     [resources],
   );
 
-  const x = Math.sin(angle) * RING_RADIUS;
-  const z = Math.cos(angle) * RING_RADIUS;
+  const x = Math.sin(angle) * radius;
+  const z = Math.cos(angle) * radius;
 
   return (
     <group
@@ -110,6 +133,8 @@ function ArtworkCanvas({
         category: artwork.category,
         aspectRatio: ratio,
         worldReady: artwork.world?.ready ?? false,
+        accentHex: artwork.world?.accentHex,
+        cameraOffset: artwork.world?.cameraOffset,
       }}
     >
       <mesh geometry={resources.backing} material={backingMaterial} />
@@ -121,12 +146,12 @@ function ArtworkCanvas({
       <mesh
         geometry={resources.trim}
         material={edgeMaterial}
-        position={[0, CANVAS_HEIGHT / 2 + BACKING_PAD, 0]}
+        position={[0, height / 2 + BACKING_PAD, 0]}
       />
       <mesh
         geometry={resources.trim}
         material={edgeMaterial}
-        position={[0, -(CANVAS_HEIGHT / 2 + BACKING_PAD), 0]}
+        position={[0, -(height / 2 + BACKING_PAD), 0]}
       />
     </group>
   );
@@ -134,6 +159,7 @@ function ArtworkCanvas({
 
 export default function RebelionGalleryModel() {
   const artworks = REBELION_ORIGINAL_ARTWORKS;
+  const ringRadius = useMemo(() => getRingRadius(artworks), [artworks]);
   const shared = useMemo(() => {
     const backingMaterial = new THREE.MeshStandardMaterial({
       name: "gallery-backing",
@@ -153,11 +179,11 @@ export default function RebelionGalleryModel() {
       roughness: 0.35,
       metalness: 0.78,
     });
-    const railUpper = new THREE.TorusGeometry(RING_RADIUS - 0.14, 0.006, 12, 96);
-    const railLower = new THREE.TorusGeometry(RING_RADIUS - 0.14, 0.006, 12, 96);
-    const coreHalo = new THREE.TorusGeometry(0.42, 0.005, 12, 64);
+    const railUpper = new THREE.TorusGeometry(ringRadius - 0.14, 0.006, 12, 128);
+    const railLower = new THREE.TorusGeometry(ringRadius - 0.14, 0.006, 12, 128);
+    const coreHalo = new THREE.TorusGeometry(ringRadius * 0.32, 0.005, 12, 64);
     return { backingMaterial, edgeMaterial, ringMaterial, railUpper, railLower, coreHalo };
-  }, []);
+  }, [ringRadius]);
 
   useEffect(
     () => () => {
@@ -197,6 +223,7 @@ export default function RebelionGalleryModel() {
           key={artwork.id}
           artwork={artwork}
           angle={(index * Math.PI * 2) / Math.max(1, count)}
+          radius={ringRadius}
           yOffset={Y_OFFSETS[index % Y_OFFSETS.length] ?? 0}
           backingMaterial={shared.backingMaterial}
           edgeMaterial={shared.edgeMaterial}
