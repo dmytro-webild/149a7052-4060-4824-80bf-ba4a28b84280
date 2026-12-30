@@ -1224,7 +1224,7 @@ export default function ArtworkWorldPortal({
             </motion.div>
           </AnimatePresence>
 
-          {/* Numerical archive switcher strip (01–13) at bottom */}
+          {/* Numerical archive switcher strip (01–14) at bottom */}
           <div
             className="relative z-20 border-t px-[var(--gutter)] py-3.5 backdrop-blur-md"
             style={{ borderColor: ruleColor, backgroundColor: topBarBg }}

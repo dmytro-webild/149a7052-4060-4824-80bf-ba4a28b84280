@@ -166,7 +166,7 @@ function FallbackArtworkPreview({
 }
 
 export default function GalleryWordPanels({
-  label = "Opere 01–13 / Archivio 2026",
+  label = "Opere 01–14 / Archivio 2026",
   title = "Archivio Artistico",
   items = [],
   ariaLabel,
@@ -371,7 +371,7 @@ export default function GalleryWordPanels({
               </div>
             </div>
 
-            {/* Minimal numbered jump strip for all 13 artworks */}
+            {/* Minimal numbered jump strip for all 14 artworks */}
             <div className="mt-[1.125rem] flex items-center gap-1.5 overflow-x-auto pb-1">
               {items.map((item, idx) => {
                 const isCurrent = idx === activeIndex;

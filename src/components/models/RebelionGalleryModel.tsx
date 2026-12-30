@@ -8,7 +8,7 @@ import {
 } from "@/data/rebelionArtworks";
 import { getArtworkSize, getRebelionRingRadius } from "./rebelionGalleryMath";
 
-const Y_OFFSETS = [0.02, 0.12, -0.08, 0.09, -0.1, 0.06, -0.06, 0.11, -0.07, 0.04, -0.09, 0.08, -0.06];
+const Y_OFFSETS = [0.02, 0.12, -0.08, 0.09, -0.1, 0.06, -0.06, 0.11, -0.07, 0.04, -0.09, 0.08, -0.06, 0.1];
 
 const FLAT_VERTEX_SHADER = /* glsl */ `
   varying vec2 vUv;

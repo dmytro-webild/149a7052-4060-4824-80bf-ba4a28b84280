@@ -526,6 +526,40 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
       ready: true,
     },
   },
+  {
+    id: "14",
+    title: "La consapevolezza",
+    category: "REBELION 14",
+    year: "2026",
+    dimensions: "32 × 23 × 3,5 cm",
+    technique:
+      "Pastelli e interventi pittorici con colori acrilici e pennellate dorate su carta formato A4, all’interno di una cornice bianca.",
+    howMade: "",
+    description:
+      "L’opera nasce come rappresentazione di me stesso, della mia forza e del percorso che ho compiuto.\n\nUna figura possente, dalle forme geometriche e dai tratti marcati, rappresenta la determinazione e la consapevolezza di poter raggiungere qualsiasi traguardo.\n\nNon è un autoritratto fisico, ma una rappresentazione di ciò che sono diventato attraverso le esperienze vissute, le difficoltà superate e gli obiettivi raggiunti.\n\nL’opera racconta la capacità di riconoscere il proprio valore e di acquisire fiducia nelle proprie possibilità.",
+    meaning:
+      "Le pennellate dorate non hanno una funzione puramente decorativa, ma attribuiscono simbolicamente importanza e valore ai traguardi raggiunti e alla persona che sono diventato.\n\nI segni irregolari, le sovrapposizioni cromatiche e le imperfezioni convivono con la solidità della figura, perché la forza non nasce dalla perfezione, ma dal percorso che ci ha portato a essere ciò che siamo.",
+    imageSrc:
+      "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798623905810-2z7l948c.jpg",
+    imageAlt:
+      "REBELION 14 — La consapevolezza, opera incorniciata in bianco con figura geometrica viola e blu, scritta POWER, segni neri, fondo giallo e rosso con pennellate dorate e firma REBELION 14",
+    isOriginalPhoto: true,
+    naturalWidth: 1179,
+    naturalHeight: 1302,
+    aspectRatio: 1179 / 1302,
+    crop: { top: 0.087, right: 0.140, bottom: 0.085, left: 0.138 },
+    world: {
+      accentHex: "#b86b11",
+      bgHex: "#f3ead8",
+      bgSecondaryHex: "#e6d2a8",
+      highlightHex: "#6f4496",
+      glowHex: "#e5a324",
+      textMode: "dark",
+      ambientImageOpacity: 0.24,
+      cameraOffset: [0, 0, 2.2],
+      ready: true,
+    },
+  },
 ];
 
 export const REBELION_ORIGINAL_ARTWORKS = REBELION_ARTWORKS.filter(
