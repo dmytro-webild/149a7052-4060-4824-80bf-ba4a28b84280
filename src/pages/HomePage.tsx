@@ -73,7 +73,7 @@ export default function HomePage() {
 
       <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="pointer-events-none relative" data-scene>
         <GalleryWordPanels
-          label="Opere 01–13 / Archivio 2026"
+          label="Opere 01–14 / Archivio 2026"
           title="Archivio Artistico"
           items={REBELION_ARTWORKS.map((artwork) => ({
             id: artwork.id,
@@ -128,7 +128,7 @@ export default function HomePage() {
             },
             {
               label: "Produzione pittorica",
-              value: "2026 — realizzazione della serie  01–13."
+              value: "2026 — realizzazione della serie  01–14."
             },
             {
               label: "Competenze",
