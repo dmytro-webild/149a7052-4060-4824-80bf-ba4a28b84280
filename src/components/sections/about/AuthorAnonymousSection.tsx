@@ -37,6 +37,7 @@ export default function AuthorAnonymousSection({
   const reduce = useReducedMotion() ?? false;
   const kit = useKitMotion();
   const labelSteps = Math.max(1, tag.length);
+  const visibleOriginParagraphs = originParagraphs.filter((paragraph) => paragraph.trim().length > 0);
 
   return (
     <section
@@ -74,7 +75,7 @@ export default function AuthorAnonymousSection({
         </div>
 
         <div className="mt-[clamp(1.75rem,3.5vw,3.25rem)] flex flex-col gap-[clamp(1.5rem,2.8vw,2.5rem)]">
-          {originParagraphs.length > 0 && (
+          {visibleOriginParagraphs.length > 0 && (
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -85,10 +86,10 @@ export default function AuthorAnonymousSection({
               <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
                 Le origini di REBELION
               </p>
-              {originParagraphs.map((paragraph, index) => (
+              {visibleOriginParagraphs.map((paragraph, index) => (
                 <p
                   key={`origin-${index}`}
-                  className="max-w-[52rem] text-[length:var(--text-body)] font-light leading-[1.68] text-foreground/90 lg:text-[length:var(--text-body-lg)] lg:leading-[1.58]"
+                  className="max-w-[52rem] whitespace-pre-line text-[length:var(--text-body)] font-light leading-[1.68] text-foreground/90 lg:text-[length:var(--text-body-lg)] lg:leading-[1.58]"
                 >
                   {paragraph}
                 </p>
