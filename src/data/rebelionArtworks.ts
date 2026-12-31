@@ -499,12 +499,13 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     category: "REBELION 13",
     year: "2026",
     dimensions: "80 × 40 × 2 cm",
-    technique: "Pittura a strati sovrapposti, velature, elementi geometrici, segni gestuali e rilievi materici.",
+    technique:
+      "Pittura acrilica e tecnica mista su tela già dipinta, con stratificazioni cromatiche, forme geometriche, interventi materici e segni gestuali.",
     howMade: "",
     description:
-      "L’opera nasce dalla trasformazione di un precedente dipinto realizzato insieme a mio nipote.Attraverso successive sovrapposizioni di colore e materia, la composizione ha assunto spontaneamente una nuova identità, senza un risultato prestabilito.Le forme geometriche e gli elementi scuri richiamano le strutture e le regole che caratterizzano la nostra quotidianità, mentre le linee bianche attraversano liberamente la superficie, senza rispettarne i confini.L’opera invita ad andare oltre ciò che appare, riconoscendo che dietro ogni superficie possono nascondersi esperienze, ricordi e significati differenti.",
+      "Non tutto ciò che scompare alla vista smette di esistere.Su un fondo blu profondo emergono forme geometriche, superfici scure e frammenti di rosso e verde. Elementi definiti, quasi rigidi, attraversati da segni bianchi che sembrano muoversi senza rispettarne i confini.Ma ciò che vediamo è soltanto l'ultimo strato.Sotto la pittura esiste un'altra immagine, nascosta e trasformata. Un lavoro precedente che non è stato cancellato, ma è diventato parte di qualcosa di diverso.Oltre la superficie esplora il rapporto tra ciò che mostriamo e ciò che custodiamo. Tra le strutture che danno ordine alla nostra vita e il desiderio di muoverci liberamente al loro interno.Ogni nuovo strato modifica quello precedente, senza poterlo eliminare davvero.E se ciò che siamo fosse fatto anche di tutto quello che gli altri non possono vedere?",
     meaning:
-      "Sotto gli strati di pittura è ancora presente il dipinto originario realizzato con mio nipote.Nonostante non sia più visibile, continua a far parte dell’opera e della sua storia. La trasformazione non cancella necessariamente ciò che esisteva prima, ma può integrarlo in qualcosa di nuovo.",
+      "Sotto gli strati di colore si nasconde un dipinto precedente, realizzato insieme al nipote dell'artista. Le forme geometriche e le linee bianche appartengono alla nuova composizione, ma la superficie conserva anche la storia invisibile del lavoro originale.",
     shortSummary:
       "Ricordi nascosti, geometria e linee bianche fluide che rappresentano la libertà.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537540264-szgweh7c.jpg",
