@@ -150,7 +150,7 @@ export default function HomePage() {
           items={[
             {
               title: "Senza regole",
-              description: "Non seguo uno stile prestabilito. Ogni opera può cambiare direzione mentre la realizzo. Anche un errore può diventare parte del risultato."
+              description: "Non seguo uno stile prestabilito. Lascio che ogni opera trovi la propria direzione, anche attraverso errori, intuizioni e gesti imprevisti."
             },
             {
               title: "Materia e memoria",
