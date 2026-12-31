@@ -80,14 +80,14 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "70 × 50 × 4 cm",
     technique:
-      "Pittura acrilica e assemblaggio con telaio serigrafico originale in rilievo.",
+      "Pittura acrilica su tela e assemblaggio in rilievo con telaio serigrafico originale utilizzato per le prime stampe REBELION su tessuto.",
     howMade: "",
     meaning:
-      "Il telaio al centro è quello realmente utilizzato agli inizi del progetto, non una riproduzione.",
+      "Il telaio al centro dell'opera è quello realmente utilizzato nel 2012 per le prime sperimentazioni serigrafiche di REBELION. Un oggetto originale recuperato e trasformato in parte integrante del dipinto.",
     shortSummary:
       "Il primo telaio per stampare su tessuto: la traccia concreta del progetto di abbigliamento da cui nasce REBELION.",
     description:
-      "Nel 2012, in un garage, nasce REBELION: un progetto di abbigliamento condiviso con un amico. Il telaio serigrafico utilizzato per le prime prove di stampa viene conservato e, anni dopo, diventa parte integrante di quest'opera.Montato in rilievo sulla superficie dipinta, il telaio unisce il primo progetto creativo alla ricerca pittorica iniziata nel 2026.Le origini racconta come un'idea possa cambiare forma senza perdere la propria identità.",
+      "Non tutto ciò che lasciamo indietro smette di appartenerci.Un vecchio telaio serigrafico incontra una nuova superficie pittorica. Ciò che un tempo serviva a riprodurre immagini diventa parte di un'opera unica, irripetibile.Il passato non viene cancellato, ma trasformato. Le tracce di un'altra vita creativa rimangono visibili, sospese tra ciò che è stato e ciò che potrebbe ancora diventare.Le origini racconta la possibilità di ricominciare senza rinnegare il proprio percorso.Perché a volte non serve inventare qualcosa di nuovo. Basta guardare diversamente ciò che abbiamo già vissuto.",
     materialsNote: "Supporto esatto e materiali della superficie da verificare.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798536821668-281mr3s4.jpg",
     imageAlt: "REBELION 01 — Le origini, opera originale con telaio serigrafico viola e simbolo bianco al centro su tela materica chiara",
