@@ -118,11 +118,11 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
       "Tecnica mista su tela, pittura materica, impronte, frammento di racla serigrafica del 2018 ed elementi luminosi al buio.",
     howMade: "",
     meaning:
-      "Sul bordo superiore compare una frase che invita a non dimenticare dove abbiamo lasciato la chiave dei nostri sogni. La traccia scura in alto a sinistra rappresenta proprio la serratura di quel cassetto immaginario.",
+      "La traccia scura nell'angolo superiore sinistro rappresenta una serratura. Sul bordo del quadro compare una frase che invita a non dimenticare dove abbiamo lasciato la chiave delle nostre idee. Il frammento giallo appartiene a una racla serigrafica originale del 2018.",
     shortSummary:
       "Una vecchia racla, una serratura e una chiave simbolica: i sogni custoditi nel tempo possono trovare una nuova forma.",
     description:
-      "REBELION nasce nel 2012, ma per molto tempo rimane un progetto in sospeso. Come tante idee, viene messo da parte senza essere davvero dimenticato.La superficie bianca conserva impronte ripetute e un frammento della vecchia racla serigrafica, datata 2018. Oggetti e segni appartenenti a momenti diversi della stessa storia.L’incompiuta racconta le idee che lasciamo ferme per anni, ma che possono ancora trovare una strada. Perché un progetto interrotto non è necessariamente un progetto finito.",
+      "Non tutte le idee abbandonate sono davvero perdute.Su una superficie chiara, attraversata da impronte e segni irregolari, rimane un frammento di qualcosa che un tempo aveva un'altra funzione. Un piccolo oggetto giallo, conservato attraverso gli anni, diventa la traccia visibile di un progetto rimasto in sospeso.L'incompiuta racconta ciò che scegliamo di mettere da parte: sogni, intuizioni e possibilità che sembrano appartenere al passato, ma che continuano a esistere da qualche parte dentro di noi.Non tutto deve realizzarsi nel momento in cui nasce. Alcune idee hanno bisogno di tempo, altre aspettano soltanto di essere ritrovate.Perché chiudere qualcosa in un cassetto non significa necessariamente averlo dimenticato.",
     quote: "",
     note: "Elementi luminosi al buio",
     materialsNote: "Materiale luminoso e composizione delle paste da precisare.",
