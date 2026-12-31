@@ -467,12 +467,12 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "35 × 40 × 5 cm",
     technique:
-      "Tecnica mista con acrilici, pastelli, matite e sabbia, lavorazione con pennello e spatola. Tela fissata sopra una cornice di recupero.",
+      "Tecnica mista con pittura acrilica, pastelli e matite su tela. Assemblaggio su cornice originale recuperata, con interventi materici e sabbia.",
     howMade: "",
     description:
-      "L’opera nasce da un momento di condivisione con mio nipote e dal desiderio di osservare la realtà attraverso i suoi occhi.Durante la realizzazione è emersa spontaneamente una forma che ricorda un pesce. Insieme alla sabbia presente nell’opera, ha riportato alla memoria le vacanze e i momenti vissuti insieme, senza che ci fosse l’intenzione iniziale di rappresentarli.Il quadro custodisce così due ricordi: quello riaffiorato attraverso il disegno e quello nato durante la sua stessa creazione.Il titolo «Realtà aumentata» non fa riferimento alla tecnologia, ma alla capacità di vedere oltre la realtà attraverso la fantasia e l’immaginazione di un bambino.",
+      "A volte non serve cambiare il mondo. Basta imparare a guardarlo con occhi diversi.Colori, figure spontanee e segni irregolari si incontrano su una piccola tela, sospesa sopra una cornice che custodisce già una storia.Due modi di immaginare convivono nella stessa superficie. Il gesto dell'adulto incontra quello del bambino, senza correggerlo o cercare di dargli una forma prestabilita.Realtà aumentata nasce da un'idea semplice: alcune persone riescono a rendere più grande il mondo che abbiamo davanti, soltanto condividendolo con noi.Non servono schermi, dispositivi o tecnologie per aggiungere qualcosa alla realtà. A volte bastano la fantasia, la curiosità e il tempo trascorso insieme.E forse i momenti più belli non sono quelli in cui scopriamo qualcosa di straordinario, ma quelli in cui qualcuno ci insegna a vedere lo straordinario nelle cose più semplici.",
     meaning:
-      "La cornice, recuperata da un vecchio quadro di mio nonno, non racchiude la tela come avviene tradizionalmente, ma si trova dietro di essa, diventandone il sostegno.Tre generazioni si incontrano nella stessa opera: un oggetto appartenuto a mio nonno, il mio gesto pittorico e la spontaneità creativa di mio nipote.Sulla cornice, una frase racchiude il valore di questa esperienza:«I momenti più belli sono quelli che vivi davvero».",
+      "La tela è stata montata sopra una vecchia cornice appartenuta al nonno dell'artista, anziché essere inserita al suo interno. La cornice, arricchita con sabbia, conserva la frase «I momenti più belli sono quelli passati assieme». L'opera è stata realizzata in collaborazione con il nipote dell'artista.",
     shortSummary: "Immaginazione infantile e ricordi condivisi.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537540264-x7thmsl2.jpg",
     imageAlt: "REBELION 12 — Realtà aumentata, opera montata su cornice bianca con bordo a pois neri, elementi astratti rossi, viola, arancioni e firma REBELION 12",
