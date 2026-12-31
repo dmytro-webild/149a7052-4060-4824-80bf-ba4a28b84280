@@ -435,11 +435,11 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "90 × 66 × 2 cm",
     technique:
-      "Pittura su supporto incorniciato, segni grafici e campiture di colore.",
+      "Pittura acrilica su tela, con rappresentazione figurativa stilizzata, contrasti cromatici e cornice nera.",
     description:
-      "L’opera nasce come un autoritratto ironico, ispirato al soprannome «Torello» che mi è stato attribuito.Un toro verde con gli occhiali diventa una rappresentazione stilizzata di me stesso, lontana dalle proporzioni e dalle caratteristiche di un ritratto tradizionale.A differenza delle opere più introspettive di REBELION, qui scelgo di raccontare la mia identità attraverso l’ironia e la semplicità, senza prendermi troppo sul serio.",
+      "Non tutto deve essere preso sul serio. Nemmeno noi stessi.Un toro verde, con un paio di occhiali e un'espressione tutta sua, emerge da uno sfondo viola. Una figura insolita, sospesa tra il ritratto, il fumetto e il gioco.Torello nasce da un soprannome trasformato in immagine. Un piccolo elemento dell'identità quotidiana diventa il punto di partenza per una rappresentazione libera, volutamente semplice e ironica.Non cerca di nascondere significati complessi o di raccontare una grande storia. È un invito a guardarsi con leggerezza, ad accettare anche i propri lati buffi e a non perdere il piacere di creare senza troppe regole.Perché a volte basta un sorriso per riconoscere qualcosa di autentico.",
     meaning:
-      "La figura è volutamente schematica e sproporzionata. Non cerca di riprodurre il mio aspetto fisico, ma di rappresentarmi attraverso un personaggio.Un modo diverso di raccontare l’«IO» di REBELION, ricordando che anche l’ironia e la capacità di ridere di sé fanno parte della propria identità.",
+      "Il protagonista è un toro verde con gli occhiali, nato dalla reinterpretazione di un soprannome personale dell'artista. Lo sfondo viola e la cornice nera accentuano il carattere grafico e giocoso della composizione.",
     shortSummary: "Un autoritratto simbolico e ironico.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537540261-j7rtqwwa.jpg",
     imageAlt: "REBELION 11 — Torello, opera incorniciata in nero con toro verde che indossa occhiali su sfondo viola e firma REBELION 11",
