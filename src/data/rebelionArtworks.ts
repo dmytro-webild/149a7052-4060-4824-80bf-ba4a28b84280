@@ -370,11 +370,11 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "29 × 23 × 1,5 cm",
     technique:
-      "Pittura e scrittura manuale su vetro, con cornice di recupero.",
+      "Composizione con scrittura manuale su vetro, fondo nero e cornice viola con dettagli dorati.",
     description:
-      "L’opera nasce da una riflessione sul valore del tempo e sull’importanza delle esperienze che viviamo.Con il passare degli anni, ciò che rimane di molti momenti della nostra vita sono i ricordi. Da questa consapevolezza nasce il desiderio di vivere il presente, dedicando il proprio tempo a ciò che ha realmente valore.Non è un invito a vivere nel passato, ma a costruire un presente che un giorno saremo felici di ricordare.",
+      "Un giorno, ciò che stiamo vivendo oggi sarà soltanto un ricordo.Una frase scritta a mano emerge dal fondo nero, custodita all'interno di una cornice viola attraversata da piccoli dettagli dorati.Non ci sono figure da interpretare o immagini dietro cui nascondersi. Soltanto parole che invitano a guardare il tempo da una prospettiva diversa.Ciò che rimane nasce da una riflessione semplice: spesso attraversiamo le giornate pensando a ciò che dobbiamo ancora fare, dimenticando che proprio quei momenti stanno diventando parte della nostra storia.Non possiamo trattenere il tempo, né sapere quali esperienze ricorderemo per sempre. Possiamo però scegliere di essere presenti mentre le viviamo.Perché alla fine non conta soltanto quanto tempo abbiamo avuto, ma quanto di quel tempo siamo riusciti a trasformare in qualcosa che vale la pena ricordare.",
     meaning:
-      "«Rimangono solo i ricordi, allora vivi per averne di belli da ricordare».La scritta è realizzata direttamente sul vetro, originariamente trasparente e destinato a proteggere un quadro o una fotografia, successivamente dipinto di nero.Dietro il vetro non c’è nulla. Quello che avrebbe dovuto proteggere un’immagine diventa esso stesso l’opera, affidando alle parole il compito di evocare i ricordi di chi la osserva.",
+      "Al centro dell'opera compare una frase scritta a mano: «Rimangono solo i ricordi, allora vivi per averne di belli da ricordare». La scrittura, protagonista della composizione, trasforma un pensiero personale in un messaggio rivolto a chiunque la osservi.",
     shortSummary: "Il tempo e l’importanza di creare ricordi significativi.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537125395-vs8j5poo.jpg",
     imageAlt: "REBELION 09 — Ciò che rimane, opera con cornice viola, filetto dorato e scritta bianca dipinta a mano sui ricordi",
