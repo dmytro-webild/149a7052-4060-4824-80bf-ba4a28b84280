@@ -188,14 +188,14 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "70 × 50 × 1,8 cm",
     technique:
-      "Pittura acrilica su tela, con sovrapposizioni di colore, segni gestuali e scritte laterali. Opera realizzata insieme al fratello dell'artista.",
+      "Pittura acrilica su tela, con sovrapposizioni cromatiche, segni gestuali e scritte laterali. Opera realizzata insieme al fratello dell'artista.",
     howMade: "",
     meaning:
-      "Sui bordi laterali del quadro sono presenti scritte che identificano i due giocatori e i rispettivi colori. I riferimenti al giorno, alla notte e alla cultura dei videogiochi completano una composizione che richiama lo schermo diviso delle partite di un tempo.",
+      "Il rosso e il blu sono i colori preferiti rispettivamente dell'artista e di suo fratello. La fascia bianca centrale richiama lo schermo diviso dei videogiochi multiplayer, mentre le scritte sui bordi rimandano ai due giocatori, al giorno, alla notte e alla cultura videoludica.",
     shortSummary:
       "Lo schermo diviso della PlayStation, i colori preferiti e le scritte dei player: il ricordo di due fratelli cresciuti giocando insieme.",
     description:
-      "Player nasce dal ricordo delle partite alla PlayStation condivise da bambini, quando due fratelli giocavano insieme davanti allo stesso schermo.La tela è divisa in due mondi cromatici: il rosso, colore preferito dell'artista, e il blu, quello di suo fratello. Una fascia bianca centrale richiama la separazione dello schermo durante le partite multiplayer.Realizzata insieme al fratello, l'opera trasforma un ricordo digitale in qualcosa di fisico. Due giocatori, due identità diverse, ma un'esperienza condivisa che rimane nel tempo.",
+      "A volte bastavano due controller per sentirsi in un mondo tutto nostro.Due colori, due spazi, due giocatori. Una linea chiara attraversa la tela, separando mondi diversi che continuano ad appartenere alla stessa immagine.Il rosso e il blu si incontrano senza mescolarsi completamente, come due identità che condividono un'esperienza pur conservando le proprie differenze.Player nasce dal ricordo di un tempo in cui bastava accendere una console per iniziare un'avventura. La competizione diventava complicità, le ore passavano senza accorgersene e lo schermo diviso era, in realtà, uno spazio condiviso.Oggi quei momenti sopravvivono nei colori, nei gesti e nelle tracce lasciate sulla superficie.Perché a volte non ricordiamo chi ha vinto una partita. Ricordiamo con chi l'abbiamo giocata.",
     materialsNote:
       "Attribuzione formale dei crediti e nome del fratello da concordare prima dell’uso pubblico.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798536821669-p2cwgvr2.jpg",
