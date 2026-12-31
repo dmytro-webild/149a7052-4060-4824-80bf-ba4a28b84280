@@ -402,7 +402,7 @@ function ExpandableNarrativeText({
           className="mt-0.5 inline-flex w-fit cursor-pointer items-center gap-2 border-b pb-0.5 font-mono text-[0.6875rem] font-light uppercase tracking-[0.16em] transition-opacity duration-300 hover:opacity-100"
           style={{ color: mutedColor, borderColor: ruleColor }}
         >
-          <span>{expanded ? "Mostra meno" : "Leggi tutto"}</span>
+          <span>{expanded ? "Mostra meno" : ""}</span>
         </button>
       )}
     </div>
