@@ -292,11 +292,11 @@ export const REBELION_ARTWORKS: RebelionArtwork[] = [
     year: "2026",
     dimensions: "100 × 150 × 1,8 cm",
     technique:
-      "Pittura acrilica materica su tela, lavorazione a spatola e sovrapposizione di segni pittorici.",
+      "Pittura acrilica materica su tela, con stratificazioni di blu, azzurro, bianco e dettagli dorati. Lavorazione gestuale della superficie e sovrapposizioni cromatiche.",
     description:
-      "L’opera nasce dalla mia passione per i viaggi, dalla curiosità di conoscere il mondo e dalle esperienze vissute lontano da casa.Il mare, il cielo, gli aerei e lo spazio si fondono in un’unica composizione, senza confini definiti.Il viaggio non è soltanto uno spostamento geografico, ma un modo per scoprire nuove realtà, cambiare prospettiva e andare oltre ciò che già conosciamo.",
+      "Esistono luoghi che non abbiamo ancora visto, ma che sentiamo già appartenerci.Il blu si espande sulla superficie, attraversato da sfumature chiare, movimenti irregolari e frammenti di luce dorata.Non esiste un orizzonte preciso. Il mare può diventare cielo, la profondità trasformarsi in distanza e ogni direzione suggerire una possibilità diversa.Senza confini nasce dal desiderio di esplorare ciò che ancora non conosciamo. Non rappresenta un luogo specifico, ma quella sensazione che accompagna la partenza: la curiosità, l'incertezza e l'entusiasmo di scoprire qualcosa di nuovo.Le forme si incontrano senza seguire percorsi prestabiliti, lasciando allo sguardo la libertà di attraversare la composizione.Perché a volte il viaggio più importante comincia proprio quando smettiamo di sapere esattamente dove stiamo andando.",
     meaning:
-      "Le linee bianche che attraversano la tela richiamano le traiettorie degli aerei, mentre i movimenti della materia evocano le correnti del mare e le orbite nello spazio.Non esiste un punto di partenza né una destinazione obbligata.",
+      "L'opera non presenta un orizzonte definito: le stesse sfumature possono suggerire il mare, il cielo o uno spazio immaginario. I dettagli dorati emergono tra le stratificazioni blu e cambiano intensità a seconda della luce e del punto di osservazione.",
     shortSummary: "Mare, cielo, viaggio, libertà e scoperta.",
     imageSrc: "https://storage.googleapis.com/webild/users/user_3O8mP2AC7bONAwbnopcTKNBZMsR/uploaded-1798537125393-kckpl890.jpg",
     imageAlt: "REBELION 07 — Senza confini, tela orizzontale materica con pennellate azzurre, turchesi, ocra e filamenti bianchi che evocano mare e cielo",
