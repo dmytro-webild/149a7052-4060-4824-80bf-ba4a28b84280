@@ -107,12 +107,12 @@ export default function HomePage() {
           title="REBELION nasce da un'idea. E dalla volontà di non lasciarla scomparire."
           subtitle="Anonimo — "
           originParagraphs={[
-            "Le sue origini risalgono al 2012, quando un progetto condiviso tra due amici prende forma attraverso la grafica, l'abbigliamento e le prime sperimentazioni serigrafiche.Quell'idea attraversa il tempo, cambia direzione e nel 2026 trova una nuova espressione nella pittura.Dietro REBELION c'è un artista autodidatta che utilizza colori, superfici e materiali per dare forma a ciò che non sempre trova spazio nelle parole. Non esiste uno stile prestabilito: ogni opera nasce da un'emozione, un ricordo, un'intuizione o semplicemente dalla libertà di sperimentare.Pittura acrilica, materiali recuperati, stratificazioni e oggetti appartenenti al passato si incontrano in composizioni astratte, figurative e materiche. Talvolta il significato precede il gesto, altre volte emerge soltanto quando l'opera prende forma.REBELION esplora l'identità, la memoria, il rapporto tra essere umano e tecnologia, i legami e le contraddizioni dell'esistenza. Non cerca risposte definitive, ma lascia aperta la possibilità di interpretare ogni opera attraverso la propria esperienza.\nImperfected by nature.\nL'imperfezione non è un limite da nascondere, ma una parte autentica di ciò che siamo.",
+            "Le sue origini risalgono al 2012, quando un progetto condiviso tra due amici prende forma attraverso la grafica, l'abbigliamento e le prime sperimentazioni serigrafiche.\n\nQuell'idea attraversa il tempo, cambia direzione e nel 2026 trova una nuova espressione nella pittura.\n\nDietro REBELION c'è un artista autodidatta che utilizza colori, superfici e materiali per dare forma a ciò che non sempre trova spazio nelle parole. Non esiste uno stile prestabilito: ogni opera nasce da un'emozione, un ricordo, un'intuizione o semplicemente dalla libertà di sperimentare.\n\nPittura acrilica, materiali recuperati, stratificazioni e oggetti appartenenti al passato si incontrano in composizioni astratte, figurative e materiche. Talvolta il significato precede il gesto, altre volte emerge soltanto quando l'opera prende forma.\n\nREBELION esplora l'identità, la memoria, il rapporto tra essere umano e tecnologia, i legami e le contraddizioni dell'esistenza. Non cerca risposte definitive, ma lascia aperta la possibilità di interpretare ogni opera attraverso la propria esperienza.\n\nImperfected by nature.\n\nL'imperfezione non è un limite da nascondere, ma una parte autentica di ciò che siamo.",
             "",
             ""
           ]}
           bioParagraphs={[
-            "Artista autodidatta italiano e ideatore di , progetto creativo nato nel 2012 e cresciuto tra grafica, abbigliamento e serigrafia. Nel 2026 il progetto evolve in una ricerca pittorica indipendente attraverso opere astratte, figurative e materiche, pittura acrilica, stratificazioni, collage e assemblaggi con materiali di recupero.",
+            "REBELION è un progetto artistico indipendente ideato da un artista italiano autodidatta.\nNato nel 2012 e sviluppatosi nella pittura a partire dal 2026, il progetto si distingue per una ricerca libera tra linguaggi astratti e figurativi, tecniche miste e sperimentazione materica.\n\nIl percorso nel mondo della stampa e della serigrafia ha contribuito a sviluppare una particolare sensibilità verso colori, supporti e processi di lavorazione.\n\nLe opere sono originali, firmate e numerate, e costituiscono un archivio artistico in continua evoluzione.",
             "Il lavoro attraversa identità, memoria, relazioni familiari, natura, tecnologia e libertà creativa. La precedente esperienza professionale nel settore della stampa alimenta l’attenzione per i colori, i supporti e i processi. “Imperfected by nature” esprime la scelta di accogliere irregolarità, casualità e tracce del tempo come elementi autentici dell’opera.",
             "Nella vita professionale si occupa di direzione aziendale nel settore della stampa. L’attività artistica costituisce uno spazio autonomo, non subordinato a obiettivi produttivi o commerciali."
           ]}
@@ -120,22 +120,22 @@ export default function HomePage() {
           facts={[
             {
               label: "Formazione",
-              value: "Percorso artistico autodidatta; non è dichiarata una formazione accademica nelle belle arti."
+              value: "Autodidatta"
             },
             {
               label: "Origine progetto",
-              value: "2012, iniziativa creativa legata all’abbigliamento, sviluppata con un amico."
+              value: "2012 — Grafica, abbigliamento e serigrafia"
             },
             {
               label: "Produzione pittorica",
-              value: "2026 — realizzazione della serie  01–14."
+              value: "Dal 2026"
             },
             {
-              label: "Competenze",
-              value: "Esperienza nel mondo della stampa e della serigrafia; direzione aziendale."
+              label: "OPERE",
+              value: "Serie REBELION, opere originali firmate e numerate"
             },
             {
-              label: "Profilo pubblico",
+              label: "CONTATTI",
               value: "Instagram: @rebelion.work"
             }
           ]}

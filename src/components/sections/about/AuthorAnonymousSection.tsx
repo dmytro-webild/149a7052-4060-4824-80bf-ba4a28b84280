@@ -111,7 +111,7 @@ export default function AuthorAnonymousSection({
               {bioParagraphs.map((paragraph, index) => (
                 <p
                   key={`bio-${index}`}
-                  className="max-w-[52rem] text-[length:var(--text-body)] font-light leading-[1.68] text-foreground/85"
+                  className="max-w-[52rem] whitespace-pre-line text-[length:var(--text-body)] font-light leading-[1.68] text-foreground/85"
                 >
                   {paragraph}
                 </p>
